@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dial Studio V4.10.4</title>
+<title>Dial Studio V4.10.5</title>
 <meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dial Studio">
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <script>
@@ -952,8 +952,13 @@ function withF(f,fn){if(!f||(!f.h&&!f.m))return fn();const a=[FH,FM];try{if(f.h)
 function withSh(l,fn){if(!l||!l.sh)return fn();const a={...SHPC};try{Object.assign(SHPC,l.sh);return fn()}finally{for(const k in SHPC)delete SHPC[k];Object.assign(SHPC,a)}}
 const setShp=(k,cm)=>{if(EDIT){const L=Lx(EDIT);if(L){(L.sh=L.sh||{})[k]=cm;return}}SHPC[k]=cm};
 const cleanS=s=>{const o={};for(const k in (s||{}))if(k in DEF&&typeof s[k]==typeof DEF[k]&&(typeof s[k]!='number'||isFinite(s[k])))o[k]=s[k];if(o.style=='Markers + Minutes')o.style='Markers + Subdivisions';return o};
-function setLay(sn){LAY=((sn&&sn.ly)||[]).filter(l=>l&&typeof l=='object').map(l=>({id:String(l.id||uid()),name:String(l.name||'Layer'),on:l.on!==false,g:String(l.g||''),s:cleanS(l.s),f:cleanF(l.f),sh:cleanSh(l.sh)}));GRP=cleanG(sn&&sn.gr);GSEL=null;BOFF=sn&&sn.bo?1:0;ITM=cleanIt(sn&&sn.it);SEL=null;EDIT=null;BASE=null}
-const lyDiff=()=>{const o={};for(const k in DEF)if(r5(S[k])!==r5(BASE[k]))o[k]=r5(S[k]);return o};
+function setLay(sn){LAY=((sn&&sn.ly)||[]).filter(l=>l&&typeof l=='object').map(l=>({id:String(l.id||uid()),name:String(l.name||'Layer'),on:l.on!==false,g:String(l.g||''),s:cleanS(l.s),b:l.b?cleanS(l.b):undefined,f:cleanF(l.f),sh:cleanSh(l.sh)}));GRP=cleanG(sn&&sn.gr);GSEL=null;BOFF=sn&&sn.bo?1:0;ITM=cleanIt(sn&&sn.it);SEL=null;EDIT=null;BASE=null}
+// Layers keep their own frozen copy of the base look (taken when the layer is made), so changing the base never alters them.
+// Only page-level settings stay shared with the base.
+const SHARED=['dia','pad','cw','ch','bgc','bga'];
+const lyB=(l,bs)=>{if(!l.b){const b={};for(const k in DEF)b[k]=bs[k];l.b=b}return l.b};
+const lyBase=(l,bs)=>{const o={...lyB(l,bs)};for(const k of SHARED)o[k]=bs[k];return o};
+const lyDiff=()=>{const L=Lx(EDIT),B=L?lyBase(L,BASE):BASE,o={};for(const k in DEF)if(r5(S[k])!==r5(B[k]))o[k]=r5(S[k]);return o};
 const lyTag=()=>EDIT?' · editing '+((Lx(EDIT)||{}).name||'layer'):'';
 function withS(o,fn){const a={...S};try{Object.assign(S,o);return fn()}finally{Object.assign(S,a)}}
 const f3x=v=>+(+v).toFixed(3);
@@ -996,14 +1001,14 @@ if(!ONLY&&!LAY.length&&!ITM.length&&!BOFF&&!(bs.cw>0)&&!(bs.ch>0)&&!tf(bs)&&bs.d
 let page=bsvg.match(/^<svg[^>]*>/)[0];
 if(bs.cw>0||bs.ch>0){const W0=parseFloat(page.match(/width=.([0-9.]+)mm/)[1]),w=bs.cw>0?bs.cw:W0,h=bs.ch>0?bs.ch:w;page=`<svg xmlns="http://www.w3.org/2000/svg" width="${f3x(w)}mm" height="${f3x(h)}mm" viewBox="${f3x(-w/2)} ${f3x(-h/2)} ${f3x(w)} ${f3x(h)}">`}
 let out=ONLY&&ONLY.l!==''?'':`<g id="base"${tf(bs)}>${(BOFF||(ONLY&&ONLY.items))?'':inner(bsvg,bs)}${itemsSvg('',bs)}</g>`,k=0;
-for(const l of LAY){const G=l.g&&GRP.find(g=>g.id==l.g);if(ONLY&&(ONLY.g?l.g!=ONLY.g:l.id!=ONLY.l))continue;if(!l.on||(G&&G.on===false))continue;k++;const o=l.id==EDIT?{...S}:{...bs,...l.s},ro=G?+G.ro||0:0;if(ro)o.ring=(+o.ring||0)+ro;
+for(const l of LAY){const G=l.g&&GRP.find(g=>g.id==l.g);if(ONLY&&(ONLY.g?l.g!=ONLY.g:l.id!=ONLY.l))continue;if(!l.on||(G&&G.on===false))continue;k++;const o=l.id==EDIT?{...S}:{...lyBase(l,bs),...l.s},ro=G?+G.ro||0:0;if(ro)o.ring=(+o.ring||0)+ro;
 const sv=ro?ITM.filter(i=>i.ly==l.id).map(i=>[i,i.x,i.y]):[];sv.forEach(([i,x,y])=>{const r=Math.hypot(x,y);if(r>1e-6){i.x=x+ro*x/r;i.y=y+ro*y/r}});let t;
 try{t=withF(l.f,()=>withSh(l,()=>(ONLY&&ONLY.items?'':inner(withS(o,build1),o).replace(/ id=.(markers|numerals|text)./g,(m,a)=>` id="${a}-L${k}"`))+itemsSvg(l.id,o)))}finally{sv.forEach(([i,x,y])=>{i.x=x;i.y=y})}
 const ls=`<g id="layer-${k}-${l.name.replace(/[^\w-]+/g,'_')}"${tf(o)}>${t}</g>`;
 out+=G?`<g id="group-${G.name.replace(/[^\w-]+/g,'_')}" transform="translate(${f3x(G.x)} ${f3x(-G.y)}) rotate(${f3x(-G.rot)}) scale(${f3x(G.sc||1)})">${ls}</g>`:ls}
 return page+out+'</svg>'}
 function editLayer(id){if(EDIT==id)return;let L=null;if(EDIT){const o=Lx(EDIT);if(o)o.s=lyDiff();Object.assign(S,BASE);EDIT=null;BASE=null}
-if(id){L=Lx(id);if(!L)return;BASE={...S};Object.assign(S,L.s);EDIT=id}
+if(id){L=Lx(id);if(!L)return;BASE={...S};Object.assign(S,lyBase(L,BASE),L.s);EDIT=id}
 syncUI();$$('#ctl input[type=range]').forEach(fillR);render();layersUI();if(L)toast('Editing “'+L.name+'” — changes apply to this layer only')}
 function layersUI(){const el=$('#lylist');if(!el)return;const bs=(EDIT?BASE:S).style;
 const row=(id,n,sty,on,ed)=>`<div class='ly${ed?' ed':''}' data-i='${id}'><button class='ic' data-a='eye' aria-label='Show or hide'>${on?'●':'○'}</button><div class='nm' data-a='edit'><b>${esc(n)}</b><small>${esc(sty)}${ed?' · editing':''}</small></div><button class='ic' data-a='more' aria-label='Layer options'>⋯</button></div>`;
