@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dial Studio V4.10.3</title>
+<title>Dial Studio V4.10.4</title>
 <meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dial Studio">
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <script>
@@ -996,7 +996,7 @@ if(!ONLY&&!LAY.length&&!ITM.length&&!BOFF&&!(bs.cw>0)&&!(bs.ch>0)&&!tf(bs)&&bs.d
 let page=bsvg.match(/^<svg[^>]*>/)[0];
 if(bs.cw>0||bs.ch>0){const W0=parseFloat(page.match(/width=.([0-9.]+)mm/)[1]),w=bs.cw>0?bs.cw:W0,h=bs.ch>0?bs.ch:w;page=`<svg xmlns="http://www.w3.org/2000/svg" width="${f3x(w)}mm" height="${f3x(h)}mm" viewBox="${f3x(-w/2)} ${f3x(-h/2)} ${f3x(w)} ${f3x(h)}">`}
 let out=ONLY&&ONLY.l!==''?'':`<g id="base"${tf(bs)}>${(BOFF||(ONLY&&ONLY.items))?'':inner(bsvg,bs)}${itemsSvg('',bs)}</g>`,k=0;
-for(const l of LAY){const G=l.g&&GRP.find(g=>g.id==l.g);if(ONLY&&l.id!=ONLY.l)continue;if(!l.on||(G&&G.on===false))continue;k++;const o=l.id==EDIT?{...S}:{...bs,...l.s},ro=G?+G.ro||0:0;if(ro)o.ring=(+o.ring||0)+ro;
+for(const l of LAY){const G=l.g&&GRP.find(g=>g.id==l.g);if(ONLY&&(ONLY.g?l.g!=ONLY.g:l.id!=ONLY.l))continue;if(!l.on||(G&&G.on===false))continue;k++;const o=l.id==EDIT?{...S}:{...bs,...l.s},ro=G?+G.ro||0:0;if(ro)o.ring=(+o.ring||0)+ro;
 const sv=ro?ITM.filter(i=>i.ly==l.id).map(i=>[i,i.x,i.y]):[];sv.forEach(([i,x,y])=>{const r=Math.hypot(x,y);if(r>1e-6){i.x=x+ro*x/r;i.y=y+ro*y/r}});let t;
 try{t=withF(l.f,()=>withSh(l,()=>(ONLY&&ONLY.items?'':inner(withS(o,build1),o).replace(/ id=.(markers|numerals|text)./g,(m,a)=>` id="${a}-L${k}"`))+itemsSvg(l.id,o)))}finally{sv.forEach(([i,x,y])=>{i.x=x;i.y=y})}
 const ls=`<g id="layer-${k}-${l.name.replace(/[^\w-]+/g,'_')}"${tf(o)}>${t}</g>`;
@@ -1023,8 +1023,8 @@ ctl.firstElementChild.after(d);
 $('#lylist').onclick=e=>{const row=e.target.closest('.ly'),a=e.target.closest('[data-a]');if(!row||!a)return;const id=row.dataset.i,act=a.dataset.a,L=Lx(id);
 if(act=='eye'){if(id)L.on=!L.on;else BOFF=BOFF?0:1;render();layersUI()}
 else if(act=='edit')editLayer(id||null);
-else if(act=='more'&&!id)menu(a,[['Export base layer SVG',()=>exportPart({l:''},'Base')],['Copy base layer (Affinity)',()=>exportPart({l:''},'Base',1)]])
-else if(act=='more')menu(a,[['Export layer SVG',()=>exportPart({l:id},L.name)],['Copy layer (Affinity)',()=>exportPart({l:id},L.name,1)],['Rename',async()=>{const n=await ask('Rename layer',{val:L.name,ok:'Rename'});if(n){L.name=n;render();layersUI()}}],['Group…',()=>grpPick(L,a)],['Duplicate',()=>{LAY.splice(LAY.indexOf(L)+1,0,{...clone(L),id:uid(),name:L.name+' copy'});render();layersUI()}],['Bring forward',()=>mvL(L,1)],['Send back',()=>mvL(L,-1)],['Delete',async()=>{if(!await ask('Delete layer?',{msg:`“${esc(L.name)}” will be removed from this look.`,ok:'Delete'}))return;if(EDIT==id)editLayer(null);LAY=LAY.filter(x=>x!=L);ITM.forEach(i=>{if(i.ly==id)i.ly=''});render();layersUI()},1]])};
+else if(act=='more'&&!id)menu(a,[['Copy only the base layer',()=>exportPart({l:''},'Base',1)],['Export only the base layer (SVG)',()=>exportPart({l:''},'Base')]])
+else if(act=='more')menu(a,[['Copy only this layer',()=>exportPart({l:id},L.name,1)],['Export only this layer (SVG)',()=>exportPart({l:id},L.name)],['Rename',async()=>{const n=await ask('Rename layer',{val:L.name,ok:'Rename'});if(n){L.name=n;render();layersUI()}}],['Group…',()=>grpPick(L,a)],['Duplicate',()=>{LAY.splice(LAY.indexOf(L)+1,0,{...clone(L),id:uid(),name:L.name+' copy'});render();layersUI()}],['Bring forward',()=>mvL(L,1)],['Send back',()=>mvL(L,-1)],['Delete',async()=>{if(!await ask('Delete layer?',{msg:`“${esc(L.name)}” will be removed from this look.`,ok:'Delete'}))return;if(EDIT==id)editLayer(null);LAY=LAY.filter(x=>x!=L);ITM.forEach(i=>{if(i.ly==id)i.ly=''});render();layersUI()},1]])};
 $('#lyadd').onclick=()=>{const bs=(EDIT?BASE:S).style,L={id:uid(),name:nm(LAY,'Layer'),on:true,s:{style:bs=='KonTiki'?'Diver':'KonTiki',dcirc:false,t1on:false,t2on:false}};LAY.push(L);editLayer(L.id)};
 })();
 // ---- touch guard: on touch screens a slider only moves when you grab its handle and drag sideways; taps and scrolling never change values
@@ -1104,7 +1104,7 @@ $('#ac').onclick=()=>addItem('circle','Circle');$('#asq').onclick=()=>addItem('s
 $('#itf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const cm=await loadSvg(f);addItem('svg',f.name.replace(/\.svg$/i,''),cm.map(c=>({t:c.t,p:c.p.map(v=>+v.toFixed(4))})),cm.ar)}catch(x){toast('That SVG couldn\u2019t be read')}};
 $('#itlist').onclick=e=>{const row=e.target.closest('.ly'),a=e.target.closest('[data-a]');if(!row||!a)return;const i=It(row.dataset.i),act=a.dataset.a;
 if(act=='eye'){i.on=i.on?0:1;render();itemsUI()}else if(act=='sel'){SEL=SEL==i.id?null:i.id;itemsUI()}
-else menu(a,[['Export shape SVG',()=>exportPart({l:i.ly||'',i:i.id,items:1},i.name)],['Copy shape (Affinity)',()=>exportPart({l:i.ly||'',i:i.id,items:1},i.name,1)],['Duplicate',()=>{const n={...clone(i),id:uid(),name:i.name+' copy',x:i.x+2,y:i.y-2};ITM.splice(ITM.indexOf(i)+1,0,n);SEL=n.id;render();itemsUI()}],['Bring forward',()=>mvI(i,1)],['Send back',()=>mvI(i,-1)],['Delete',()=>{ITM=ITM.filter(x=>x!=i);if(SEL==i.id)SEL=null;render();itemsUI()},1]])};
+else menu(a,[['Copy only this shape',()=>exportPart({l:i.ly||'',i:i.id,items:1},i.name,1)],['Export only this shape (SVG)',()=>exportPart({l:i.ly||'',i:i.id,items:1},i.name)],['Duplicate',()=>{const n={...clone(i),id:uid(),name:i.name+' copy',x:i.x+2,y:i.y-2};ITM.splice(ITM.indexOf(i)+1,0,n);SEL=n.id;render();itemsUI()}],['Bring forward',()=>mvI(i,1)],['Send back',()=>mvI(i,-1)],['Delete',()=>{ITM=ITM.filter(x=>x!=i);if(SEL==i.id)SEL=null;render();itemsUI()},1]])};
 const sb=document.createElement('button');sb.className='w';sb.textContent='+ Add shape layer (empty)';$('#lyadd').after(sb);
 sb.onclick=()=>{const L={id:uid(),name:nm(LAY,'Shapes'),on:true,s:{style:'None',dcirc:false,t1on:false,t2on:false}};LAY.push(L);render();layersUI();toast('Shape layer added \u2014 choose it in a shape\u2019s Layer menu')}})();
 itemsUI();
@@ -1122,6 +1122,10 @@ const r=await ask('Calibrate copy size',{msg:`1) Click <b>Copy elements</b> and 
 if(!r||!r.trim())return;if(/^reset$/i.test(r.trim())){try{localStorage.removeItem('dialstudio.cpk')}catch(e){}toast('Copy correction cleared');return}
 const W=parseFloat(r.replace(',','.'));if(!(W>0)||!(E>0)){toast('Enter the width Affinity shows, e.g. 13.4');return}
 const k=cpk()*E/W;try{localStorage.setItem('dialstudio.cpk',String(k))}catch(e){}toast(`Copy corrected ×${+(E/W).toFixed(4)} — copy again and paste`)}})();
+// "Copy selected": copies whatever you picked last — a shape (Shapes list) or the layer being edited — as an Affinity-ready SVG
+(()=>{let LP='';$('#itlist').addEventListener('click',e=>{if(e.target.closest('[data-a]'))LP='i'},true);$('#lylist').addEventListener('click',e=>{if(e.target.closest('[data-a]'))LP='l'},true);
+const c=document.createElement('button');c.id='cpsel';c.textContent='Copy selected';c.title='Copy only the selected shape, or the layer you are editing';$('#cpcal').after(c);
+c.onclick=()=>{const i=SEL&&It(SEL),L=EDIT&&Lx(EDIT);if(i&&(LP!='l'||!L))return exportPart({l:i.ly||'',i:i.id,items:1},i.name,1);if(L)return exportPart({l:EDIT},L.name,1);toast('Pick a shape, or tap a layer to edit it, then press Copy selected')}})();
 function dupBase(){const b=EDIT?BASE:S,o={};for(const k in DEF)o[k]=b[k];o.dcirc=false;const L={id:uid(),name:nm(LAY,'Base copy'),on:true,s:cleanS(o)};ITM.filter(i=>!i.ly).forEach(i=>ITM.push({...clone(i),id:uid(),ly:L.id}));LAY.push(L);render();layersUI();toast('Base layer duplicated as “'+L.name+'”')}
 const newGrp=()=>{const G={id:uid(),name:nm(GRP,'Group'),on:true,x:0,y:0,rot:0,sc:1,ro:0};GRP.push(G);GSEL=G.id;return G};
 function grpPick(L,a){menu(a,[['New group with this layer',()=>{L.g=newGrp().id;render();layersUI()}],...GRP.filter(G=>G.id!=L.g).map(G=>['Move to “'+G.name+'”',()=>{L.g=G.id;render();layersUI()}]),...(L.g?[['Remove from group',()=>{L.g='';render();layersUI()}]]:[])])}
@@ -1130,7 +1134,7 @@ function grpEd(){const el=$('#gred');if(!el)return;const G=GRP.find(g=>g.id==GSE
 (()=>{const lst=$('#lylist'),ed=document.createElement('div');ed.id='gred';ed.className='w';ed.hidden=true;ed.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:10px';lst.after(ed);
 lst.addEventListener('click',e=>{const row=e.target.closest('.ly.gr'),a=e.target.closest('[data-a]');if(!row||!a)return;e.stopImmediatePropagation();const G=GRP.find(g=>g.id==row.dataset.g),act=a.dataset.a;if(!G)return;
 if(act=='geye'){G.on=G.on===false;render();layersUI()}else if(act=='gsel'){GSEL=GSEL==G.id?null:G.id;layersUI()}
-else menu(a,[['Rename',async()=>{const n=await ask('Rename group',{val:G.name,ok:'Rename'});if(n){G.name=n;render();layersUI()}}],['Bring forward',()=>mvG(G,1)],['Send back',()=>mvG(G,-1)],['Ungroup',()=>{LAY.forEach(l=>{if(l.g==G.id)l.g=''});GRP=GRP.filter(x=>x!=G);GSEL=null;render();layersUI()}],['Delete group & layers',async()=>{if(!await ask('Delete group?',{msg:`“${esc(G.name)}” and its layers will be removed.`,ok:'Delete'}))return;const ids=LAY.filter(l=>l.g==G.id).map(l=>l.id);if(ids.includes(EDIT))editLayer(null);LAY=LAY.filter(l=>l.g!=G.id);ITM.forEach(i=>{if(ids.includes(i.ly))i.ly=''});GRP=GRP.filter(x=>x!=G);GSEL=null;render();layersUI()},1]])},true);
+else menu(a,[['Copy only this group',()=>exportPart({g:G.id},G.name,1)],['Export only this group (SVG)',()=>exportPart({g:G.id},G.name)],['Rename',async()=>{const n=await ask('Rename group',{val:G.name,ok:'Rename'});if(n){G.name=n;render();layersUI()}}],['Bring forward',()=>mvG(G,1)],['Send back',()=>mvG(G,-1)],['Ungroup',()=>{LAY.forEach(l=>{if(l.g==G.id)l.g=''});GRP=GRP.filter(x=>x!=G);GSEL=null;render();layersUI()}],['Delete group & layers',async()=>{if(!await ask('Delete group?',{msg:`“${esc(G.name)}” and its layers will be removed.`,ok:'Delete'}))return;const ids=LAY.filter(l=>l.g==G.id).map(l=>l.id);if(ids.includes(EDIT))editLayer(null);LAY=LAY.filter(l=>l.g!=G.id);ITM.forEach(i=>{if(ids.includes(i.ly))i.ly=''});GRP=GRP.filter(x=>x!=G);GSEL=null;render();layersUI()},1]])},true);
 const mkb=(t,f)=>{const b=document.createElement('button');b.className='w';b.textContent=t;b.onclick=f;return b};
 $('#lyadd').after(mkb('Duplicate base layer',dupBase),mkb('+ New group',()=>{newGrp();render();layersUI()}));layersUI()})();
 // ---- font folder import + hover-preview picker
