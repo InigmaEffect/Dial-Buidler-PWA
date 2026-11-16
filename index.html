@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dial Studio V4.10.2</title>
+<title>Dial Studio V4.10.3</title>
 <meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dial Studio">
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <script>
@@ -525,7 +525,7 @@ const F=[['Dial',[['style','Style','sel','Numbers',STY],['dia','Dial diameter','
 ['Numerals',[['hsize','Hour text size','l',2.8],['noff','Numerals radial offset','l',0],['msize','Minute text size','l',2],['sx','Scale X','n',1],['sy','Scale Y','n',1],['msx','Minute scale X','n',1],['msy','Minute scale Y','n',1],['skx','Skew X','a',0],['sky','Skew Y','a',0],['trot','Text rotation','a',0],['spacing','Letter spacing','n',1],['weight','Font weight','n',0.09],['wart','Artificial weight (thicken outlines instead)','b',false],['qts','Quarter text scale','n',1.6],['split','Split hour numerals (1|2)','b',false],['hgap','Hour split gap','l',0.4],['showMin','Show minute numbers','b',false],['alignText','Align text to edge','b',false],['invert','Invert lower half text','b',false],['flip6','Flip the 6 upright (so it isn’t a 9)','b',false],['iiii','Roman IIII','b',false],['nmap','Custom numerals — paste a list','nmap',''],['nsep','Split pasted list by','sel','Auto',['Auto','Each character','Custom']],['nsepc','Custom separator','s','']]],
 ['Markers / objects',[['alignObj','Align objects to edge','b',true],['objRot','Object rotation (all)','a',0],['tipw','Triangle tip width (0 = point)','l',0],['tipx','Triangle tip offset','l',0],['dbgap','Double bar gap','l',0.4],['dbtap','Double bar taper','n',0.4],['dbside','Double bar taper edges','sel','Both',['Both','Outer edge','Inner edge']],['well','Lume wells (inset)','b',false],['wellIn','Well inset','l',0.25],...objF('m','Marker','mw','ml','mScale',0.8,3,'Bar'),...objF('tr','Triangle','tw','th','triScale',3,3,'Triangle'),...objF('q','Quarter','qw','ql','qScale',1.6,4,'Bar')]],
 ['Subdivisions',[['minCount','Subdivision count','n',60],...objF('mn','Subdivision','mmw','mml','minScale',0.25,1.2,'Bar'),['splitMin','Split minute numerals','b',false],['mgap','Minute split gap','l',0.4],['mratio','Minute numeral ratio','n',1],['flr','Flieger inner ratio','n',0.7]]],
-['Cartouche brackets (12 positions)',[['tshow','Show brackets','b',true],['trkH','Track height','l',2.6],['trkT','Track thickness','l',0.25],['tpad','Track padding','l',0.5],['tres','Track resolution','n',24],['alMin','Align minute edge','b',true],['moff','Minute radial offset','l',0],['hoff','Hour radial offset','l',0],['tman','Manual gap','b',false],['tgap','Manual gap angle','a',11.5]]],
+['Cartouche brackets (12 positions)',[['tshow','Show brackets','b',true],['trkH','Track height','l',2.6],['trkT','Track thickness','l',0.25],['tfill','Fill track (solid band instead of outline)','b',false],['tpad','Track padding','l',0.5],['tres','Track resolution','n',24],['alMin','Align minute edge','b',true],['moff','Minute radial offset','l',0],['hoff','Hour radial offset','l',0],['tman','Manual gap','b',false],['tgap','Manual gap angle','a',11.5]]],
 ['Hide / date window',[['hideAll','Hide all hour positions','b',false],['hide','','hide'],['dw','Date window hour (0 = off)','n',0]]],
 ['Spiral / twist',[['spStep','Spiral radius step','l',0],['obTw','Object twist per index','a',0],['txTw','Text twist per index','a',0],['revSp','Reverse spiral','b',false]]]];
 const S={},U={v:1},inp={};
@@ -592,7 +592,7 @@ function cmsOf(p,ins){ins=ins||0;const w=Math.max(.01,S[WL[p][0]]-2*ins),l=Math.
 if(sh=='Triangle')cm=poly(tw>0?[[-w/2,l/2],[w/2,l/2],[tw+tx,-l/2],[-tw+tx,-l/2]]:[[-w/2,l/2],[w/2,l/2],[tx,-l/2]]);
 else if(sh=='Double Bar'){const W0=S[WL[p][0]],g=Math.min(S.dbgap,W0*.9),b0=(W0-g)/2,bw=Math.max(.01,b0-2*ins),iw=Math.max(.01,b0*(1-Math.min(.99,Math.max(0,S.dbtap)))-2*ins),c=(g+b0)/2,d=Math.max(0,bw-iw),md=S.dbside,so=md=='Outer edge'?d:md=='Inner edge'?0:d/2,si=md=='Outer edge'?0:md=='Inner edge'?d:d/2,bar=(cx,sg)=>{const xl=cx-bw/2+(sg<0?so:si),xr=cx+bw/2-(sg<0?si:so);return poly([[cx-bw/2,l/2],[cx+bw/2,l/2],[xr,-l/2],[xl,-l/2]])};cm=[...bar(-c,-1),...bar(c,1)]}
 else if(sh=='Diamond')cm=poly([[0,l/2],[w/2,0],[0,-l/2],[-w/2,0]]);
-else if(sh=='Circle')cm=poly(Array.from({length:32},(_,i)=>[Math.cos(i*TAU/32)*w/2,Math.sin(i*TAU/32)*l/2]));
+else if(sh=='Circle'){const n=8,d=TAU/n,kk=4/3*Math.tan(d/4),P=a=>[Math.cos(a)*w/2,Math.sin(a)*l/2],D=a=>[-Math.sin(a)*w/2,Math.cos(a)*l/2];cm=[{t:'M',p:P(0)}];for(let i=0;i<n;i++){const a=i*d,b=(i+1)*d,p0=P(a),p1=P(b),d0=D(a),d1=D(b);cm.push({t:'C',p:[p0[0]+d0[0]*kk,p0[1]+d0[1]*kk,p1[0]-d1[0]*kk,p1[1]-d1[1]*kk,p1[0],p1[1]]})}cm.push({t:'Z',p:[]})}
 else if(sh=='Custom SVG'&&SHPC[p])cm=mp(SHPC[p],(x,y)=>[x*w,y*l]);
 else cm=poly([[-w/2,-l/2],[w/2,-l/2],[w/2,l/2],[-w/2,l/2]]);
 const r=S[p+'rot'],c=Math.cos(r),s=Math.sin(r),o=S[p+'off'];return mp(cm,(x,y)=>[x*c-y*s,x*s+y*c+o])}
@@ -636,7 +636,7 @@ if(S.tshow){const H=S.trkH,res=Math.max(2,S.tres|0);
 const bend=q=>{const an=PI/2-q[0]/R,rd=R+q[1];return[rd*Math.cos(an),rd*Math.sin(an)]};
 const loop=(Lw,Hh)=>{const c=[[-Lw/2,Hh/2],[Lw/2,Hh/2],[Lw/2,-Hh/2],[-Lw/2,-Hh/2]],pts=[];for(let s=0;s<4;s++){const a=c[s],b=c[(s+1)%4];for(let i=0;i<res;i++)pts.push(bend([a[0]+(b[0]-a[0])*i/res,a[1]+(b[1]-a[1])*i/res]))}return poly(pts)};
 for(let j=1;j<=12;j++){const k2=j%12+1,sw=Math.max(PI/6-info[j].gap-info[k2].gap,.001),md=PI/2-j*PI/6-PI/6+info[k2].gap+sw/2,Ln=sw*R,T=Math.min(S.trkT,.49*H,.49*Ln);
-out.push(['m',pl([...loop(Ln,H),...loop(Ln-2*T,H-2*T)],0,0,md-PI/2,1),0])}}};
+out.push(['m',pl([...loop(Ln,H),...(S.tfill?[]:loop(Ln-2*T,H-2*T))],0,0,md-PI/2,1),0])}}};
 const lbl=(isM,str,x,y,rot,s,rm)=>{const f=isM?fM():fH(),sz=isM?S.msize:S.hsize;
 const o=isM?{sx:S.msx,sy:S.msy,split:S.splitMin,gap:S.mgap}:{sx:S.sx,sy:S.sy,split:S.split&&!rm,gap:S.hgap};
 out.push(['n',pl(lab(f,str,sz,{...o,rot:S.trot,kx:S.skx,ky:S.sky,sp:S.spacing}),x,y,rot,s),f.stroke?sz*S.weight:0,f.stroke||(f.real&&!S.wart)?0:Math.max(0,S.weight-.09)*sz])};
@@ -738,7 +738,7 @@ function clipSvg(t,frame){const m=t.match(/^<svg[^>]*>/);if(!m)return t;const v=
 // Affinity ignores "mm" on pasted SVG and reads every viewBox unit as a 96-DPI pixel (so 36 mm became ~10 mm). So the clipboard copy is written in true 96-DPI pixels: 1 mm = 96/25.4 px, and width/height/viewBox all agree.
 const q=v[1].trim().split(/\s+/).map(Number),mmW=parseFloat(wm[1])*(wm[2]=='cm'?10:1),k=(wm[2]=='px'?parseFloat(wm[1])/q[2]:mmW*96/25.4/q[2])*cpk(),W=+(q[2]*k).toFixed(4),H=+(q[3]*k).toFixed(4),body=t.slice(m[0].length).replace(/<\/svg>\s*$/,'');
 return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${W}px" height="${H}px" viewBox="0 0 ${W} ${H}">${frame?`<rect id="page-frame" x="0" y="0" width="${W}" height="${H}" fill="#ffffff" fill-opacity="0" stroke="none"/>`:''}<g id="content" transform="scale(${+k.toFixed(8)}) translate(${+(-q[0]).toFixed(4)} ${+(-q[1]).toFixed(4)})">${body}</g></svg>`}
-$('#cp').onclick=async()=>{const out=clipSvg(svgText,false);try{await navigator.clipboard.writeText(out);$('#cp').textContent='Copied'}catch(e){const t=document.createElement('textarea');t.value=out;document.body.append(t);t.select();try{document.execCommand('copy');$('#cp').textContent='Copied'}catch(x){$('#cp').textContent='Copy blocked'}t.remove()}setTimeout(()=>$('#cp').textContent='Copy SVG',1600)};
+$('#cp').onclick=async()=>{const out=clipSvg(svgText,true);try{await navigator.clipboard.writeText(out);$('#cp').textContent='Copied'}catch(e){const t=document.createElement('textarea');t.value=out;document.body.append(t);t.select();try{document.execCommand('copy');$('#cp').textContent='Copied'}catch(x){$('#cp').textContent='Copy blocked'}t.remove()}setTimeout(()=>$('#cp').textContent='Copy SVG',1600)};
 // zoom: buttons, wheel, drag-pan, pinch
 const Z={s:1,x:0,y:0},stg=$('#stage'),P=new Map();
 function applyZ(){fineTag();const v=$('#stage>svg:not(#gz)');if(v){v.style.transformOrigin='0 0';v.style.transform=`translate(${Z.x}px,${Z.y}px) scale(${Z.s})`}}
@@ -1424,7 +1424,7 @@ if(gt=='Markers / objects'){const o=OG(gt,id);if(o){if(!h(o))return false;if(id=
 if(id=='alignObj'||id=='objRot'||id=='well')return obj;if(id=='wellIn')return obj&&!!S.well;if(id=='tipw'||id=='tipx')return any(c=>S[SHK[c]]=='Triangle');if(id=='dbgap'||id=='dbtap'||id=='dbside')return any(c=>S[SHK[c]]=='Double Bar');return true}
 if(gt=='Subdivisions'){const o=OG(gt,id);if(o){if(!h('k'))return false;if(id==FILK.k)return S.mnshape=='Custom SVG';return true}
 if(id=='splitMin')return mu;if(id=='mgap')return mu&&!!S.splitMin;if(id=='mratio')return h('u')&&!h('c');if(id=='flr')return h('f');return false}
-if(gt.startsWith('Cartouche')){if(!h('c'))return false;if(['trkH','trkT','tpad','tres','tman'].includes(id))return!!S.tshow;if(id=='tgap')return!!S.tshow&&!!S.tman;if(id=='moff')return!S.alMin;return true}
+if(gt.startsWith('Cartouche')){if(!h('c'))return false;if(['trkH','trkT','tpad','tres','tman','tfill'].includes(id))return!!S.tshow;if(id=='tgap')return!!S.tshow&&!!S.tman;if(id=='moff')return!S.alMin;return true}
 if(gt=='Hide / date window')return f!=='';
 if(gt=='Spiral / twist'){if(h('c')||!f)return false;if(id=='obTw')return obj;if(id=='txTw')return h('n');return true}
 const rm=gt.match(/text (\d)$/);if(rm){const p='t'+rm[1];if(id==p+'on')return true;if(!S[p+'on'])return false;if([p+'xo',p+'yo',p+'rot'].includes(id))return!S[p+'rim'];if([p+'off',p+'ang',p+'flip'].includes(id))return!!S[p+'rim'];return true}
