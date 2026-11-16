@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dial Studio V4.10.0</title>
+<title>Dial Studio V4.10.2</title>
 <meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dial Studio">
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <script>
@@ -721,7 +721,7 @@ const gr=document.createElement('div');gr.className='nmg';NM.grid=gr;const b=doc
 const span=document.createElement('span');span.textContent=lab;let i;
 if(ty=='sel'){i=document.createElement('select');opt.forEach(o=>i.add(new Option(o)));i.value=def;S[id]=def;i.onchange=()=>{S[id]=i.value;sched()}}
 else if(ty=='s'||ty=='c'){i=document.createElement('input');i.type=ty=='s'?'text':'color';i.value=def;S[id]=def;i.oninput=()=>{S[id]=i.value;sched()}}
-else if(ty=='file'){i=document.createElement('input');i.type='file';i.accept='.svg';i.onchange=async()=>{try{setShp(id.slice(0,-4),await loadSvg(i.files[0]));sched();setTimeout(()=>typeof lyfUI=='function'&&lyfUI(),50)}catch(e){alert('That SVG could not be read.')}}}
+else if(ty=='file'){i=document.createElement('input');i.type='file';i.accept='.svg';i.onchange=async()=>{try{setShp(id.slice(0,-4),await loadSvg(i.files[0]));sched()}catch(e){alert('That SVG could not be read.')}}}
 else return numField(f,L,span);
 EL[id]=i;L.append(span,i);return L}
 const un=document.createElement('details');un.open=false;un.innerHTML='<summary>Units &amp; fonts</summary><div class="g"><label>Units<select id="unit"><option>mm</option><option>cm</option></select></label><span></span><label class="w">Hour / rim font (.ttf .otf .woff)<input type="file" id="fh" accept=".ttf,.otf,.woff"></label><label class="w">Minute font (optional)<input type="file" id="fm" accept=".ttf,.otf,.woff"></label><label class="w" style="font-size:12px">Without an uploaded font, a built-in single-line font is used (digits and I V X L only).</label></div>';
@@ -929,9 +929,10 @@ const need=[CUR.h,CUR.m].filter(i=>i&&!FC[i]&&LIB.some(l=>l.id==i));
 if(need.length){const c=CUR;Promise.all(need.map(ensure)).then(()=>{if(CUR!==c)return;FH=FC[CUR.h]||null;FM=FC[CUR.m]||null;TH={};render();paint()}).catch(()=>{})}
 if(LIBOK){const miss=[[CUR.h,CUR.hn],[CUR.m,CUR.mn]].filter(([i])=>i&&!LIB.some(l=>l.id==i)).map(x=>x[1]||'a font').join(', ');if(miss&&miss!=useFonts.w){useFonts.w=miss;toast('Missing font: '+miss+' — add the file under Fonts')}}
 fontUI()}
-async function pickFont(k,id){CUR={...CUR,[k]:id||null,[k+'n']:id?(LIB.find(f=>f.id==id)||{}).name:undefined};if(id)try{await ensure(id)}catch(e){}FH=FC[CUR.h]||null;FM=FC[CUR.m]||null;TH={};render();paint();fontUI()}
-function fontUI(){if(!$('#fhs'))return;const o=(sel,first,k)=>{const cur=CUR[k];sel.innerHTML=`<option value=''>${first}</option>`+LIB.map(f=>`<option value='${f.id}'>${esc(f.name)}</option>`).join('')+(cur&&!LIB.some(f=>f.id==cur)?`<option value='${cur}'>${esc(CUR[k+'n']||'Unknown font')} (not on this device)</option>`:'');sel.value=cur||''};
-o($('#fhs'),'Built-in single-line font','h');o($('#fms'),'Same as hour / rim font','m');fpLab();if(PRJ)$('#fsc').value=VV().fs||'look';
+async function pickLayerFont(k,id){const L=Lx(EDIT);if(!L)return;const g={...(L.f||{})};if(id){g[k]=id;g[k+'n']=(LIB.find(f=>f.id==id)||{}).name}else{delete g[k];delete g[k+'n']}if(g.h||g.m)L.f=g;else delete L.f;if(id)try{await ensure(id)}catch(e){}TH={};render();paint();fontUI();sched()}
+async function pickFont(k,id){if(EDIT)return pickLayerFont(k,id);CUR={...CUR,[k]:id||null,[k+'n']:id?(LIB.find(f=>f.id==id)||{}).name:undefined};if(id)try{await ensure(id)}catch(e){}FH=FC[CUR.h]||null;FM=FC[CUR.m]||null;TH={};render();paint();fontUI()}
+function fontUI(){if(!$('#fhs'))return;const o=(sel,first,k)=>{const cur=curF(k);sel.innerHTML=`<option value=''>${first}</option>`+LIB.map(f=>`<option value='${f.id}'>${esc(f.name)}</option>`).join('')+(cur&&!LIB.some(f=>f.id==cur)?`<option value='${cur}'>${esc(curFn(k)||'Unknown font')} (not on this device)</option>`:'');sel.value=cur||''};
+o($('#fhs'),EDIT?'Same as base look':'Built-in single-line font','h');o($('#fms'),EDIT?'Same as base look':'Same as hour / rim font','m');fpLab();if(PRJ)$('#fsc').value=VV().fs||'look';{const fl=$('#fsc').closest('label');if(fl)fl.hidden=!!EDIT}
 $('#flib').innerHTML=LIB.length?LIB.map(f=>`<div class='fr'><span>${esc(f.name)} <small>${(f.size/1024).toFixed(0)} KB</small></span><button data-d='${f.id}' aria-label='Remove font'>✕</button></div>`).join(''):'No fonts saved yet. Fonts you add are stored on this device and kept between sessions.'}
 (()=>{const d=document.createElement('details');d.innerHTML=`<summary>Fonts</summary><div class='g'><label class='w'>Add font files (.ttf .otf .woff)<input type='file' id='fadd' accept='.ttf,.otf,.woff' multiple></label><label class='w'>Add a whole folder (all sub-folders included)<input type='file' id='ffol' webkitdirectory multiple></label><label class='w'>Hour / rim font<select id='fhs' hidden></select><button type='button' class='fpb' id='fph'></button></label><label class='w'>Minute font<select id='fms' hidden></select><button type='button' class='fpb' id='fpm'></button></label><label class='w'>Fonts apply to<select id='fsc'><option value='look'>This look only — each checkpoint can differ</option><option value='version'>Whole version — all its checkpoints</option><option value='dial'>Whole dial — all its versions</option><option value='all'>Everything — every dial</option></select></label><div class='w m' id='flib'></div></div>`;
 ctl.insertBefore(d,un);un.querySelectorAll('label.w').forEach(l=>l.remove());un.querySelector('summary').textContent='Units';
@@ -941,6 +942,7 @@ $('#fsc').onchange=e=>{const v=VV(),n=e.target.value;v.fs=n;if(n=='version')v.fo
 $('#flib').onclick=async e=>{const b=e.target.closest('[data-d]');if(!b)return;const id=b.dataset.d,f=LIB.find(x=>x.id==id);if(!f||!await ask('Remove font?',{msg:`“${esc(f.name)}” will be deleted from this device. Looks that use it fall back to the built-in font until you add the file again.`,ok:'Remove'}))return;LIB=LIB.filter(x=>x.id!=id);delete FC[id];try{await FDB.del(id)}catch(x){}FH=FC[CUR.h]||null;FM=FC[CUR.m]||null;TH={};render();paint();fontUI()}})();
 // ---- layers: extra styles drawn on top of the base look; saved inside every look (checkpoints, versions, dials, codes)
 const Lx=id=>LAY.find(l=>l.id==id);
+const curF=k=>EDIT?((Lx(EDIT)||{}).f||{})[k]:CUR[k],curFn=k=>EDIT?((Lx(EDIT)||{}).f||{})[k+'n']:CUR[k+'n'];
 // ---- per-layer fonts and custom shapes (a layer's own; falls back to the base look when not set)
 const cleanF=f=>{if(!f||typeof f!='object')return undefined;const o={};for(const k of['h','m','hn','mn'])if(typeof f[k]=='string'&&f[k])o[k]=f[k];return o.h||o.m?o:undefined};
 const cleanSh=sh=>{if(!sh||typeof sh!='object')return undefined;const o={};for(const k in sh)if(k in WL&&Array.isArray(sh[k]))o[k]=sh[k].filter(c=>c&&/^[MLZ]$/.test(c.t)&&Array.isArray(c.p));return Object.keys(o).length?o:undefined};
@@ -956,7 +958,7 @@ const lyTag=()=>EDIT?' · editing '+((Lx(EDIT)||{}).name||'layer'):'';
 function withS(o,fn){const a={...S};try{Object.assign(S,o);return fn()}finally{Object.assign(S,a)}}
 const f3x=v=>+(+v).toFixed(3);
 function textFace(i){if(!i.font)return fH();const base=LIB.find(f=>f.id==i.font);if(!base)return FC[i.font]||fH();const root=n=>String(n||'').toLowerCase().replace(/[-_ ]?(thin|extra.?light|light|regular|normal|medium|semi.?bold|demi.?bold|bold|extra.?bold|black|heavy|[1-9]00)$/i,'').replace(/[^a-z0-9]/g,'');const family=root(base.name),faces=LIB.filter(f=>root(f.name)==family);if(faces.length<2)return FC[i.font]||fH();const w=+i.weight||400,rank=n=>{n=String(n).toLowerCase();return /thin/.test(n)?100:/extra.?light/.test(n)?200:/light/.test(n)?300:/medium/.test(n)?500:/semi.?bold|demi.?bold/.test(n)?600:/extra.?bold/.test(n)?800:/black|heavy/.test(n)?900:/bold/.test(n)?700:400};faces.sort((a,b)=>Math.abs(rank(a.name)-w)-Math.abs(rank(b.name)-w));return FC[faces[0].id]||FC[i.font]||fH()}
-function itemsSvg(id,o){let t='';for(const i of ITM.map(q=>q.rad&&!q.curve&&Math.hypot(q.x,q.y)>1e-6?{...q,r:q.r-Math.atan2(q.x,q.y)*180/Math.PI}:q)){if(!i.on||(i.ly||'')!=id)continue;const c=i.c||effInk(o),w=i.w,h=i.h;let e;
+function itemsSvg(id,o){let t='';for(const i of ITM.map(q=>q.rad&&!q.curve&&Math.hypot(q.x,q.y)>1e-6?{...q,r:q.r-Math.atan2(q.x,q.y)*180/Math.PI}:q)){if(!i.on||(i.ly||'')!=id)continue;if(ONLY&&ONLY.i&&i.id!=ONLY.i)continue;const c=i.c||effInk(o),w=i.w,h=i.h;let e;
 if(i.k=='text'){
  const sz=Math.max(.1,+i.h||2),sx=(i.sx||1)*(i.sc||1)*(i.flipX&&!i.curve?-1:1),sy=(i.sy||1)*(i.sc||1)*(i.flipY?-1:1),inward=!!(i.curve&&i.flipX);
  const xml=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
@@ -986,16 +988,17 @@ if(i.k=='circle')e=`<ellipse rx="${f3x(w/2)}" ry="${f3x(h/2)}"`;else if(i.k=='sq
 else if(i.k=='triangle')e=`<polygon points="0,${f3x(-h/2)} ${f3x(w/2)},${f3x(h/2)} ${f3x(-w/2)},${f3x(h/2)}"`;else if(i.cm)e=`<path d="${toD(mp(i.cm,(x,y)=>[x*w,-y*h]))}" fill-rule="evenodd"`;else continue;
 t+=`<g data-it="${i.id}" transform="translate(${f3x(i.x)} ${f3x(-i.y)}) rotate(${f3x(-i.r)}) skewX(${f3x(-i.kx)}) skewY(${f3x(-i.ky)})">${e} fill="${i.fl?c:'none'}" stroke="${i.lw>0?c:'none'}" stroke-width="${f3x(i.lw)}" stroke-linejoin="round"/></g>`}return t}
 function build(){let s=build0();const b=EDIT?BASE:S;if(b.bgc&&b.bgc.toLowerCase()!='#ffffff'){const v=s.match(/viewBox="([^"]+)"/);if(v){const q=v[1].split(' ');s=s.replace(/<svg[^>]*>/,m=>m+`<rect id="canvas-bg" x="${q[0]}" y="${q[1]}" width="${q[2]}" height="${q[3]}" fill="${b.bgc}"/>`)}}return s}
+let ONLY=null;
 function build0(){const bs=EDIT?BASE:S,bsvg=EDIT?withS(BASE,build1):build1(),dm=/<g id=.dial.>.*?<[/]g>/;
 const tf=o=>{const r=(o.lrot||0)*180/PI;return(o.lx||o.ly||r||o.lsc!=1)?` transform="translate(${f3x(o.lx)} ${f3x(-o.ly)}) rotate(${f3x(-r)}) scale(${f3x(o.lsc)})"`:''};
 const inner=(svg,o)=>{let t=svg.replace(/^<svg[^>]*>/,'').replace(/<[/]svg>$/,'');return o.dcirc?t:t.replace(dm,'')};
-if(!LAY.length&&!ITM.length&&!BOFF&&!(bs.cw>0)&&!(bs.ch>0)&&!tf(bs)&&bs.dcirc)return bsvg;
+if(!ONLY&&!LAY.length&&!ITM.length&&!BOFF&&!(bs.cw>0)&&!(bs.ch>0)&&!tf(bs)&&bs.dcirc)return bsvg;
 let page=bsvg.match(/^<svg[^>]*>/)[0];
 if(bs.cw>0||bs.ch>0){const W0=parseFloat(page.match(/width=.([0-9.]+)mm/)[1]),w=bs.cw>0?bs.cw:W0,h=bs.ch>0?bs.ch:w;page=`<svg xmlns="http://www.w3.org/2000/svg" width="${f3x(w)}mm" height="${f3x(h)}mm" viewBox="${f3x(-w/2)} ${f3x(-h/2)} ${f3x(w)} ${f3x(h)}">`}
-let out=`<g id="base"${tf(bs)}>${BOFF?'':inner(bsvg,bs)}${itemsSvg('',bs)}</g>`,k=0;
-for(const l of LAY){const G=l.g&&GRP.find(g=>g.id==l.g);if(!l.on||(G&&G.on===false))continue;k++;const o=l.id==EDIT?{...S}:{...bs,...l.s},ro=G?+G.ro||0:0;if(ro)o.ring=(+o.ring||0)+ro;
+let out=ONLY&&ONLY.l!==''?'':`<g id="base"${tf(bs)}>${(BOFF||(ONLY&&ONLY.items))?'':inner(bsvg,bs)}${itemsSvg('',bs)}</g>`,k=0;
+for(const l of LAY){const G=l.g&&GRP.find(g=>g.id==l.g);if(ONLY&&l.id!=ONLY.l)continue;if(!l.on||(G&&G.on===false))continue;k++;const o=l.id==EDIT?{...S}:{...bs,...l.s},ro=G?+G.ro||0:0;if(ro)o.ring=(+o.ring||0)+ro;
 const sv=ro?ITM.filter(i=>i.ly==l.id).map(i=>[i,i.x,i.y]):[];sv.forEach(([i,x,y])=>{const r=Math.hypot(x,y);if(r>1e-6){i.x=x+ro*x/r;i.y=y+ro*y/r}});let t;
-try{t=withF(l.f,()=>withSh(l,()=>inner(withS(o,build1),o).replace(/ id=.(markers|numerals|text)./g,(m,a)=>` id="${a}-L${k}"`)+itemsSvg(l.id,o)))}finally{sv.forEach(([i,x,y])=>{i.x=x;i.y=y})}
+try{t=withF(l.f,()=>withSh(l,()=>(ONLY&&ONLY.items?'':inner(withS(o,build1),o).replace(/ id=.(markers|numerals|text)./g,(m,a)=>` id="${a}-L${k}"`))+itemsSvg(l.id,o)))}finally{sv.forEach(([i,x,y])=>{i.x=x;i.y=y})}
 const ls=`<g id="layer-${k}-${l.name.replace(/[^\w-]+/g,'_')}"${tf(o)}>${t}</g>`;
 out+=G?`<g id="group-${G.name.replace(/[^\w-]+/g,'_')}" transform="translate(${f3x(G.x)} ${f3x(-G.y)}) rotate(${f3x(-G.rot)}) scale(${f3x(G.sc||1)})">${ls}</g>`:ls}
 return page+out+'</svg>'}
@@ -1003,30 +1006,25 @@ function editLayer(id){if(EDIT==id)return;let L=null;if(EDIT){const o=Lx(EDIT);i
 if(id){L=Lx(id);if(!L)return;BASE={...S};Object.assign(S,L.s);EDIT=id}
 syncUI();$$('#ctl input[type=range]').forEach(fillR);render();layersUI();if(L)toast('Editing “'+L.name+'” — changes apply to this layer only')}
 function layersUI(){const el=$('#lylist');if(!el)return;const bs=(EDIT?BASE:S).style;
-const row=(id,n,sty,on,ed)=>`<div class='ly${ed?' ed':''}' data-i='${id}'><button class='ic' data-a='eye' aria-label='Show or hide'>${on?'●':'○'}</button><div class='nm' data-a='edit'><b>${esc(n)}</b><small>${esc(sty)}${ed?' · editing':''}</small></div>${id?`<button class='ic' data-a='more' aria-label='Layer options'>⋯</button>`:''}</div>`;
+const row=(id,n,sty,on,ed)=>`<div class='ly${ed?' ed':''}' data-i='${id}'><button class='ic' data-a='eye' aria-label='Show or hide'>${on?'●':'○'}</button><div class='nm' data-a='edit'><b>${esc(n)}</b><small>${esc(sty)}${ed?' · editing':''}</small></div><button class='ic' data-a='more' aria-label='Layer options'>⋯</button></div>`;
 const lr=l=>row(l.id,l.name,l.id==EDIT?S.style:(l.s.style||bs),l.on,l.id==EDIT),grow=G=>`<div class='ly gr${GSEL==G.id?' ed':''}' data-g='${G.id}'><button class='ic' data-a='geye' aria-label='Show or hide group'>${G.on!==false?'●':'○'}</button><div class='nm' data-a='gsel'><b>▸ ${esc(G.name)}</b><small>group · ${LAY.filter(l=>l.g==G.id).length} layers</small></div><button class='ic' data-a='gmore' aria-label='Group options'>⋯</button></div>`;
 el.innerHTML=row('','Base layer',bs,!BOFF,!EDIT)+GRP.map(G=>grow(G)+LAY.filter(l=>l.g==G.id).map(l=>lr(l).replace("class='ly","class='ly in")).join('')).join('')+LAY.filter(l=>!GRP.some(G=>G.id==l.g)).map(lr).join('');if(typeof grpEd=='function')grpEd();
-const b=$('#lyb');b.hidden=!EDIT;if(typeof itemsUI=='function')itemsUI();lyfUI();b.firstElementChild.textContent=EDIT?'Editing “'+((Lx(EDIT)||{}).name||'layer')+'” — changes only affect this layer':''}
+const b=$('#lyb');b.hidden=!EDIT;if(typeof itemsUI=='function')itemsUI();fontUI();b.firstElementChild.textContent=EDIT?'Editing “'+((Lx(EDIT)||{}).name||'layer')+'” — changes only affect this layer':''}
 
-// per-layer font / shape panel (inside the "Editing …" box)
-const SHN={m:'Marker',tr:'Triangle',q:'Quarter marker',mn:'Subdivision'};
-function lyfUI(){let b=$('#lyf');if(!b){b=document.createElement('div');b.id='lyf';$('#lyb').append(b)}
-const L=EDIT&&Lx(EDIT);if(!L){b.innerHTML='';return}
-const f=L.f||{},opt=(cur,first)=>`<option value=''>${first}</option>`+LIB.map(x=>`<option value='${x.id}'${rid(cur)==x.id?' selected':''}>${esc(x.name)}</option>`).join('');
-const own=L.sh||{},keys=Object.keys(own);
-b.innerHTML=`<div class="m" style="margin-top:8px"><b>Font for this layer</b></div><label>Hour / rim font<select id="lyfh">${opt(f.h,'Same as base look')}</select></label><label>Minute font<select id="lyfm">${opt(f.m,f.h?'Same as this layer’s hour font':'Same as base look')}</select></label>
-<div class="m" style="margin-top:8px"><b>Custom shapes in this layer</b></div><div class="m">${keys.length?keys.map(k=>`${SHN[k]||k} <button data-rm="${k}" type="button">Remove</button>`).join(' · '):'None of its own — upload an SVG under Markers / objects (shape “Custom SVG”) and it belongs to this layer only. Until then it uses the base look’s shape.'}</div>`;
-const set=(k,v)=>{const g=L.f||(L.f={});if(v){g[k]=v;g[k+'n']=(LIB.find(x=>x.id==v)||{}).name}else{delete g[k];delete g[k+'n']}if(!g.h&&!g.m)delete L.f;if(v)ensure(v).catch(()=>{});TH={};render();paint();lyfUI()};
-$('#lyfh').onchange=e=>set('h',e.target.value);$('#lyfm').onchange=e=>set('m',e.target.value);
-b.querySelectorAll('[data-rm]').forEach(x=>x.onclick=()=>{delete L.sh[x.dataset.rm];if(!Object.keys(L.sh).length)delete L.sh;render();lyfUI()})}
 
+// export one layer / one shape as its own SVG (same page size and position as the full dial, so it drops back in place)
+function exportPart(only,name,copy){let svg;ONLY=only;try{svg=build()}finally{ONLY=null}
+svg=svg.replace(/<rect id="canvas-bg"[^>]*\/>/,'');
+if(copy){const o=clipSvg(svg,true);(navigator.clipboard?navigator.clipboard.writeText(o):Promise.reject()).then(()=>toast('Copied “'+name+'” — paste into Affinity'),()=>toast('Copy blocked'));return}
+const f=fn().replace(/\.svg$/,'')+'-'+String(name).replace(/[^\w-]+/g,'_')+'.svg',u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'})),a=document.createElement('a');a.href=u;a.download=f;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Exported '+f)}
 const mvL=(L,d)=>{const i=LAY.indexOf(L),j=i+d;if(j<0||j>=LAY.length)return;LAY.splice(i,1);LAY.splice(j,0,L);render();layersUI()};
 (()=>{const d=document.createElement('details');d.innerHTML=`<summary>Layers</summary><div class='g'><div class='w m'>Stack extra styles on top of the base look, e.g. Markers + KonTiki. Tap a layer to edit it. Layers are saved with every look.</div><div class='w' id='lylist'></div><button class='w' id='lyadd'>+ Add layer</button></div>`;
 ctl.firstElementChild.after(d);
 $('#lylist').onclick=e=>{const row=e.target.closest('.ly'),a=e.target.closest('[data-a]');if(!row||!a)return;const id=row.dataset.i,act=a.dataset.a,L=Lx(id);
 if(act=='eye'){if(id)L.on=!L.on;else BOFF=BOFF?0:1;render();layersUI()}
 else if(act=='edit')editLayer(id||null);
-else if(act=='more')menu(a,[['Rename',async()=>{const n=await ask('Rename layer',{val:L.name,ok:'Rename'});if(n){L.name=n;render();layersUI()}}],['Group…',()=>grpPick(L,a)],['Duplicate',()=>{LAY.splice(LAY.indexOf(L)+1,0,{...clone(L),id:uid(),name:L.name+' copy'});render();layersUI()}],['Bring forward',()=>mvL(L,1)],['Send back',()=>mvL(L,-1)],['Delete',async()=>{if(!await ask('Delete layer?',{msg:`“${esc(L.name)}” will be removed from this look.`,ok:'Delete'}))return;if(EDIT==id)editLayer(null);LAY=LAY.filter(x=>x!=L);ITM.forEach(i=>{if(i.ly==id)i.ly=''});render();layersUI()},1]])};
+else if(act=='more'&&!id)menu(a,[['Export base layer SVG',()=>exportPart({l:''},'Base')],['Copy base layer (Affinity)',()=>exportPart({l:''},'Base',1)]])
+else if(act=='more')menu(a,[['Export layer SVG',()=>exportPart({l:id},L.name)],['Copy layer (Affinity)',()=>exportPart({l:id},L.name,1)],['Rename',async()=>{const n=await ask('Rename layer',{val:L.name,ok:'Rename'});if(n){L.name=n;render();layersUI()}}],['Group…',()=>grpPick(L,a)],['Duplicate',()=>{LAY.splice(LAY.indexOf(L)+1,0,{...clone(L),id:uid(),name:L.name+' copy'});render();layersUI()}],['Bring forward',()=>mvL(L,1)],['Send back',()=>mvL(L,-1)],['Delete',async()=>{if(!await ask('Delete layer?',{msg:`“${esc(L.name)}” will be removed from this look.`,ok:'Delete'}))return;if(EDIT==id)editLayer(null);LAY=LAY.filter(x=>x!=L);ITM.forEach(i=>{if(i.ly==id)i.ly=''});render();layersUI()},1]])};
 $('#lyadd').onclick=()=>{const bs=(EDIT?BASE:S).style,L={id:uid(),name:nm(LAY,'Layer'),on:true,s:{style:bs=='KonTiki'?'Diver':'KonTiki',dcirc:false,t1on:false,t2on:false}};LAY.push(L);editLayer(L.id)};
 })();
 // ---- touch guard: on touch screens a slider only moves when you grab its handle and drag sideways; taps and scrolling never change values
@@ -1064,7 +1062,7 @@ $('#dl').onclick=async()=>{let why='unavailable';try{if(!DL&&typeof claude!='und
 // ---- shapes: circles, squares, triangles and imported SVGs; each lives on a layer and moves with it
 const It=id=>ITM.find(i=>i.id==id);
 function cleanIt(a){const n=v=>isFinite(+v)?+v:0;return(Array.isArray(a)?a:[]).filter(i=>i&&['circle','square','triangle','svg','text'].includes(i.k)).map(i=>({id:String(i.id||uid()),name:String(i.name||i.k),k:i.k,ly:String(i.ly||''),on:i.on!==false?1:0,x:n(i.x),y:n(i.y),w:n(i.w)||5,h:n(i.h)||5,r:n(i.r),kx:n(i.kx),ky:n(i.ky),fl:i.fl?1:0,lw:n(i.lw),c:/^#[0-9a-f]{6}$/i.test(i.c||'')?i.c:'',cm:i.k=='svg'&&Array.isArray(i.cm)?i.cm.filter(c=>c&&/^[MLZ]$/.test(c.t)&&Array.isArray(c.p)):undefined,txt:String(i.txt||''),font:String(i.font||''),weight:n(i.weight)||400,sp:n(i.sp)||1,sx:n(i.sx)||1,sy:n(i.sy)||1,sc:n(i.sc)||1,curve:i.curve?1:0,flipX:i.flipX?1:0,flipY:i.flipY?1:0,fill:i.fill!==false,uniform:i.uniform?1:0,rad:i.rad?1:0}))}
-function addItem(k,name,cm,ar){const b=EDIT?BASE:S,sz=Math.max(2,+(b.dia/4).toFixed(2)),i={id:uid(),name:nm(ITM,name),k,ly:EDIT||'',on:1,x:0,y:0,w:ar&&ar<1?sz*ar:sz,h:k=='text'?2.2:(ar&&ar>1?sz/ar:sz),r:0,kx:0,ky:0,fl:0,lw:0,c:'',cm,txt:k=='text'?'DIAL TEXT':'',font:'',weight:400,sp:1,sx:1,sy:1,sc:1,curve:0,flipX:0,flipY:0,fill:true};ITM.push(i);SEL=i.id;render();itemsUI()}
+function addItem(k,name,cm,ar){const b=EDIT?BASE:S,sz=Math.max(2,+(b.dia/4).toFixed(2)),i={id:uid(),name:nm(ITM,name),k,ly:EDIT||'',on:1,x:0,y:0,w:ar&&ar<1?sz*ar:sz,h:k=='text'?2.2:(ar&&ar>1?sz/ar:sz),r:0,kx:0,ky:0,fl:0,lw:k=='text'?0:(+b.lw>0?+b.lw:.12),c:'',cm,txt:k=='text'?'DIAL TEXT':'',font:'',weight:400,sp:1,sx:1,sy:1,sc:1,curve:0,flipX:0,flipY:0,fill:true};ITM.push(i);SEL=i.id;render();itemsUI()}
 function pf(label,i,key,lo,hi,st,len,pair){
  const L=document.createElement('label'),sp=document.createElement('span'),w=document.createElement('div'),s=document.createElement('input'),t=document.createElement('input'),k=len?U.v:1;
  L.dataset.prop=key;L.classList.add('it-control');
@@ -1106,7 +1104,7 @@ $('#ac').onclick=()=>addItem('circle','Circle');$('#asq').onclick=()=>addItem('s
 $('#itf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const cm=await loadSvg(f);addItem('svg',f.name.replace(/\.svg$/i,''),cm.map(c=>({t:c.t,p:c.p.map(v=>+v.toFixed(4))})),cm.ar)}catch(x){toast('That SVG couldn\u2019t be read')}};
 $('#itlist').onclick=e=>{const row=e.target.closest('.ly'),a=e.target.closest('[data-a]');if(!row||!a)return;const i=It(row.dataset.i),act=a.dataset.a;
 if(act=='eye'){i.on=i.on?0:1;render();itemsUI()}else if(act=='sel'){SEL=SEL==i.id?null:i.id;itemsUI()}
-else menu(a,[['Duplicate',()=>{const n={...clone(i),id:uid(),name:i.name+' copy',x:i.x+2,y:i.y-2};ITM.splice(ITM.indexOf(i)+1,0,n);SEL=n.id;render();itemsUI()}],['Bring forward',()=>mvI(i,1)],['Send back',()=>mvI(i,-1)],['Delete',()=>{ITM=ITM.filter(x=>x!=i);if(SEL==i.id)SEL=null;render();itemsUI()},1]])};
+else menu(a,[['Export shape SVG',()=>exportPart({l:i.ly||'',i:i.id,items:1},i.name)],['Copy shape (Affinity)',()=>exportPart({l:i.ly||'',i:i.id,items:1},i.name,1)],['Duplicate',()=>{const n={...clone(i),id:uid(),name:i.name+' copy',x:i.x+2,y:i.y-2};ITM.splice(ITM.indexOf(i)+1,0,n);SEL=n.id;render();itemsUI()}],['Bring forward',()=>mvI(i,1)],['Send back',()=>mvI(i,-1)],['Delete',()=>{ITM=ITM.filter(x=>x!=i);if(SEL==i.id)SEL=null;render();itemsUI()},1]])};
 const sb=document.createElement('button');sb.className='w';sb.textContent='+ Add shape layer (empty)';$('#lyadd').after(sb);
 sb.onclick=()=>{const L={id:uid(),name:nm(LAY,'Shapes'),on:true,s:{style:'None',dcirc:false,t1on:false,t2on:false}};LAY.push(L);render();layersUI();toast('Shape layer added \u2014 choose it in a shape\u2019s Layer menu')}})();
 itemsUI();
@@ -1140,11 +1138,14 @@ const PVT='012347698 Inigma Watches I II III IV X XI',PVS=new Set(),FF={};let PO
 $('#ffol').onchange=async e=>{const fs=[...e.target.files].filter(f=>/\.(ttf|otf|woff)$/i.test(f.name));e.target.value='';if(!fs.length)return toast('No .ttf, .otf or .woff fonts found in that folder');let ok=0,bad=0;
 for(let i=0;i<fs.length;i++){const f=fs[i],dir=(f.webkitRelativePath||'').split('/').slice(0,-1).join(' › ');try{await addFont(f,0,dir);ok++}catch(x){bad++}if(i%6==0){toast(`Reading fonts ${i+1} / ${fs.length}…`);await new Promise(r=>setTimeout(r))}}
 fontUI();toast(`Added ${ok} font${ok==1?'':'s'}${bad?` · ${bad} skipped`:''}`)};
-function fpLab(){[['#fph',CUR.h,CUR.hn,'Built-in single-line font'],['#fpm',CUR.m,CUR.mn,'Same as hour / rim font']].forEach(([q,i,nm,d])=>{const b=$(q);if(b)b.textContent=(i?((LIB.find(x=>x.id==i)||{}).name||nm||'Unknown font'):d)+'  ▾'})}
+function fpLab(){[['#fph',curF('h'),curFn('h'),EDIT?'Same as base look':'Built-in single-line font'],['#fpm',curF('m'),curFn('m'),EDIT?'Same as base look':'Same as hour / rim font']].forEach(([q,i,nm,d])=>{const b=$(q);if(b)b.textContent=(i?((LIB.find(x=>x.id==i)||{}).name||nm||'Unknown font'):d)+'  ▾'})}
 async function fpFace(id){return FF[id]||(FF[id]=(async()=>{const r=await FDB.get(id);if(!r)throw 0;const ff=new FontFace('dsp'+id,r.bytes);await ff.load();document.fonts.add(ff);return'dsp'+id})())}
-function fpHover(k,id){clearTimeout(hv);hv=setTimeout(async()=>{try{const had=!!FC[id];if(id)await ensure(id);if(!POP)return;if(id&&!had)PVS.add(id);const f=id?FC[id]:null;if(k=='h')FH=f;else FM=f;TH={};render()}catch(e){}},70)}
-const fpTgt=()=>POP.sel!==undefined?POP.sel:(CUR[POP.k]||'');
-function fpRestore(){clearTimeout(hv);FH=FC[CUR.h]||null;FM=FC[CUR.m]||null;[...PVS].forEach(i=>{if(i!=CUR.h&&i!=CUR.m)delete FC[i]});PVS.clear();render()}
+let FPO=null;
+function fpHover(k,id){clearTimeout(hv);hv=setTimeout(async()=>{try{const had=!!FC[id];if(id)await ensure(id);if(!POP)return;if(id&&!had)PVS.add(id);const f=id?FC[id]:null;
+if(EDIT){const L=Lx(EDIT);if(L){if(!FPO)FPO={id:EDIT,f:L.f?clone(L.f):null};const g={...(FPO.f||{})};if(id)g[k]=id;else delete g[k];if(g.h||g.m)L.f=g;else delete L.f;TH={};render();return}}
+if(k=='h')FH=f;else FM=f;TH={};render()}catch(e){}},70)}
+const fpTgt=()=>POP.sel!==undefined?POP.sel:(curF(POP.k)||'');
+function fpRestore(){clearTimeout(hv);if(FPO){const L=Lx(FPO.id);if(L){if(FPO.f)L.f=FPO.f;else delete L.f}FPO=null}FH=FC[CUR.h]||null;FM=FC[CUR.m]||null;[...PVS].forEach(i=>{if(i!=CUR.h&&i!=CUR.m)delete FC[i]});PVS.clear();render()}
 function fpClose(ok){if(!POP)return;const{k,sel,pop}=POP;pop.remove();POP=null;clearTimeout(hv);if(ok&&sel!==undefined){PVS.clear();pickFont(k,sel)}else fpRestore()}
 function fpList(){const q=$('#fq').value.trim().toLowerCase(),k=POP.k,cur=fpTgt(),first=k=='h'?'Built-in single-line font':'Same as hour / rim font',g={};
 let h=`<div class="fi${cur?'':' on'}" data-id=""><b>${first}</b><span class="pv" style="font-family:monospace">${PVT}</span></div>`;
