@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dial Studio V4.10.5</title>
+<title>Dial Studio V4.12.0</title>
 <meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dial Studio">
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <script>
@@ -512,7 +512,9 @@ html body.mob #ited{padding:4px 0 8px!important}
 <script src="https://cdn.jsdelivr.net/npm/opentype.js@2.0.0/dist/opentype.min.js"></script>
 <script type="text/plain" id="app1">
 const PI=Math.PI,TAU=PI*2,$=s=>document.querySelector(s);
-const STY=['Numbers','Roman','Markers','Diver','Flieger','Markers + Subdivisions','Panerai','KonTiki','California','Minute Numerals','Cartouche','None'];
+const STY=['Numbers','Roman','Markers','Diver','Flieger','Markers + Subdivisions','Panerai','KonTiki','California','Minute Numerals','Cartouche','Guilloche','None'];
+const GTY=['Wave rosette','Radial rays (sunray)','Radial diamonds','Concentric rings','Waves (vagues)','Basket weave (panier)','Herringbone (chevron)','Honeycomb','Archimedean spiral','Clous de Paris (grid)','Spirograph','Epitrochoid','Rose','Lissajous'];
+const GLIN=/^(Clous|Radial|Concentric|Waves|Basket|Herringbone|Honeycomb|Archimedean)/;
 // ---- schema: [id,label,type(l=length,n=number,a=angle°,b=bool,s=text,c=color,sel),default,options]
 const SHP_=['Bar','Double Bar','Triangle','Diamond','Circle','Custom SVG'],FM_=['Auto','Fill','Outline'];
 const fillOf=id=>{const m=S[{m:'fmM',n:'fmN',t:'fmT'}[id]];return m=='Fill'?1:m=='Outline'?0:S.fill};
@@ -525,6 +527,7 @@ const F=[['Dial',[['style','Style','sel','Numbers',STY],['dia','Dial diameter','
 ['Numerals',[['hsize','Hour text size','l',2.8],['noff','Numerals radial offset','l',0],['msize','Minute text size','l',2],['sx','Scale X','n',1],['sy','Scale Y','n',1],['msx','Minute scale X','n',1],['msy','Minute scale Y','n',1],['skx','Skew X','a',0],['sky','Skew Y','a',0],['trot','Text rotation','a',0],['spacing','Letter spacing','n',1],['weight','Font weight','n',0.09],['wart','Artificial weight (thicken outlines instead)','b',false],['qts','Quarter text scale','n',1.6],['split','Split hour numerals (1|2)','b',false],['hgap','Hour split gap','l',0.4],['showMin','Show minute numbers','b',false],['alignText','Align text to edge','b',false],['invert','Invert lower half text','b',false],['flip6','Flip the 6 upright (so it isn’t a 9)','b',false],['iiii','Roman IIII','b',false],['nmap','Custom numerals — paste a list','nmap',''],['nsep','Split pasted list by','sel','Auto',['Auto','Each character','Custom']],['nsepc','Custom separator','s','']]],
 ['Markers / objects',[['alignObj','Align objects to edge','b',true],['objRot','Object rotation (all)','a',0],['tipw','Triangle tip width (0 = point)','l',0],['tipx','Triangle tip offset','l',0],['dbgap','Double bar gap','l',0.4],['dbtap','Double bar taper','n',0.4],['dbside','Double bar taper edges','sel','Both',['Both','Outer edge','Inner edge']],['well','Lume wells (inset)','b',false],['wellIn','Well inset','l',0.25],...objF('m','Marker','mw','ml','mScale',0.8,3,'Bar'),...objF('tr','Triangle','tw','th','triScale',3,3,'Triangle'),...objF('q','Quarter','qw','ql','qScale',1.6,4,'Bar')]],
 ['Subdivisions',[['minCount','Subdivision count','n',60],...objF('mn','Subdivision','mmw','mml','minScale',0.25,1.2,'Bar'),['splitMin','Split minute numerals','b',false],['mgap','Minute split gap','l',0.4],['mratio','Minute numeral ratio','n',1],['flr','Flieger inner ratio','n',0.7]]],
+['Guilloche',[['gpre','Quick presets','gpre'],['gtype','Pattern','sel','Wave rosette',GTY],['gR','Outer radius','l',14],['gRin','Inner radius','l',5],['gN','Number of lines','n',36],['gf','Waves per turn','n',14],['gamp','Wave height','l',0.7],['gph','Phase shift per line','a',5],['gsR','Fixed circle (teeth)','n',7],['gsr','Rolling circle (teeth)','n',3],['gsd','Pen distance (× rolling radius)','n',0.8],['grn','Rose petals n','n',5],['grd','Rose d (k = n ÷ d)','n',2],['gla','X frequency','n',3],['glb','Y frequency','n',4],['glp','Phase','a',90],['gsp','Line spacing','l',1],['gga','Pattern angle / start angle','a',45],['gcr','Cross-hatch both directions','b',true],['gdn','Diamonds around the dial','n',48],['gdr','Rings of diamonds / spiral turns','n',8],['gwl','Wavelength','l',2],['gbl','Lines per basket cell','n',5],['gring','Draw border circles','b',false],['gcp','Rotated copies','n',1],['gcrot','Rotation per copy (0 = evenly around)','a',0],['gw','Line width','l',0.05],['gres','Smoothness (higher = more nodes, bigger file)','n',180]]],
 ['Cartouche brackets (12 positions)',[['tshow','Show brackets','b',true],['trkH','Track height','l',2.6],['trkT','Track thickness','l',0.25],['tfill','Fill track (solid band instead of outline)','b',false],['tpad','Track padding','l',0.5],['tres','Track resolution','n',24],['alMin','Align minute edge','b',true],['moff','Minute radial offset','l',0],['hoff','Hour radial offset','l',0],['tman','Manual gap','b',false],['tgap','Manual gap angle','a',11.5]]],
 ['Hide / date window',[['hideAll','Hide all hour positions','b',false],['hide','','hide'],['dw','Date window hour (0 = off)','n',0]]],
 ['Spiral / twist',[['spStep','Spiral radius step','l',0],['obTw','Object twist per index','a',0],['txTw','Text twist per index','a',0],['revSp','Reverse spiral','b',false]]]];
@@ -554,15 +557,39 @@ let FH=null,FM=null;const fH=()=>wf(FH||BI),fM=()=>FM?wf(FM):fH();
 let GRP=[],GSEL=null;
 const cleanG=a=>(Array.isArray(a)?a:[]).filter(g=>g&&g.id).map(g=>({id:String(g.id),name:String(g.name||'Group'),on:g.on!==false,x:+g.x||0,y:+g.y||0,rot:+g.rot||0,sc:+g.sc||1,ro:+g.ro||0}));
 // ---- geometry helpers
-function flat(cm,step){const R=[];let cur,px=0,py=0,sx=0,sy=0;
+function flat(cm,step,nc){const NC=nc||12,R=[];let cur,px=0,py=0,sx=0,sy=0;
 const line=(x,y)=>{const n=Math.max(1,Math.ceil(Math.hypot(x-px,y-py)/step));for(let i=1;i<=n;i++)cur.push([px+(x-px)*i/n,py+(y-py)*i/n]);px=x;py=y};
 for(const c of cm){const p=c.p;
 if(c.t=='M'){cur=[[p[0],p[1]]];R.push(cur);px=sx=p[0];py=sy=p[1]}
 else if(c.t=='L')line(p[0],p[1]);
 else if(c.t=='Z'){line(sx,sy);cur.closed=1}
-else{const q=c.t=='Q',x0=px,y0=py;for(let i=1;i<=12;i++){const t=i/12,u=1-t;
+else{const q=c.t=='Q',x0=px,y0=py;for(let i=1;i<=NC;i++){const t=i/NC,u=1-t;
 cur.push(q?[u*u*x0+2*u*t*p[0]+t*t*p[2],u*u*y0+2*u*t*p[1]+t*t*p[3]]:[u*u*u*x0+3*u*u*t*p[0]+3*u*t*t*p[2]+t*t*t*p[4],u*u*u*y0+3*u*u*t*p[1]+3*u*t*t*p[3]+t*t*t*p[5]])}
 px=p[p.length-2];py=p[p.length-1]}}return R}
+// remove the small reversed loops an offset leaves where outline parts get closer than the offset
+function deloop(pts,ref){const ar=l=>{let a=0;for(let i=0;i<l.length;i++){const p=l[i],q=l[(i+1)%l.length];a+=p[0]*q[1]-q[0]*p[1]}return a/2};
+const X=(a,b,c,d)=>{const r0=b[0]-a[0],r1=b[1]-a[1],s0=d[0]-c[0],s1=d[1]-c[1],den=r0*s1-r1*s0;if(Math.abs(den)<1e-12)return null;const t=((c[0]-a[0])*s1-(c[1]-a[1])*s0)/den,u=((c[0]-a[0])*r1-(c[1]-a[1])*r0)/den;return t>1e-9&&t<1-1e-9&&u>1e-9&&u<1-1e-9?[a[0]+t*r0,a[1]+t*r1]:null};
+let i=0,g=0;while(i<pts.length&&g++<6000){const n=pts.length,W=Math.min(80,n-2);let hit=0;
+for(let k=2;k<=W;k++){const j=(i+k)%n,x=X(pts[i],pts[(i+1)%n],pts[j],pts[(j+1)%n]);if(!x)continue;
+const lp=[x];for(let m=1;m<=k;m++)lp.push(pts[(i+m)%n]);
+if(Math.sign(ar(lp))!==ref){const r=pts.slice(i).concat(pts.slice(0,i));pts=[r[0],x,...r.slice(k+1)];i=0;hit=1;break}}
+if(!hit)i++}return pts}
+// Artificial weight done properly: offset the real glyph outlines by d with sharp (mitred) corners so the font keeps its look
+// (round-join stroking made corners bubbly and filled counters). Winding is read from the largest contour, so counters shrink while outers grow.
+function embolden(cm,d){if(!(d>0))return cm;
+const cs=flat(cm,1e9,24).map(c=>{const o=[];for(const q of c){const l=o[o.length-1];if(!l||Math.hypot(q[0]-l[0],q[1]-l[1])>1e-6)o.push(q)}while(o.length>2&&Math.hypot(o[0][0]-o[o.length-1][0],o[0][1]-o[o.length-1][1])<1e-6)o.pop();return o}).filter(c=>c.length>2);
+if(!cs.length)return cm;
+const area=c=>{let a=0;for(let i=0;i<c.length;i++){const p=c[i],q=c[(i+1)%c.length];a+=p[0]*q[1]-q[0]*p[1]}return a/2};
+let big=cs[0],ba=0;for(const c of cs){const a=Math.abs(area(c));if(a>ba){ba=a;big=c}}
+const sg=area(big)>0?1:-1,LIM=2.6,out=[];
+for(const c of cs){const n=c.length,nm=[];
+for(let i=0;i<n;i++){const p=c[i],q=c[(i+1)%n],dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy)||1;nm.push(sg>0?[dy/l,-dx/l]:[-dy/l,dx/l])}
+const pts=[];
+for(let i=0;i<n;i++){const a=nm[(i+n-1)%n],b=nm[i],p=c[i],k=1+a[0]*b[0]+a[1]*b[1];
+if(k>.08){const mx=(a[0]+b[0])/k*d,my=(a[1]+b[1])/k*d;if(Math.hypot(mx,my)<=LIM*d)pts.push([p[0]+mx,p[1]+my]);else{pts.push([p[0]+a[0]*d,p[1]+a[1]*d],[p[0]+b[0]*d,p[1]+b[1]*d])}}
+else pts.push([p[0]+a[0]*d,p[1]+a[1]*d],[p[0]+b[0]*d,p[1]+b[1]*d])}
+const fp=pts.length>3?deloop(pts,Math.sign(area(c))):pts;out.push({t:'M',p:fp[0]});for(let i=1;i<fp.length;i++)out.push({t:'L',p:fp[i]});out.push({t:'Z',p:[]})}
+return out}
 function bb(cm){let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const s of flat(cm,1e9))for(const q of s){a=Math.min(a,q[0]);b=Math.min(b,q[1]);c=Math.max(c,q[0]);d=Math.max(d,q[1])}return a>c?[0,0,0,0]:[a,b,c,d]}
 const cen=cm=>{const b=bb(cm),x=(b[0]+b[2])/2,y=(b[1]+b[3])/2;return mp(cm,(a,c)=>[a-x,c-y])};
 // label: centre on glyph bbox, optional split, skew -> scale -> rotate (same order as the DialLabel group)
@@ -612,6 +639,82 @@ for(let n=1;n<=M;n++){const c=document.createElement('label'),i=document.createE
 c.append(Object.assign(document.createElement('small'),{textContent:n}),i);
 i.oninput=()=>{const o=nmOv(),t=nmTok()[n-1]||'';if(i.value===t)delete o[n];else o[n]=i.value;S.nov=Object.keys(o).length?JSON.stringify(o):'';NM.sig=M+'\u0001'+nmTok().join('\u0002')+'\u0001'+(S.nov||'');sched()};g.append(c)}}
 let svgText='';
+// ---- guilloche builder: closed smooth curves (Catmull-Rom -> cubic Bezier, so few nodes) or clipped straight lines, as one stroked path
+const GP=Math.PI*2,gI=v=>Math.max(1,Math.round(v||0)),gGcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t}return a||1};
+const g3=v=>+v.toFixed(3);
+function gClosed(P){const n=P.length;let d='M'+g3(P[0][0])+' '+g3(-P[0][1]);
+for(let i=0;i<n;i++){const a=P[(i-1+n)%n],b=P[i],c=P[(i+1)%n],e=P[(i+2)%n];
+d+='C'+g3(b[0]+(c[0]-a[0])/6)+' '+g3(-(b[1]+(c[1]-a[1])/6))+' '+g3(c[0]-(e[0]-b[0])/6)+' '+g3(-(c[1]-(e[1]-b[1])/6))+' '+g3(c[0])+' '+g3(-c[1])}
+return d+'Z'}
+function guilD(q){const R=Math.max(.05,q.gR),ty=q.gtype,res=Math.max(24,q.gres|0),grid=/^Clous/.test(ty),lin=GLIN.test(ty),copies=lin?1:gI(q.gcp),step=q.gcrot?q.gcrot:GP/copies;
+const rin=Math.min(Math.max(0,q.gRin),R-.01),curves=[];let d='';
+const fit=P=>{let E=0;for(const a of P)E=Math.max(E,Math.hypot(a[0],a[1]));const k=E>1e-9?R/E:1;return P.map(a=>[a[0]*k,a[1]*k])};
+if(ty=='Wave rosette'){const N=gI(q.gN),fq=gI(q.gf),M=Math.max(48,fq*Math.min(32,Math.max(6,Math.round(res/22))));
+for(let i=0;i<N;i++){const base=N>1?rin+(R-rin)*i/(N-1):R,P=[];for(let j=0;j<M;j++){const a=GP*j/M,r=base+q.gamp*Math.sin(fq*a+i*q.gph);P.push([r*Math.cos(a),r*Math.sin(a)])}curves.push(P)}}
+else if(ty=='Spirograph'||ty=='Epitrochoid'){const A=gI(q.gsR),B=gI(q.gsr),g=gGcd(A,B),turns=B/g,lobes=A/g,M=Math.min(9000,Math.max(res*turns,36*lobes)),pd=q.gsd*B,epi=ty=='Epitrochoid',K=epi?A+B:A-B,P=[];
+for(let j=0;j<M;j++){const t=GP*turns*j/M,kk=K/B*t;P.push(epi?[K*Math.cos(t)-pd*Math.cos(kk),K*Math.sin(t)-pd*Math.sin(kk)]:[K*Math.cos(t)+pd*Math.cos(kk),K*Math.sin(t)-pd*Math.sin(kk)])}
+curves.push(fit(P))}
+else if(ty=='Rose'){const n0=gI(q.grn),d0=gI(q.grd),g=gGcd(n0,d0),n=n0/g,dd=d0/g,per=((n*dd)%2?Math.PI:GP)*dd,M=Math.min(9000,Math.max(Math.round(res*per/GP),24*n)),P=[];
+for(let j=0;j<M;j++){const a=per*j/M,r=Math.cos(n/dd*a);P.push([r*Math.cos(a),r*Math.sin(a)])}curves.push(fit(P))}
+else if(ty=='Lissajous'){const a=gI(q.gla),b=gI(q.glb),M=Math.min(9000,Math.max(res,40*Math.max(a,b))),P=[];
+for(let j=0;j<M;j++){const t=GP*j/M;P.push([Math.sin(a*t+q.glp),Math.sin(b*t)])}curves.push(fit(P))}
+else if(grid){const sp=Math.max(.05,q.gsp),K=Math.floor(R/sp),angs=[q.gga];if(q.gcr)angs.push(q.gga+Math.PI/2);
+for(const al of angs){const ux=Math.cos(al),uy=Math.sin(al),nx=-uy,ny=ux;
+for(let k=-K;k<=K;k++){const o=k*sp;if(Math.abs(o)>=R)continue;const sq=Math.sqrt(R*R-o*o),seg=[];
+if(Math.abs(o)<rin){const t=Math.sqrt(rin*rin-o*o);seg.push([-sq,-t],[t,sq])}else seg.push([-sq,sq]);
+for(const[a,b]of seg)d+='M'+g3(o*nx+a*ux)+' '+g3(-(o*ny+a*uy))+'L'+g3(o*nx+b*ux)+' '+g3(-(o*ny+b*uy))}}}
+if(lin&&!grid){let last='';const rn=rin>.05?rin:0,ga=q.gga,gc=Math.cos(ga),gs=Math.sin(ga);
+const em=(xa,ya,xb,yb)=>{const k=g3(xa)+' '+g3(-ya);d+=(k===last?'':'M'+k)+'L'+g3(xb)+' '+g3(-yb);last=g3(xb)+' '+g3(-yb)};
+const S2=(x1,y1,x2,y2)=>{const dx=x2-x1,dy=y2-y1,A=dx*dx+dy*dy;if(A<1e-12)return;const B=x1*dx+y1*dy,C=x1*x1+y1*y1;
+let D=B*B-A*(C-R*R);if(D<=0)return;D=Math.sqrt(D);const a=Math.max(0,(-B-D)/A),b=Math.min(1,(-B+D)/A);if(b-a<1e-6)return;
+let iv=[[a,b]];if(rn){let E=B*B-A*(C-rn*rn);if(E>0){E=Math.sqrt(E);const u=(-B-E)/A,v=(-B+E)/A;iv=[];if(u>a)iv.push([a,Math.min(u,b)]);if(v<b)iv.push([Math.max(v,a),b])}}
+for(const[u,v]of iv)if(v-u>1e-6)em(x1+dx*u,y1+dy*u,x1+dx*v,y1+dy*v)};
+const Sr=(x1,y1,x2,y2)=>S2(x1*gc-y1*gs,x1*gs+y1*gc,x2*gc-y2*gs,x2*gs+y2*gc);
+const sp=Math.max(.05,q.gsp),wl=Math.max(.1,q.gwl);
+if(/^Radial rays/.test(ty)){const n=gI(q.gN);for(let i=0;i<n;i++){const a=ga+GP*i/n;S2(0,0,R*Math.cos(a),R*Math.sin(a));last=''}}
+else if(/^Radial diamonds/.test(ty)){const n=gI(q.gdn),m=gI(q.gdr),r0=rn;
+for(let z=0;z<m;z++){const ri=r0+(R-r0)*z/m,ro=r0+(R-r0)*(z+1)/m;let P=[];
+for(let j=0;j<2*n;j++){const a=ga+Math.PI*j/n,r=((j+z)%2==0)?ri:ro;P.push([r*Math.cos(a),r*Math.sin(a)])}
+d+='M'+g3(P[0][0])+' '+g3(-P[0][1]);for(let j=1;j<P.length;j++)d+='L'+g3(P[j][0])+' '+g3(-P[j][1]);d+='Z'}}
+else if(/^Concentric/.test(ty)){const n=gI(q.gN);for(let i=0;i<n;i++){const r=n>1?(rn||.3)+(R-(rn||.3))*i/(n-1):R,P=[];for(let j=0;j<48;j++){const a=GP*j/48;P.push([r*Math.cos(a),r*Math.sin(a)])}d+=gClosed(P)}}
+else if(/^Waves|^Herringbone/.test(ty)){const K=Math.floor(R/sp),chev=/^Herr/.test(ty),st=chev?wl/2:Math.min(.25,wl/14);
+for(let k=-K;k<=K;k++){const o=k*sp;let px=null,py;const x0=-R-wl;
+for(let x=x0,m=0;x<=R+wl;m++,x=x0+m*st){const xx=x+(q.gph*k/GP)*wl;let y;
+if(chev)y=o+q.gamp*((m%2)?1:-1);else y=o+q.gamp*Math.sin(GP*(x-x0)/wl+k*q.gph);
+if(px!==null)Sr(px,py,chev?xx:x,y);px=chev?xx:x;py=y}last=''}}
+else if(/^Basket/.test(ty)){const c=sp*2,n=gI(q.gbl),I=Math.ceil(R/c)+1;
+for(let i=-I;i<I;i++)for(let j=-I;j<I;j++){const x0=i*c,y0=j*c;if(Math.hypot(Math.max(Math.abs(x0+c/2)-c/2,0),Math.max(Math.abs(y0+c/2)-c/2,0))>=R)continue;
+const hz=((i+j)%2+2)%2==0;for(let m=0;m<n;m++){const t=(m+.5)/n*c;if(hz)Sr(x0+c*.04,y0+t,x0+c*.96,y0+t);else Sr(x0+t,y0+c*.04,x0+t,y0+c*.96);last=''}}}
+else if(/^Honeycomb/.test(ty)){const h=sp,I=Math.ceil(R/(1.5*h))+1,J=Math.ceil(R/(1.732*h))+2;
+for(let i=-I;i<=I;i++)for(let j=-J;j<=J;j++){const cx=1.5*h*i,cy=1.7320508*h*(j+(((i%2)+2)%2)/2);if(Math.hypot(cx,cy)>R+h*1.1)continue;
+const V=[];for(let k=0;k<4;k++){const a=Math.PI/3*k;V.push([cx+h*Math.cos(a),cy+h*Math.sin(a)])}
+for(let k=0;k<3;k++)Sr(V[k][0],V[k][1],V[k+1][0],V[k+1][1]);last=''}}
+else if(/^Archimedean/.test(ty)){const n=gI(q.gN),tn=Math.max(.25,q.gdr),r0=rn||.2,M=Math.ceil(72*tn);
+for(let i=0;i<n;i++){d+='M';for(let j=0;j<=M;j++){const t=j/M,r=r0+(R-r0)*t,a=ga+GP*tn*t+GP*i/n;d+=(j?'L':'')+g3(r*Math.cos(a))+' '+g3(-r*Math.sin(a))}}}}
+for(let c=0;c<copies;c++){const co=Math.cos(c*step),si=Math.sin(c*step);for(const P of curves)d+=gClosed(c?P.map(a=>[a[0]*co-a[1]*si,a[0]*si+a[1]*co]):P)}
+if(q.gring&&(!lin||grid||true)){const ring=r=>{const P=[];for(let j=0;j<96;j++){const a=GP*j/96;P.push([r*Math.cos(a),r*Math.sin(a)])}return gClosed(P)};d+=ring(R);if(rin>.05&&(ty=='Wave rosette'||lin))d+=ring(rin)}
+return d}
+const DG=Math.PI/180,GPRE={
+'Engine-turned rosette':{gtype:'Wave rosette',gR:14,gRin:5,gN:36,gf:14,gamp:.7,gph:5*DG,gres:180,gcp:1},
+'Soft moiré rings':{gtype:'Wave rosette',gR:14,gRin:3,gN:60,gf:6,gamp:1.2,gph:3*DG,gres:180,gcp:1},
+'Fine sunburst':{gtype:'Wave rosette',gR:14.5,gRin:2,gN:60,gf:16,gamp:.35,gph:2*DG,gres:180,gcp:1},
+'Spirograph star':{gtype:'Spirograph',gR:14,gsR:9,gsr:4,gsd:.9,gres:180,gcp:1},
+'Epitrochoid bloom':{gtype:'Epitrochoid',gR:14,gsR:5,gsr:2,gsd:.7,gres:180,gcp:1},
+'Rose petals':{gtype:'Rose',gR:14,grn:7,grd:2,gres:180,gcp:1},
+'Lissajous knot':{gtype:'Lissajous',gR:14,gla:3,glb:4,glp:90*DG,gres:180,gcp:1},
+'Clous de Paris':{gtype:'Clous de Paris (grid)',gR:14,gRin:0,gsp:1,gga:45*DG,gcr:true,gring:true},
+'Sunray (soleil)':{gtype:'Radial rays (sunray)',gR:14.5,gRin:1.5,gN:240,gga:0,gring:false},
+'Radial diamonds':{gtype:'Radial diamonds',gR:14.5,gRin:3,gdn:36,gdr:7,gga:0,gring:true},
+'Fine radial diamonds':{gtype:'Radial diamonds',gR:14.5,gRin:2,gdn:72,gdr:14,gga:0,gring:true},
+'Concentric rings':{gtype:'Concentric rings',gR:14.5,gRin:1,gN:48,gring:false},
+'Waves (vagues)':{gtype:'Waves (vagues)',gR:14.5,gRin:0,gsp:.8,gamp:.45,gwl:3,gga:0,gph:0,gring:true},
+'Basket weave (panier)':{gtype:'Basket weave (panier)',gR:14.5,gRin:0,gsp:1.1,gbl:5,gga:0,gring:true},
+'Herringbone (chevron)':{gtype:'Herringbone (chevron)',gR:14.5,gRin:0,gsp:.7,gamp:.5,gwl:1.6,gga:0,gph:0,gring:true},
+'Honeycomb':{gtype:'Honeycomb',gR:14.5,gRin:0,gsp:1.3,gga:0,gring:true},
+'Archimedean spiral':{gtype:'Archimedean spiral',gR:14.5,gRin:.5,gN:3,gdr:9,gga:0,gring:false},
+'Grande tapisserie':{gtype:'Clous de Paris (grid)',gR:14.5,gRin:0,gsp:1.8,gga:0,gcr:true,gring:true},
+'Fine linen (toile)':{gtype:'Clous de Paris (grid)',gR:14.5,gRin:0,gsp:.3,gga:0,gcr:true,gring:true},
+'Fanned roses':{gtype:'Rose',gR:14,grn:5,grd:1,gres:180,gcp:8,gcrot:9*DG}};
 function build1(){
 const N=Math.max(1,S.count|0),R=S.ring,A=S.alignText?1:0,AO=S.alignObj?1:0,sg=S.revSp?-1:1,out=[],um=S.showMin?1:0;
 const mulD=1+um*(60/N-1),offD=um*(60/N-1);
@@ -639,7 +742,7 @@ for(let j=1;j<=12;j++){const k2=j%12+1,sw=Math.max(PI/6-info[j].gap-info[k2].gap
 out.push(['m',pl([...loop(Ln,H),...(S.tfill?[]:loop(Ln-2*T,H-2*T))],0,0,md-PI/2,1),0])}}};
 const lbl=(isM,str,x,y,rot,s,rm)=>{const f=isM?fM():fH(),sz=isM?S.msize:S.hsize;
 const o=isM?{sx:S.msx,sy:S.msy,split:S.splitMin,gap:S.mgap}:{sx:S.sx,sy:S.sy,split:S.split&&!rm,gap:S.hgap};
-out.push(['n',pl(lab(f,str,sz,{...o,rot:S.trot,kx:S.skx,ky:S.sky,sp:S.spacing}),x,y,rot,s),f.stroke?sz*S.weight:0,f.stroke||(f.real&&!S.wart)?0:Math.max(0,S.weight-.09)*sz])};
+const cm0=lab(f,str,sz,{...o,rot:S.trot,kx:S.skx,ky:S.sky,sp:S.spacing}),ex=(f.stroke||(f.real&&!S.wart))?0:Math.max(0,S.weight-.09)*sz;out.push(['n',pl(ex>0?embolden(cm0,ex/2/(s||1)):cm0,x,y,rot,s),f.stroke?sz*S.weight:0,0])};
 const pad=j=>String(j).padStart(2,'0');
 const numOf=(i,mul,off)=>{const r0=i*mul+off,j=(((r0%60)+60)%60);return um?j+1:Math.round(r0)+1};
 const pick=(i,mul,off)=>{const n=numOf(i,mul,off);return um?pad(n):String(n)};
@@ -663,12 +766,13 @@ case'California':roman(sq([1,2,10,11]));nums(R,sq([3,4,5,7,8,9]));tk(sq([0]));qk
 case'Minute Numerals':{mk();mins();const m60=60/N;
 ring(N,R*S.mratio+S.noff,T(),(i,k,x,y,rot)=>lbl(1,pad((((i*m60+m60-1)%60)+60)%60+1),x,y,rot,1));
 ring(N,R*S.flr+S.noff,T((k)=>k%2==0),(i,k,x,y,rot)=>lbl(0,cust(i+1)??String(i+1),x,y,rot,1,cust(i+1)!=null));break}
-case'Cartouche':cart()}
+case'Cartouche':cart();break;
+case'Guilloche':{const gd=guilD(S);if(gd)out.push(['g',gd,Math.max(.01,S.gw)])}}
 // Custom text is now managed as independent text items on layers.
 const W=S.dia+2*S.pad,h=W/2,f3=v=>+v.toFixed(3),ink=effInk(),lw=f3(S.lw);
 const st=`stroke="${ink}" stroke-width="${lw}" stroke-linejoin="round"`;
 let g=`<g id="dial"><circle r="${f3(S.dia/2)}" fill="none" ${st}/>${S.hole>0?`<circle r="${f3(S.hole/2)}" fill="none" ${st}/>`:''}</g>`;
-for(const[id,nm]of[['m','markers'],['n','numerals'],['t','text']]){
+for(const[id,nm]of[['m','markers'],['n','numerals'],['t','text'],['g','guilloche']]){
 const it=out.filter(o=>o[0]==id);if(!it.length)continue;g+=`<g id="${nm}">`;
 for(const o of it){const strokeGlyph=o[2]>0;
 g+=`<path d="${o[1]}" ${strokeGlyph?`fill="none" stroke="${ink}" stroke-width="${f3(o[2])}" stroke-linecap="round" stroke-linejoin="round"`:fillOf(id)?`fill="${ink}" fill-rule="${id=='m'?'evenodd':'nonzero'}" ${o[3]>0?`stroke="${ink}" stroke-width="${f3(o[3])}" stroke-linejoin="round"`:'stroke="none"'}`:`fill="none" ${st}`}/>`}
@@ -682,8 +786,8 @@ let tm;const sched=()=>{cancelAnimationFrame(tm);tm=requestAnimationFrame(render
 // number field: slider + − / + buttons + free typing (no cap; slider range grows to follow typed values)
 function numField(f,L,span){const[id,lab,ty,def]=f,len=ty=='l',an=ty=='a';
 const iv=v=>len?v*U.v:an?v*PI/180:v;S[id]=iv(def);
-let mn,mx;if(an){mn=-180;mx=180}else if(id=='count'){mn=1;mx=240}else if(id=='weight'){mn=0;mx=.27}else if(id=='dw'){mn=0;mx=12}else if(def==0||/off|xo|yo|Step|tipx/.test(id)){mx=Math.max(Math.abs(def)*3,len?(/^(lx|ly|cw|ch)$/.test(id)?60:10):5);mn=-mx}else{mn=0;mx=Math.max(def*3,1)}
-const sl=document.createElement('input');sl.type='range';sl.min=mn;sl.max=mx;sl.step='any';sl.value=def;const INT=/^(dw|count|minCount|tres)$/.test(id);if(INT)sl.step=1;
+let mn,mx;if(an){mn=-180;mx=180}else if(id=='count'){mn=1;mx=240}else if(id=='gN'){mn=1;mx=360}else if(id=='gcp'){mn=1;mx=24}else if(id=='gres'){mn=24;mx=720}else if(/^g(sR|sr|rn|rd|f|la|lb|dn|dr|bl)$/.test(id)){mn=1;mx=Math.max(def*3,12)}else if(id=='weight'){mn=0;mx=.27}else if(id=='dw'){mn=0;mx=12}else if(def==0||/off|xo|yo|Step|tipx/.test(id)){mx=Math.max(Math.abs(def)*3,len?(/^(lx|ly|cw|ch)$/.test(id)?60:10):5);mn=-mx}else{mn=0;mx=Math.max(def*3,1)}
+const sl=document.createElement('input');sl.type='range';sl.min=mn;sl.max=mx;sl.step='any';sl.value=def;const INT=/^(dw|count|minCount|tres|gN|gf|gsR|gsr|grn|grd|gla|glb|gcp|gres|gdn|gdr|gbl)$/.test(id);if(INT)sl.step=1;
 const ni=document.createElement('input');ni.type='text';ni.inputMode='decimal';ni.value=def;
 const stp=()=>INT?1:id=='count'?1:id=='weight'?.01/FZ():(len?.1/U.v:an?1:.05)/FZ();
 const apply=(v,src)=>{if(isNaN(v))return;if(INT)v=Math.round(v);S[id]=iv(v);if(v>+sl.max)sl.max=Math.ceil(v*125)/100;if(v<+sl.min)sl.min=v<0?Math.floor(v*125)/100:0;sl.value=v;if(src!='n'||INT)ni.value=+v.toFixed(4);sched()};
@@ -718,6 +822,8 @@ if(ty=='b'){L.className='b';const i=document.createElement('input');i.type='chec
 if(ty=='nmap'){L.className='w nmw';S.nmap='';S.nov='';const sp=document.createElement('span');sp.textContent=lab;const ta=document.createElement('textarea');ta.rows=2;ta.spellcheck=false;ta.placeholder='イチ ニ サン シ ゴ …  (any words, letters or symbols)';ta.oninput=()=>{S.nmap=ta.value;sched()};EL.nmap=ta;
 const h=document.createElement('small');h.className='nmh';h.textContent='Item 1 → numeral 1, item 2 → numeral 2… Edit any box below to override that position. Non-Latin text needs a font that has those glyphs (upload one under Units & fonts).';
 const gr=document.createElement('div');gr.className='nmg';NM.grid=gr;const b=document.createElement('button');b.type='button';b.className='nmb';b.textContent='Clear custom numerals';b.onclick=()=>{S.nmap='';S.nov='';ta.value='';NM.sig='';sched()};L.append(sp,ta,h,gr,b);return L}
+if(ty=='gpre'){const sp=document.createElement('span');sp.textContent=lab;const i=document.createElement('select');i.add(new Option('Choose a preset…',''));Object.keys(GPRE).forEach(k=>i.add(new Option(k,k)));
+i.onchange=()=>{const pr=GPRE[i.value];if(pr){Object.assign(S,{style:'Guilloche'},pr);syncUI();sched()}i.value=''};L.append(sp,i);return L}
 const span=document.createElement('span');span.textContent=lab;let i;
 if(ty=='sel'){i=document.createElement('select');opt.forEach(o=>i.add(new Option(o)));i.value=def;S[id]=def;i.onchange=()=>{S[id]=i.value;sched()}}
 else if(ty=='s'||ty=='c'){i=document.createElement('input');i.type=ty=='s'?'text':'color';i.value=def;S[id]=def;i.oninput=()=>{S[id]=i.value;sched()}}
@@ -1003,7 +1109,7 @@ if(bs.cw>0||bs.ch>0){const W0=parseFloat(page.match(/width=.([0-9.]+)mm/)[1]),w=
 let out=ONLY&&ONLY.l!==''?'':`<g id="base"${tf(bs)}>${(BOFF||(ONLY&&ONLY.items))?'':inner(bsvg,bs)}${itemsSvg('',bs)}</g>`,k=0;
 for(const l of LAY){const G=l.g&&GRP.find(g=>g.id==l.g);if(ONLY&&(ONLY.g?l.g!=ONLY.g:l.id!=ONLY.l))continue;if(!l.on||(G&&G.on===false))continue;k++;const o=l.id==EDIT?{...S}:{...lyBase(l,bs),...l.s},ro=G?+G.ro||0:0;if(ro)o.ring=(+o.ring||0)+ro;
 const sv=ro?ITM.filter(i=>i.ly==l.id).map(i=>[i,i.x,i.y]):[];sv.forEach(([i,x,y])=>{const r=Math.hypot(x,y);if(r>1e-6){i.x=x+ro*x/r;i.y=y+ro*y/r}});let t;
-try{t=withF(l.f,()=>withSh(l,()=>(ONLY&&ONLY.items?'':inner(withS(o,build1),o).replace(/ id=.(markers|numerals|text)./g,(m,a)=>` id="${a}-L${k}"`))+itemsSvg(l.id,o)))}finally{sv.forEach(([i,x,y])=>{i.x=x;i.y=y})}
+try{t=withF(l.f,()=>withSh(l,()=>(ONLY&&ONLY.items?'':inner(withS(o,build1),o).replace(/ id=.(markers|numerals|text|guilloche)./g,(m,a)=>` id="${a}-L${k}"`))+itemsSvg(l.id,o)))}finally{sv.forEach(([i,x,y])=>{i.x=x;i.y=y})}
 const ls=`<g id="layer-${k}-${l.name.replace(/[^\w-]+/g,'_')}"${tf(o)}>${t}</g>`;
 out+=G?`<g id="group-${G.name.replace(/[^\w-]+/g,'_')}" transform="translate(${f3x(G.x)} ${f3x(-G.y)}) rotate(${f3x(-G.rot)}) scale(${f3x(G.sc||1)})">${ls}</g>`:ls}
 return page+out+'</svg>'}
@@ -1422,20 +1528,23 @@ const sv=mk('details',{id:'saves',className:'lst'});sv.innerHTML='<summary>Saves
 // ---- field records (group + id + label node, by position so duplicate ids stay distinct)
 const recs=[];F.forEach(([t,fs],gi)=>{const d=dets0.find(x=>x.querySelector('summary').textContent==t),g=d.querySelector('.g');d.dataset.rg=1;fs.forEach((f,i)=>recs.push({gt:t,id:f[0],lab:g.children[i],key:gi+':'+f[0]}))});
 // ---- relevance: only show settings that affect the current dial style
-const SU={Numbers:'n',Roman:'n',Markers:'m',Diver:'mtq',Flieger:'nf','Markers + Subdivisions':'mk','Markers + Minutes':'mk',Panerai:'nmP',KonTiki:'mt',California:'ntq','Minute Numerals':'mknuf',Cartouche:'ncu',None:''};
+const SU={Numbers:'n',Roman:'n',Markers:'m',Diver:'mtq',Flieger:'nf','Markers + Subdivisions':'mk','Markers + Minutes':'mk',Panerai:'nmP',KonTiki:'mt',California:'ntq','Minute Numerals':'mknuf',Cartouche:'ncu',Guilloche:'g',None:''};
 const SHK={m:'mshape',t:'trshape',q:'qshape',k:'mnshape'},FILK={m:'mfile',t:'trfile',q:'qfile',k:'mnfile'};
 const OG=(gt,id)=>{if(gt=='Markers / objects'){if(/^m(shape|w|l|Scale|rot|off|file)$/.test(id))return'm';if(/^(trshape|trrot|troff|trfile|tw|th|triScale)$/.test(id))return't';if(/^q(shape|w|l|Scale|rot|off|file)$/.test(id))return'q'}
 if(gt=='Subdivisions'&&/^(mnshape|mnrot|mnoff|mnfile|mmw|mml|minScale|minCount)$/.test(id))return'k';return''};
 function rel(gt,id){const f=SU[S.style]??'',h=c=>f.includes(c),any=x=>[...'mtqk'].some(c=>h(c)&&x(c)),obj=any(()=>1),mu=h('n')&&(S.showMin||h('u'));
-if(gt=='Dial'){if(id=='count')return f!==''&&!h('c');if(id=='ring')return f!=='';if(id=='fmM')return obj||h('c');if(id=='fmN')return h('n');if(id=='fmT')return ITM.some(i=>i.k=='text');return true}
+if(gt=='Dial'){if(id=='count')return f!==''&&!h('c')&&!h('g');if(id=='ring')return f!==''&&!h('g');if(id=='fmM')return obj||h('c');if(id=='fmN')return h('n');if(id=='fmT')return ITM.some(i=>i.k=='text');return true}
 if(gt=='Numerals'){if(!h('n'))return false;if(['msize','msx','msy'].includes(id))return mu;if(id=='qts')return h('P');if(id=='split')return!/Roman|Cartouche/.test(S.style);if(id=='hgap')return!!S.split&&!/Roman|Cartouche/.test(S.style);if(id=='iiii')return/Roman|California|Cartouche/.test(S.style);if(id=='showMin')return!h('u');if(id=='invert'||id=='flip6')return!!S.alignText;if(id=='nsepc')return S.nsep=='Custom';if(id=='weight')return true;return true}
 if(gt=='Markers / objects'){const o=OG(gt,id);if(o){if(!h(o))return false;if(id==FILK[o])return S[SHK[o]]=='Custom SVG';return true}
 if(id=='alignObj'||id=='objRot'||id=='well')return obj;if(id=='wellIn')return obj&&!!S.well;if(id=='tipw'||id=='tipx')return any(c=>S[SHK[c]]=='Triangle');if(id=='dbgap'||id=='dbtap'||id=='dbside')return any(c=>S[SHK[c]]=='Double Bar');return true}
 if(gt=='Subdivisions'){const o=OG(gt,id);if(o){if(!h('k'))return false;if(id==FILK.k)return S.mnshape=='Custom SVG';return true}
 if(id=='splitMin')return mu;if(id=='mgap')return mu&&!!S.splitMin;if(id=='mratio')return h('u')&&!h('c');if(id=='flr')return h('f');return false}
 if(gt.startsWith('Cartouche')){if(!h('c'))return false;if(['trkH','trkT','tpad','tres','tman','tfill'].includes(id))return!!S.tshow;if(id=='tgap')return!!S.tshow&&!!S.tman;if(id=='moff')return!S.alMin;return true}
-if(gt=='Hide / date window')return f!=='';
-if(gt=='Spiral / twist'){if(h('c')||!f)return false;if(id=='obTw')return obj;if(id=='txTw')return h('n');return true}
+if(gt=='Guilloche'){if(!h('g'))return false;const t=S.gtype,W=t=='Wave rosette',G=/^Clous/.test(t),SP=t=='Spirograph'||t=='Epitrochoid',LN=GLIN.test(t),T=re=>re.test(t);
+if(['gpre','gtype','gR','gw'].includes(id))return true;if(id=='gRin')return W||LN;if(id=='gN')return W||T(/^(Radial rays|Concentric|Archimedean)/);if(id=='gf')return W;if(id=='gamp')return W||T(/^(Waves|Herring)/);if(id=='gph')return W||T(/^(Waves|Herring)/);if(id=='gwl')return T(/^(Waves|Herring)/);if(id=='gdn')return T(/^Radial diamonds/);if(id=='gdr')return T(/^(Radial diamonds|Archimedean)/);if(id=='gbl')return T(/^Basket/);if(['gsR','gsr','gsd'].includes(id))return SP;if(['grn','grd'].includes(id))return t=='Rose';
+if(['gla','glb','glp'].includes(id))return t=='Lissajous';if(id=='gsp')return G||T(/^(Waves|Basket|Herring|Honeycomb)/);if(id=='gga')return LN;if(id=='gcr')return G;if(id=='gring')return W||LN;if(['gcp','gcrot','gres'].includes(id))return!LN;return true}
+if(gt=='Hide / date window')return f!==''&&!h('g');
+if(gt=='Spiral / twist'){if(h('c')||h('g')||!f)return false;if(id=='obTw')return obj;if(id=='txTw')return h('n');return true}
 const rm=gt.match(/text (\d)$/);if(rm){const p='t'+rm[1];if(id==p+'on')return true;if(!S[p+'on'])return false;if([p+'xo',p+'yo',p+'rot'].includes(id))return!S[p+'rim'];if([p+'off',p+'ang',p+'flip'].includes(id))return!!S[p+'rim'];return true}
 return true}
 function relevant(){recs.forEach(r=>{const na=!rel(r.gt,r.id);r.lab.classList.toggle('na',na);if(r.proxy)r.proxy.classList.toggle('na',na)});dets0.forEach(d=>{if(d.dataset.rg)d.classList.toggle('na',![...d.querySelector('.g').children].some(c=>!c.classList.contains('na')&&!c.hidden))})}
