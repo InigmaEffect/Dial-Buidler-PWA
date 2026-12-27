@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dial Studio V4.13.0</title>
+<title>Dial Studio V4.14.0</title>
 <style id="ui8">
 html body :where(button,select,input:not([type=checkbox]):not([type=range]),textarea,details,.card,dialog,#menu,.ly,.cp,.cp svg,#stage,#stage svg,.tabs,.tabs button,.chip,#toast,#fpop,.opts button,#lyb,.pin,#pv,#cpw){border-radius:2px!important}
 html body input[type=checkbox]{border-radius:2px!important}html body input[type=checkbox]::after{border-radius:1px!important}
@@ -35,6 +35,104 @@ html body #tools{gap:3px}html body #tools button{width:30px;border-color:transpa
 html body .top .bar button{padding:0 7px;letter-spacing:.03em}html body .top button{padding:0 8px}html body .top .brand{display:none}
 html body #lcol .g .w:has(>#ac){grid-template-columns:repeat(2,minmax(0,1fr))!important}
 html body #lcol .g .w:has(>#ac)>button{padding:0 4px;white-space:normal}
+</style><style id="ui9">
+/* ===== v4.14 flat black / white / red. no gradients, no blue, no rounding ===== */
+:root:root:root:root:root:root:root{--bg:#000;--pn:#000;--gl:#0a0a0a;--hv:#151515;--ln:#2b2b2b;--fg:#fff;--mut:#8a8a8a;--acc:#e10600;--sh:none;--glow:none}
+html:root body,html:root body #right,html:root body #side,html:root body #lcol,html:root body #tools,html:root body .top,html:root body details,html:root body .card,html:root body #pv,html:root body #cpw,html:root body #wsp,html:root body dialog,html:root body #menu,html:root body #fpop,html:root body #toast{background:#000!important;background-image:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+html:root body *{border-radius:0!important}
+html:root body .brand i{border-radius:50%!important}
+html:root body button,html:root body select,html:root body input[type=text],html:root body input[type=search],html:root body textarea{background:#000!important;background-image:none!important;border:1px solid #333!important;color:#fff;box-shadow:none!important;transform:none!important}
+html:root body button{min-height:30px;padding:0 10px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;transition:border-color .12s,background .12s}
+html:root body button:hover{border-color:#e10600!important;background:#000!important;color:#fff}
+html:root body button:active{background:#e10600!important}
+html:root body button.p,html:root body #dl,html:root body #ckb{background:#000!important;border:1px solid #e10600!important;color:#fff!important;filter:none!important}
+html:root body button.p:hover,html:root body #dl:hover,html:root body #ckb:hover{background:#e10600!important}
+html:root body input:focus,html:root body select:focus,html:root body textarea:focus{border-color:#e10600!important;box-shadow:none!important;outline:0}
+/* header */
+html:root body .top{border-bottom:1px solid #2b2b2b;padding:0 10px;min-height:46px;gap:0;align-items:stretch;flex-wrap:nowrap;overflow-x:auto}
+html:root body .top>*{display:flex;align-items:center;gap:6px;padding:0 12px;border-right:1px solid #1d1d1d;flex:none}
+html:root body .top>.sp{flex:1;border:0;padding:0}
+html:root body .top .bar{border-left:0;margin:0;gap:4px}
+html:root body .top .grp>b{font-size:9px;letter-spacing:.14em;color:#8a8a8a;text-transform:uppercase}
+html:root body #vtabs.tabs,html:root body .tabs{background:#000!important;border:0!important;padding:0;gap:0;max-width:34vw}
+html:root body .tabs button{border:0!important;border-bottom:2px solid transparent!important;min-height:44px;padding:0 12px;color:#8a8a8a;background:#000!important}
+html:root body .tabs button:hover{color:#fff;border-bottom-color:#555!important}
+html:root body .tabs button.on{color:#fff;border-bottom-color:#e10600!important;box-shadow:none!important}
+html:root body .grp select{min-height:30px;font-size:12px;font-weight:600}
+html:root body #tools button{border-color:transparent!important}html:root body #tools button:hover{border-color:#e10600!important}
+html:root body #tools button.on,html:root body #zb .vk.on{background:#e10600!important;border-color:#e10600!important}
+/* section headers */
+html:root body details{border:1px solid #222!important;margin-bottom:6px}
+html:root body details[open]{border-color:#2b2b2b!important}
+html:root body summary{padding:10px 12px;border-left:3px solid #e10600;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:#0a0a0a}
+/* left: layers + shapes */
+html:root body #lcol{padding:6px;border-right:1px solid #2b2b2b}
+html:root body #lcol .g>.m,html:root body #lcol .g>.w.m{display:none!important}
+html:root body #lcol details>.g{display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px!important;padding:8px!important}
+html:root body #lcol details>.g>*{grid-column:span 1;margin:0}
+html:root body #lcol details>.g>#lylist,html:root body #lcol details>.g>#gred,html:root body #lcol details>.g>#lyadd,html:root body #lcol details>.g>.w{grid-column:1/-1}
+html:root body #lcol .g .w:has(>#ac){grid-column:1/-1;grid-template-columns:1fr 1fr!important}
+html:root body #lcol details>.g>button{width:100%;justify-content:flex-start;text-align:left;white-space:normal;line-height:1.2;padding:6px 8px}
+html:root body #lyadd{border-color:#e10600!important}
+html:root body #lylist{border:1px solid #222;display:block}
+html:root body .ly{display:grid!important;grid-template-columns:22px minmax(0,1fr) 26px;align-items:center;gap:8px;padding:7px 8px!important;margin:0!important;border:0!important;border-bottom:1px solid #1c1c1c!important;border-left:3px solid transparent!important;background:#000!important}
+html:root body .ly:last-child{border-bottom:0!important}
+html:root body .ly.ed{border-left-color:#e10600!important;background:#101010!important}
+html:root body .ly.in{margin-left:14px!important}
+html:root body .ly .nm b{font-size:13px;font-weight:600}
+html:root body .ly .nm small{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#8a8a8a}
+html:root body .ly button.ic{width:22px;min-height:22px;height:22px;padding:0;border-color:transparent!important;color:#e10600;font-size:12px}
+html:root body .ly button.ic[data-a=more],html:root body .ly button.ic[data-a=gmore]{color:#8a8a8a;width:26px}
+html:root body .ly button.ic:hover{border-color:#e10600!important}
+html:root body #lyb{background:#e10600!important;color:#fff;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+html:root body #lyb button{border-color:#fff!important}
+/* right: panels. aligned knob grid */
+html:root body:not(.mob) #side .g{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px 6px!important;padding:10px!important;align-items:start}
+html:root body:not(.mob) #side .g>*{grid-column:1/-1;min-width:0}
+html:root body:not(.mob) #side .g>label{position:relative;display:grid!important;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:8px;margin:0;font-size:12px;color:#bdbdbd}
+html:root body:not(.mob) #side .g>label.b{grid-template-columns:40px minmax(0,1fr);color:#fff}
+html:root body:not(.mob) #side .g>label.w,html:root body:not(.mob) #side .g>label.s4,html:root body:not(.mob) #side .g>label.nmw{display:flex!important;flex-direction:column;align-items:stretch;gap:4px}
+html:root body:not(.mob) #side .g>label.k{grid-column:span 1;grid-template-columns:1fr;grid-template-rows:12px 52px 26px;justify-items:center;align-content:start;gap:4px;text-align:center}
+html:root body:not(.mob) #side .k>span{grid-row:1;order:0;display:block!important;width:100%;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:#8a8a8a;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis!important;min-height:0!important;line-height:12px}
+html:root body:not(.mob) #side .k .kn{grid-row:2;order:0;width:52px;height:52px;max-width:none;cursor:ns-resize}
+html:root body:not(.mob) #side .k>.r{grid-row:3;order:0;width:100%;display:block}
+html:root body:not(.mob) #side .k>.r input{height:26px;min-height:26px;border:1px solid #2b2b2b!important;text-align:center;font:600 12px ui-monospace,Consolas,monospace;padding:0 2px;width:100%}
+html:root body:not(.mob) #side .g>label.na{display:none!important}
+html:root body:not(.mob) #side .g select,html:root body:not(.mob) #side .g input[type=text]:not(.r input){min-height:28px;font-size:12px}
+html:root body:not(.mob) #side .g>label>input[type=color]{width:100%;height:28px;padding:1px;border:1px solid #333}
+html:root body input[type=checkbox]{background:#000!important;border:1px solid #444!important}html:root body input[type=checkbox]:checked{background:#e10600!important;border-color:#e10600!important}
+html:root body input[type=checkbox]::after{background:#fff!important;box-shadow:none!important}
+html:root body:not(.mob) #side .k>.r{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+html:root body:not(.mob) #side .k>.r input{grid-column:1!important;width:100%!important;max-width:none!important;color:#fff!important;border-radius:0!important}
+html:root body:not(.mob) #side .g>label select{width:100%!important;max-width:none!important;color:#fff!important;font-size:12px!important;padding:0 6px}
+html:root body:not(.mob) #side .g>label input[type=text]{width:100%!important;color:#fff!important}
+html:root body .brand{font-size:0!important;padding:0 10px!important}
+html:root body .top>*{padding:0 8px}
+html:root body .top .bar button{padding:0 7px;letter-spacing:.03em}
+html:root body .top .grp>b{display:none}
+html:root body:not(.mob) #side .g>label.k{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:12px 52px 26px!important;padding:0!important;grid-column:span 1!important;width:auto!important;height:auto!important;margin:0!important}
+html:root body:not(.mob) #side .g>label.s2,html:root body:not(.mob) #side .g>label.b,html:root body:not(.mob) #side .g>label.s4{grid-column:1/-1!important;grid-row:auto!important;height:auto!important;align-self:center!important}
+html:root body:not(.mob) #side .g>label.s2{grid-template-columns:112px minmax(0,1fr)!important;flex-direction:row!important}
+html:root body:not(.mob) #side .g>label.b{grid-template-columns:40px minmax(0,1fr)!important;display:grid!important}
+html:root body:not(.mob) #side .g>label.k{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:4px!important;grid-template-columns:none!important;grid-template-rows:none!important}
+html:root body:not(.mob) #side .k>span{order:1!important;grid-row:auto!important;height:12px;flex:none}
+html:root body:not(.mob) #side .k>.kn{order:2!important;grid-row:auto!important;grid-column:auto!important;flex:none;width:52px!important;height:52px!important;margin:0!important}
+html:root body:not(.mob) #side .k>.r{order:3!important;grid-row:auto!important;grid-column:auto!important;flex:none;width:100%!important}
+html:root body:not(.mob) #side .k>.pin{position:absolute!important;top:0;right:0;order:9}
+/* checkpoints, stage */
+html:root body .cp{background:#000!important;border:1px solid #222!important}html:root body .cp.on{border-color:#e10600!important;box-shadow:none!important}
+html:root body .cp:hover{transform:none}
+html:root body #stage{border:1px solid #222;box-shadow:none}
+html:root body .chip{background:#000!important;border:1px solid #333;color:#bdbdbd}html:root body .chip.warn{border-color:#e10600;color:#fff}
+/* light mode */
+html[data-theme="light"]:root body,html[data-theme="light"]:root body #right,html[data-theme="light"]:root body #side,html[data-theme="light"]:root body #lcol,html[data-theme="light"]:root body #tools,html[data-theme="light"]:root body .top,html[data-theme="light"]:root body details,html[data-theme="light"]:root body .card,html[data-theme="light"]:root body #pv,html[data-theme="light"]:root body #cpw,html[data-theme="light"]:root body #wsp,html[data-theme="light"]:root body dialog,html[data-theme="light"]:root body #menu,html[data-theme="light"]:root body #fpop,html[data-theme="light"]:root body #toast{background:#fff!important;color:#000}
+html[data-theme="light"]:root body button,html[data-theme="light"]:root body select,html[data-theme="light"]:root body input[type=text],html[data-theme="light"]:root body input[type=search],html[data-theme="light"]:root body textarea,html[data-theme="light"]:root body .tabs button,html[data-theme="light"]:root body .ly,html[data-theme="light"]:root body .cp{background:#fff!important;color:#000;border-color:#cfcfcf!important}
+html[data-theme="light"]:root body button.p,html[data-theme="light"]:root body #dl,html[data-theme="light"]:root body #ckb{border-color:#e10600!important}
+html[data-theme="light"]:root body summary{background:#f4f4f4;color:#000}html[data-theme="light"]:root body .ly.ed{background:#f4f4f4!important}
+html[data-theme="light"]:root body .tabs button{border:0!important;border-bottom:2px solid transparent!important}html[data-theme="light"]:root body .tabs button.on{border-bottom-color:#e10600!important}
+html[data-theme="light"]:root body #side .g>label,html[data-theme="light"]:root body #side .k>span{color:#444}
+html[data-theme="light"] .kt{stroke:#ddd}html[data-theme="light"] .kb{fill:#fff;stroke:#999}html[data-theme="light"] .kp{stroke:#000}
+html[data-theme="light"]:root body #stage,html[data-theme="light"]:root body #stage svg{background:#fff}
 </style><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dial Studio">
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <script>
@@ -550,7 +648,7 @@ html[data-theme="light"] body .top{background:#fff}html[data-theme="light"] body
 html[data-theme="light"] body button:not(.p){background:#f6f6f6;color:#000}
 html[data-theme="light"] body input,html[data-theme="light"] body select,html[data-theme="light"] body textarea{background:#fff;color:#000}
 </style><meta name="theme-color" content="#000000"></head><body><header class="top">
-<div class="brand"><i></i>Dial Studio V4.13</div>
+<div class="brand"><i></i>Dial Studio V4.14</div>
 <div class="grp"><b>Dial</b><select id="dsel" aria-label="Dial"></select><button class="ic" id="dnew" title="New dial" aria-label="New dial">+</button><button class="ic" id="dm" title="Dial options" aria-label="Dial options">⋯</button></div>
 <div class="grp"><b>Version</b><div class="tabs" id="vtabs"></div><button class="ic" id="vnew" title="New version" aria-label="New version">+</button><button class="ic" id="vm" title="Version options" aria-label="Version options">⋯</button></div>
 <div class="sp"></div>
@@ -1742,4 +1840,4 @@ for(const id of['app1','app2','app3']){const el=document.createElement('script')
 const dets=[...document.querySelectorAll('#ctl details')].filter(d=>{const t=d.querySelector('summary').textContent;return t=='Layers'||t=='Shapes'}),ph=dets.map(d=>{const c=document.createComment('p');d.before(c);return c});
 const place=()=>{const m=document.body.classList.contains('mob')||mq.matches;dets.forEach((d,i)=>{if(m)ph[i].after(d);else{lc.append(d);d.open=true}})};
 place();mq.addEventListener('change',()=>setTimeout(place,30));new MutationObserver(place).observe(document.body,{attributes:true,attributeFilter:['class']});
-const th=document.querySelector('#th');if(th){th.style.display='';th.textContent='\u25d0';th.title='Light / dark';const sv=localStorage.getItem('dialstudio.theme');if(sv)document.documentElement.dataset.theme=sv}})();</script></body></html>
+document.querySelectorAll('#side label.k').forEach(l=>{const t=l.querySelector(':scope>span');if(t)l.title=t.textContent});const th=document.querySelector('#th');if(th){th.style.display='';th.textContent='\u25d0';th.title='Light / dark';const sv=localStorage.getItem('dialstudio.theme');if(sv)document.documentElement.dataset.theme=sv}})();</script></body></html>
