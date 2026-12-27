@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dial Studio V4.14.0</title>
+<title>Dial Studio V4.15.0</title>
 <style id="ui8">
 html body :where(button,select,input:not([type=checkbox]):not([type=range]),textarea,details,.card,dialog,#menu,.ly,.cp,.cp svg,#stage,#stage svg,.tabs,.tabs button,.chip,#toast,#fpop,.opts button,#lyb,.pin,#pv,#cpw){border-radius:2px!important}
 html body input[type=checkbox]{border-radius:2px!important}html body input[type=checkbox]::after{border-radius:1px!important}
@@ -119,6 +119,7 @@ html:root body:not(.mob) #side .k>span{order:1!important;grid-row:auto!important
 html:root body:not(.mob) #side .k>.kn{order:2!important;grid-row:auto!important;grid-column:auto!important;flex:none;width:52px!important;height:52px!important;margin:0!important}
 html:root body:not(.mob) #side .k>.r{order:3!important;grid-row:auto!important;grid-column:auto!important;flex:none;width:100%!important}
 html:root body:not(.mob) #side .k>.pin{position:absolute!important;top:0;right:0;order:9}
+html:root body #bz{border-radius:50%!important}
 /* checkpoints, stage */
 html:root body .cp{background:#000!important;border:1px solid #222!important}html:root body .cp.on{border-color:#e10600!important;box-shadow:none!important}
 html:root body .cp:hover{transform:none}
@@ -648,7 +649,7 @@ html[data-theme="light"] body .top{background:#fff}html[data-theme="light"] body
 html[data-theme="light"] body button:not(.p){background:#f6f6f6;color:#000}
 html[data-theme="light"] body input,html[data-theme="light"] body select,html[data-theme="light"] body textarea{background:#fff;color:#000}
 </style><meta name="theme-color" content="#000000"></head><body><header class="top">
-<div class="brand"><i></i>Dial Studio V4.14</div>
+<div class="brand"><i></i>Dial Studio V4.15</div>
 <div class="grp"><b>Dial</b><select id="dsel" aria-label="Dial"></select><button class="ic" id="dnew" title="New dial" aria-label="New dial">+</button><button class="ic" id="dm" title="Dial options" aria-label="Dial options">⋯</button></div>
 <div class="grp"><b>Version</b><div class="tabs" id="vtabs"></div><button class="ic" id="vnew" title="New version" aria-label="New version">+</button><button class="ic" id="vm" title="Version options" aria-label="Version options">⋯</button></div>
 <div class="sp"></div>
@@ -684,7 +685,7 @@ const lumOf=c=>{const m=/^#?([0-9a-f]{6})$/i.exec(c||'');if(!m)return 1;const v=
 const effInk=(o=S)=>o.bga&&String(o.ink).toLowerCase()=='#1c1c1c'?(lumOf(o.bgc)<.18?'#ffffff':'#1c1c1c'):o.ink;
 const setStage=t=>{const s=document.getElementById('stage'),o=s.querySelector(':scope>svg:not(#gz)');if(o)o.remove();s.insertAdjacentHTML('afterbegin',t)};
 const objF=(p,nm,w,l,sc,dw,dl,ds)=>[[p+'shape',nm+' shape','sel',ds,SHP_],[w,nm+' width','l',dw],[l,nm+' length','l',dl],[sc,nm+' scale','n',1],[p+'rot',nm+' rotation','a',0],[p+'off',nm+' radial offset','l',0],[p+'file',nm+' custom SVG','file']];
-const F=[['Dial',[['style','Style','sel','Numbers',STY],['dia','Dial diameter','l',32],['ring','Index ring radius','l',12],['count','Count','n',12],['hole','Centre hole Ø','l',1.5],['pad','Page padding','l',3],['ink','Line colour','c','#1c1c1c'],['lw','Line weight','l',0.12],['fill','Fill shapes & glyphs','b',true],['fmM','Objects: fill / outline','sel','Auto',FM_],['fmN','Numerals: fill / outline','sel','Auto',FM_],['fmT','Text fill / outline','sel','Auto',FM_]]],
+const F=[['Dial',[['style','Style','sel','Numbers',STY],['dia','Dial diameter','l',32],['ring','Index ring radius','l',12],['count','Count','n',12],['hole','Centre hole Ø','l',1.5],['bzon','Buffer zone (watch case guide)','b',false],['bzd','Buffer zone Ø','l',30],['bzdim','Dim area outside buffer','b',true],['pad','Page padding','l',3],['ink','Line colour','c','#1c1c1c'],['lw','Line weight','l',0.12],['fill','Fill shapes & glyphs','b',true],['fmM','Objects: fill / outline','sel','Auto',FM_],['fmN','Numerals: fill / outline','sel','Auto',FM_],['fmT','Text fill / outline','sel','Auto',FM_]]],
 ['Position & canvas',[['lx','Move layer X','l',0],['ly','Move layer Y','l',0],['lrot','Rotate layer','a',0],['lsc','Scale layer','n',1],['dcirc','Draw dial circle & hole','b',true],['cw','Canvas width (0 = auto)','l',0],['ch','Canvas height (0 = auto)','l',0],['bgc','Canvas colour','c','#000000'],['bga','Auto-contrast line colour','b',true]]],
 ['Numerals',[['hsize','Hour text size','l',2.8],['noff','Numerals radial offset','l',0],['msize','Minute text size','l',2],['sx','Scale X','n',1],['sy','Scale Y','n',1],['msx','Minute scale X','n',1],['msy','Minute scale Y','n',1],['skx','Skew X','a',0],['sky','Skew Y','a',0],['trot','Text rotation','a',0],['spacing','Letter spacing','n',1],['weight','Font weight','n',0.09],['wart','Artificial weight (thicken outlines instead)','b',false],['qts','Quarter text scale','n',1.6],['split','Split hour numerals (1|2)','b',false],['hgap','Hour split gap','l',0.4],['showMin','Show minute numbers','b',false],['alignText','Align text to edge','b',false],['invert','Invert lower half text','b',false],['flip6','Flip the 6 upright (so it isn’t a 9)','b',false],['iiii','Roman IIII','b',false],['nmap','Custom numerals — paste a list','nmap',''],['nsep','Split pasted list by','sel','Auto',['Auto','Each character','Custom']],['nsepc','Custom separator','s','']]],
 ['Markers / objects',[['alignObj','Align objects to edge','b',true],['objRot','Object rotation (all)','a',0],['tipw','Triangle tip width (0 = point)','l',0],['tipx','Triangle tip offset','l',0],['dbgap','Double bar gap','l',0.4],['dbtap','Double bar taper','n',0.4],['dbside','Double bar taper edges','sel','Both',['Both','Outer edge','Inner edge']],['well','Lume wells (inset)','b',false],['wellIn','Well inset','l',0.25],...objF('m','Marker','mw','ml','mScale',0.8,3,'Bar'),...objF('tr','Triangle','tw','th','triScale',3,3,'Triangle'),...objF('q','Quarter','qw','ql','qScale',1.6,4,'Bar')]],
@@ -1012,7 +1013,13 @@ return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/20
 $('#cp').onclick=async()=>{const out=clipSvg(svgText,true);try{await navigator.clipboard.writeText(out);$('#cp').textContent='Copied'}catch(e){const t=document.createElement('textarea');t.value=out;document.body.append(t);t.select();try{document.execCommand('copy');$('#cp').textContent='Copied'}catch(x){$('#cp').textContent='Copy blocked'}t.remove()}setTimeout(()=>$('#cp').textContent='Copy SVG',1600)};
 // zoom: buttons, wheel, drag-pan, pinch
 const Z={s:1,x:0,y:0},stg=$('#stage'),P=new Map();
-function applyZ(){fineTag();const v=$('#stage>svg:not(#gz)');if(v){v.style.transformOrigin='0 0';v.style.transform=`translate(${Z.x}px,${Z.y}px) scale(${Z.s})`}}
+function bzUpd(){let e=document.getElementById('bz');const st=document.getElementById('stage');
+if(!S.bzon||!st||!(S.bzd>0)){if(e)e.remove();return}
+const m=/width="([0-9.]+)mm" height="([0-9.]+)mm"/.exec(svgText||'');if(!m)return;const r=st.getBoundingClientRect(),pw=+m[1],ph=+m[2],u=Math.min(r.width/pw,r.height/ph)*Z.s,d=S.bzd*u;
+if(!e){e=document.createElement('div');e.id='bz';st.append(e)}
+e.style.cssText=`position:absolute;pointer-events:none;z-index:5;box-sizing:border-box;border-radius:50%;border:1.5px dashed #e10600;left:${Z.x+Z.s*r.width/2-d/2}px;top:${Z.y+Z.s*r.height/2-d/2}px;width:${d}px;height:${d}px;${S.bzdim?'box-shadow:0 0 0 4000px rgba(0,0,0,.6);':''}`;
+e.title='Buffer zone: everything outside this line is hidden behind the case'}
+function applyZ(){fineTag();try{bzUpd()}catch(x){}const v=$('#stage>svg:not(#gz)');if(v){v.style.transformOrigin='0 0';v.style.transform=`translate(${Z.x}px,${Z.y}px) scale(${Z.s})`}}
 function zoomAt(f,cx,cy){const n=Math.min(40,Math.max(1,Z.s*f));f=n/Z.s;Z.x=cx-(cx-Z.x)*f;Z.y=cy-(cy-Z.y)*f;Z.s=n;if(n==1)Z.x=Z.y=0;applyZ()}
 const ctr=()=>{const r=stg.getBoundingClientRect();return[r.width/2,r.height/2]};
 $('#zi').onclick=()=>zoomAt(1.5,...ctr());$('#zo').onclick=()=>zoomAt(1/1.5,...ctr());$('#zf').onclick=()=>{Z.s=1;Z.x=Z.y=0;applyZ()};
@@ -1718,7 +1725,7 @@ const SHK={m:'mshape',t:'trshape',q:'qshape',k:'mnshape'},FILK={m:'mfile',t:'trf
 const OG=(gt,id)=>{if(gt=='Markers / objects'){if(/^m(shape|w|l|Scale|rot|off|file)$/.test(id))return'm';if(/^(trshape|trrot|troff|trfile|tw|th|triScale)$/.test(id))return't';if(/^q(shape|w|l|Scale|rot|off|file)$/.test(id))return'q'}
 if(gt=='Subdivisions'&&/^(mnshape|mnrot|mnoff|mnfile|mmw|mml|minScale|minCount)$/.test(id))return'k';return''};
 function rel(gt,id){const f=SU[S.style]??'',h=c=>f.includes(c),any=x=>[...'mtqk'].some(c=>h(c)&&x(c)),obj=any(()=>1),mu=h('n')&&(S.showMin||h('u'));
-if(gt=='Dial'){if(id=='count')return f!==''&&!h('c')&&!h('g');if(id=='ring')return f!==''&&!h('g');if(id=='fmM')return obj||h('c');if(id=='fmN')return h('n');if(id=='fmT')return ITM.some(i=>i.k=='text');return true}
+if(gt=='Dial'){if(id=='bzd'||id=='bzdim')return!!S.bzon;if(id=='count')return f!==''&&!h('c')&&!h('g');if(id=='ring')return f!==''&&!h('g');if(id=='fmM')return obj||h('c');if(id=='fmN')return h('n');if(id=='fmT')return ITM.some(i=>i.k=='text');return true}
 if(gt=='Numerals'){if(!h('n'))return false;if(['msize','msx','msy'].includes(id))return mu;if(id=='qts')return h('P');if(id=='split')return!/Roman|Cartouche/.test(S.style);if(id=='hgap')return!!S.split&&!/Roman|Cartouche/.test(S.style);if(id=='iiii')return/Roman|California|Cartouche/.test(S.style);if(id=='showMin')return!h('u');if(id=='invert'||id=='flip6')return!!S.alignText;if(id=='nsepc')return S.nsep=='Custom';if(id=='weight')return true;return true}
 if(gt=='Markers / objects'){const o=OG(gt,id);if(o){if(!h(o))return false;if(id==FILK[o])return S[SHK[o]]=='Custom SVG';return true}
 if(id=='alignObj'||id=='objRot'||id=='well')return obj;if(id=='wellIn')return obj&&!!S.well;if(id=='tipw'||id=='tipx')return any(c=>S[SHK[c]]=='Triangle');if(id=='dbgap'||id=='dbtap'||id=='dbside')return any(c=>S[SHK[c]]=='Double Bar');return true}
