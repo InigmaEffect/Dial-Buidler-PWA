@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dial Studio V4.12.0</title>
+<title>Dial Studio V4.13.0</title>
 <meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dial Studio">
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <script>
@@ -485,8 +485,41 @@ html body.mob #side details.act:not(.lst)>.g>label:not(.b){min-height:74px!impor
 html body.mob #side details.act:not(.lst)>.g>label.b{min-height:40px!important}
 html body.mob #side .g>.m,html body.mob #side .g>.w.m{padding:0 2px!important}
 html body.mob #ited{padding:4px 0 8px!important}
-</style><style id="ui6">html body #ctl label.nmw{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:4px!important;grid-column:1/-1!important;height:auto!important;max-height:none!important;overflow:visible!important}html body #ctl label.nmw>span{white-space:normal!important;width:auto!important}html body #ctl label.nmw textarea{width:100%!important;display:block}html body #ctl .nmg{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(64px,1fr))!important}#ctl textarea{width:100%;box-sizing:border-box;background:var(--gl,#111);color:var(--fg,#eee);border:1px solid var(--ln,#333);border-radius:6px;padding:6px 8px;font:inherit;resize:vertical;min-height:44px}#ctl .nmh{display:block;color:var(--mut,#888);font-size:11px;line-height:1.4;margin:4px 0 6px}#ctl .nmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:4px;margin:4px 0}#ctl .nmg label{display:flex;flex-direction:column;gap:1px;margin:0;padding:0}#ctl .nmg small{font-size:9px;color:var(--mut,#888)}#ctl .nmg input{width:100%;box-sizing:border-box;padding:4px 5px;min-width:0}#ctl .nmb{margin-top:4px;background:none;color:var(--mut,#888);border:1px solid var(--ln,#333);border-radius:6px;padding:4px 10px;cursor:pointer;font:inherit;font-size:12px}</style><meta name="theme-color" content="#000000"></head><body><header class="top">
-<div class="brand"><i></i>Dial Studio V4.6</div>
+</style><style id="ui6">html body #ctl label.nmw{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:4px!important;grid-column:1/-1!important;height:auto!important;max-height:none!important;overflow:visible!important}html body #ctl label.nmw>span{white-space:normal!important;width:auto!important}html body #ctl label.nmw textarea{width:100%!important;display:block}html body #ctl .nmg{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(64px,1fr))!important}#ctl textarea{width:100%;box-sizing:border-box;background:var(--gl,#111);color:var(--fg,#eee);border:1px solid var(--ln,#333);border-radius:6px;padding:6px 8px;font:inherit;resize:vertical;min-height:44px}#ctl .nmh{display:block;color:var(--mut,#888);font-size:11px;line-height:1.4;margin:4px 0 6px}#ctl .nmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:4px;margin:4px 0}#ctl .nmg label{display:flex;flex-direction:column;gap:1px;margin:0;padding:0}#ctl .nmg small{font-size:9px;color:var(--mut,#888)}#ctl .nmg input{width:100%;box-sizing:border-box;padding:4px 5px;min-width:0}#ctl .nmb{margin-top:4px;background:none;color:var(--mut,#888);border:1px solid var(--ln,#333);border-radius:6px;padding:4px 10px;cursor:pointer;font:inherit;font-size:12px}</style><style id="ui7">
+html body #tools{grid-column:1!important}
+html body main{grid-template-columns:42px 250px minmax(0,1fr) minmax(330px,400px)!important}
+html body #lcol{grid-column:2!important;grid-row:1!important;overflow-y:auto;overflow-x:hidden;border-right:1px solid var(--ln);background:var(--bg);padding:8px;min-width:0;min-height:0;scrollbar-width:thin}
+html body #right{grid-column:3!important}html body #side{grid-column:4!important}
+html body.mob #lcol{display:none!important}
+html body #lcol details{margin:0 0 8px;border:1px solid var(--ln);background:var(--pn)}
+html body #lcol details>.g{display:block;padding:4px 10px 10px}html body #lcol details>.g>*{margin-bottom:6px}
+/* knobs on desktop: 4 per row, compact */
+html body:not(.mob) #side .g{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px 6px!important;padding:6px 10px 12px!important}
+html body:not(.mob) #side .g>*{grid-column:1/-1}
+html body:not(.mob) #side .g>label.k{grid-column:span 1;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+html body:not(.mob) #side .g>label.s2,html body:not(.mob) #side .g>label.b{grid-column:span 2}
+html body:not(.mob) #side .g>label.r2,html body:not(.mob) #side .g>.r2{grid-row:auto}
+html body:not(.mob) #side .k .kn{display:block;width:100%;max-width:54px;touch-action:none;cursor:ns-resize;order:1}
+html body:not(.mob) #side .k>span{order:2;font-size:10px;text-transform:uppercase;letter-spacing:.04em;line-height:1.15;min-height:2.3em;width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html body:not(.mob) #side .k>.r{order:3;width:100%;display:block}
+html body:not(.mob) #side .k>.r button,html body:not(.mob) #side .k>input[type=range]{display:none}
+html body:not(.mob) #side .k>.r input{text-align:center;min-height:24px;padding:1px 2px;font:600 12px ui-monospace,Consolas,monospace;border-radius:4px;width:100%;border:1px solid var(--ln)}
+html body:not(.mob) #side .k>span{white-space:normal!important;text-overflow:clip!important}
+html body:not(.mob) #side .g>label.s2{flex-direction:column!important;align-items:stretch!important;gap:2px;align-self:start;height:auto}html body:not(.mob) #side .g>label.s2 select{min-height:30px;height:30px;font-size:12px}
+html body:not(.mob) #side .k>.pin{display:none}html body:not(.mob) #side .k:hover>.pin{display:block;position:absolute;top:0;right:0}
+html body:not(.mob) #side .g>label.k{position:relative}
+.kn.act .kb{fill:var(--acc);stroke:var(--acc)}.kn:hover .kb{stroke:var(--acc)}
+html body #side summary,html body #lcol summary{text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+/* light mode */
+:root[data-theme="light"]:root:root:root:root:root{--bg:#fff;--pn:#fff;--fg:#000;--mut:#666;--ln:#d6d6d6;--acc:#e10600;--hv:#f0f0f0;--gl:#f6f6f6;color-scheme:light}
+html[data-theme="light"] body,html[data-theme="light"] body #right,html[data-theme="light"] body #side,html[data-theme="light"] body #lcol,html[data-theme="light"] body #tools{background:#fff!important;color:#000}
+html[data-theme="light"] .kt{stroke:#ddd}html[data-theme="light"] .kb{fill:#fff;stroke:#999}html[data-theme="light"] .kp{stroke:#000}
+html[data-theme="light"] body #stage,html[data-theme="light"] body #stage svg{background:#fff}
+html[data-theme="light"] body .top{background:#fff}html[data-theme="light"] body details{background:#fff}
+html[data-theme="light"] body button:not(.p){background:#f6f6f6;color:#000}
+html[data-theme="light"] body input,html[data-theme="light"] body select,html[data-theme="light"] body textarea{background:#fff;color:#000}
+</style><meta name="theme-color" content="#000000"></head><body><header class="top">
+<div class="brand"><i></i>Dial Studio V4.13</div>
 <div class="grp"><b>Dial</b><select id="dsel" aria-label="Dial"></select><button class="ic" id="dnew" title="New dial" aria-label="New dial">+</button><button class="ic" id="dm" title="Dial options" aria-label="Dial options">⋯</button></div>
 <div class="grp"><b>Version</b><div class="tabs" id="vtabs"></div><button class="ic" id="vnew" title="New version" aria-label="New version">+</button><button class="ic" id="vm" title="Version options" aria-label="Version options">⋯</button></div>
 <div class="sp"></div>
@@ -496,7 +529,7 @@ html body.mob #ited{padding:4px 0 8px!important}
 <aside id="side"><div class="sbar"><input type="search" id="q" placeholder="Search settings…" aria-label="Search settings"><button id="rs" title="Reset this version to defaults">Reset</button></div><div id="lyb" hidden><span></span></div><div id="ctl"></div></aside>
 <div id="right">
 <section id="pv" class="card"><div id="stage"></div><div id="zb"><button id="zo" aria-label="Zoom out">−</button><button id="zf">Fit</button><button id="zi" aria-label="Zoom in">+</button><button id="zas" title="Actual size (1:1)">1:1</button><button class="ic" id="zcal" title="Calibrate screen" aria-label="Calibrate screen">⌖</button><span class="chip" id="fz" hidden></span></div><div id="info"></div>
-<div class="bar"><button class="ic un" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button><button class="ic re" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">↷</button><button class="p" id="dl">Download SVG</button><button id="cp">Copy SVG</button><button id="cpe" title="Copy only the dial elements: no centre hole, outer border or canvas">Copy elements</button></div></section>
+<div class="bar"><button class="ic un" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button><button class="ic re" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">↷</button><button class="p" id="dl">Download SVG</button><button id="cp">Copy SVG</button><button id="cpe" title="Copy only the dial elements: no centre hole, outer border or canvas">Copy elements</button><button id="exb" title="Clean exports: no page border, flat (no groups), exact size">Export ▾</button></div></section>
 <section id="cpw" class="card"><div class="ch"><h4>Checkpoints</h4><span class="chip" id="st"></span><div class="cpn"><button class="ic" id="cpl" aria-label="Previous checkpoint" title="Previous checkpoint (←)">‹</button><button class="ic" id="cpr" aria-label="Next checkpoint" title="Next checkpoint (→)">›</button></div></div><div class="strip" id="cps"></div></section>
 </div></main>
 <div id="menu" hidden></div><dialog id="dg"></dialog>
@@ -815,6 +848,9 @@ const bw=c-a||1,bh=d-b||1,cx=(a+c)/2,cy=(b+d)/2,o=[];
 subs.forEach(s=>{const pts=rdp(s.pts.map(q=>[(q[0]-cx)/bw,(q[1]-cy)/bh]),.004);o.push({t:'M',p:pts[0]});pts.slice(1).forEach(q=>o.push({t:'L',p:q}));if(s.cl)o.push({t:'Z',p:[]})});
 if(!o.length)throw 0;o.ar=bw/bh;return o}finally{h.remove()}}
 const ctl=$('#ctl'),EL={},HB={};
+const CART_LOOK={hsize:3.63127,noff:-3.60663,msize:1.29001,sx:.56651,sy:1.5085,msx:1.07676,msy:.64501,weight:.08278,wart:true,alignText:true,trkH:.55447,trkT:.12342,tpad:.28325,tres:49,hoff:-1.6927};
+// choosing Cartouche applies the signature look, but only to settings still at their defaults (never overwrites your edits)
+function cartLook(pv,nv){if(nv!='Cartouche'||pv=='Cartouche')return;for(const k in CART_LOOK){if(!(k in DEF))continue;const a=S[k],b=DEF[k];if(typeof a=='number'?Math.abs(a-b)<1e-9:a===b)S[k]=CART_LOOK[k]}syncUI()}
 function mkField(f){const[id,lab,ty,def,opt]=f;const L=document.createElement('label');
 if(ty=='hide'){L.className='w';L.innerHTML='<span>Hide hour positions</span>';const d=document.createElement('div');d.className='hs';
 [12,1,2,3,4,5,6,7,8,9,10,11].forEach(n=>{const c=document.createElement('label');c.className='b';const i=document.createElement('input');i.type='checkbox';i.onchange=()=>{S['h'+n%12]=i.checked;sched()};HB[n%12]=i;c.append(i,n);d.append(c)});L.append(d);return L}
@@ -825,7 +861,7 @@ const gr=document.createElement('div');gr.className='nmg';NM.grid=gr;const b=doc
 if(ty=='gpre'){const sp=document.createElement('span');sp.textContent=lab;const i=document.createElement('select');i.add(new Option('Choose a preset…',''));Object.keys(GPRE).forEach(k=>i.add(new Option(k,k)));
 i.onchange=()=>{const pr=GPRE[i.value];if(pr){Object.assign(S,{style:'Guilloche'},pr);syncUI();sched()}i.value=''};L.append(sp,i);return L}
 const span=document.createElement('span');span.textContent=lab;let i;
-if(ty=='sel'){i=document.createElement('select');opt.forEach(o=>i.add(new Option(o)));i.value=def;S[id]=def;i.onchange=()=>{S[id]=i.value;sched()}}
+if(ty=='sel'){i=document.createElement('select');opt.forEach(o=>i.add(new Option(o)));i.value=def;S[id]=def;i.onchange=()=>{const pv=S[id];S[id]=i.value;if(id=='style')cartLook(pv,i.value);sched()}}
 else if(ty=='s'||ty=='c'){i=document.createElement('input');i.type=ty=='s'?'text':'color';i.value=def;S[id]=def;i.oninput=()=>{S[id]=i.value;sched()}}
 else if(ty=='file'){i=document.createElement('input');i.type='file';i.accept='.svg';i.onchange=async()=>{try{setShp(id.slice(0,-4),await loadSvg(i.files[0]));sched()}catch(e){alert('That SVG could not be read.')}}}
 else return numField(f,L,span);
@@ -880,7 +916,7 @@ function syncUI(){for(const id in inp){const q=inp[id],v=S[id],x=+(q.len?v/U.v:q
 if(x>+q.sl.max)q.sl.max=Math.ceil(x*125)/100;if(x<+q.sl.min)q.sl.min=x<0?Math.floor(x*125)/100:0;q.sl.value=x;q.ni.value=x}
 for(const id in EL){const e=EL[id];if(e.type=='file'||!(id in S))continue;if(e.type=='checkbox')e.checked=S[id];else e.value=S[id]}
 for(let j=0;j<12;j++)if(HB[j])HB[j].checked=S['h'+j]}
-function loadSn(sn,force){setLay(sn);setS(sn);syncUI();$$('#ctl input[type=range]').forEach(fillR);useFonts(force&&sn.f?sn.f:effF(sn));render();layersUI()}
+function loadSn(sn,force){EDIT=null;BASE=null;setLay(sn);setS(sn);syncUI();$$('#ctl input[type=range]').forEach(fillR);useFonts(force&&sn.f?sn.f:effF(sn));render();layersUI()}
 const fillR=r=>r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min||1)*100)+'%');
 function thumb(sn){const ly=[LAY,EDIT,BASE,BOFF,ITM,SEL,GRP],a=JSON.stringify(S),b=JSON.stringify(SHPC),sf=[FH,FM],tf=effF(sn);try{FH=FC[rid(tf.h,tf.hn)]||null;FM=FC[rid(tf.m,tf.mn)]||null;setLay(sn);setS(sn);return thumbBg(build().replace(/ width="[^"]*mm" height="[^"]*mm"/,'').replace(/ id="[a-z]+"/g,''))}catch(e){return''}finally{FH=sf[0];FM=sf[1];[LAY,EDIT,BASE,BOFF,ITM,SEL,GRP]=ly;Object.assign(S,JSON.parse(a));for(const k in SHPC)delete SHPC[k];Object.assign(SHPC,JSON.parse(b))}}
 // ---- project model: PRJ={cur,dials:[{id,name,cur,vs:[{id,name,work,base,cps:[{id,name,t,sn}]}]}]}
@@ -1012,8 +1048,8 @@ const findV=id=>{for(const d of PRJ.dials){const v=d.vs.find(x=>x.id==id);if(v)r
 function histCommit(id){const v=findV(id);if(!v)return;const h=hsv(v),n=sortj(v.work);if(n!=h.c){h.u.push(h.c);if(h.u.length>200)h.u.shift();h.r=[];h.c=n}hbtn()}
 function histQueue(){const id=VV().id;clearTimeout(histQueue.t);histQueue.t=setTimeout(()=>histCommit(id),450)}
 function hbtn(){const v=VV(),h=hsv(v);$$('.un').forEach(b=>b.disabled=!h.u.length&&sortj(v.work)==h.c);$$('.re').forEach(b=>b.disabled=!h.r.length)}
-function undo(){const v=VV();histCommit(v.id);const h=hsv(v);if(!h.u.length)return toast('Nothing to undo');h.r.push(h.c);h.c=h.u.pop();v.work=JSON.parse(h.c);loadSn(v.work);toast('Undone')}
-function redo(){const v=VV(),h=hsv(v);histCommit(v.id);if(!h.r.length)return toast('Nothing to redo');h.u.push(h.c);h.c=h.r.pop();v.work=JSON.parse(h.c);loadSn(v.work);toast('Redone')}
+function undo(){const v=VV();histCommit(v.id);const h=hsv(v);if(!h.u.length)return toast('Nothing to undo');h.r.push(h.c);const eid=EDIT;h.c=h.u.pop();v.work=JSON.parse(h.c);loadSn(v.work);if(eid&&Lx(eid))editLayer(eid);toast('Undone')}
+function redo(){const v=VV(),h=hsv(v);histCommit(v.id);if(!h.r.length)return toast('Nothing to redo');h.u.push(h.c);const eid=EDIT;h.c=h.r.pop();v.work=JSON.parse(h.c);loadSn(v.work);if(eid&&Lx(eid))editLayer(eid);toast('Redone')}
 $$('.un').forEach(b=>b.onclick=undo);$$('.re').forEach(b=>b.onclick=redo);
 async function saveSvg(){if(window.showSaveFilePicker){try{const h=await showSaveFilePicker({suggestedName:fn(),types:[{description:'SVG image',accept:{'image/svg+xml':['.svg']}}]});const w=await h.createWritable();await w.write(svgText);await w.close();return toast('Saved '+h.name)}catch(e){if(e&&e.name=='AbortError')return}}$('#dl').click()}
 addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const k=e.key.toLowerCase(),t=e.target;
@@ -1124,18 +1160,37 @@ const b=$('#lyb');b.hidden=!EDIT;if(typeof itemsUI=='function')itemsUI();fontUI(
 
 
 // export one layer / one shape as its own SVG (same page size and position as the full dial, so it drops back in place)
-function exportPart(only,name,copy){let svg;ONLY=only;try{svg=build()}finally{ONLY=null}
-svg=svg.replace(/<rect id="canvas-bg"[^>]*\/>/,'');
-if(copy){const o=clipSvg(svg,true);(navigator.clipboard?navigator.clipboard.writeText(o):Promise.reject()).then(()=>toast('Copied “'+name+'” — paste into Affinity'),()=>toast('Copy blocked'));return}
-const f=fn().replace(/\.svg$/,'')+'-'+String(name).replace(/[^\w-]+/g,'_')+'.svg',u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'})),a=document.createElement('a');a.href=u;a.download=f;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Exported '+f)}
+// tight export: crops to the real bounds of the artwork (stroke included), drops the page frame/background, flattens every group into single-level elements with the transforms and styles baked in, and keeps true mm size
+function tightSvg(svg,copy){const h=document.createElement('div');h.style.cssText='position:fixed;left:-99999px;top:0;width:800px;height:800px;visibility:hidden;pointer-events:none';h.innerHTML=svg;document.body.append(h);
+try{const root=h.querySelector('svg');root.querySelectorAll('#canvas-bg,#page-frame').forEach(n=>n.remove());
+const mat=e=>{const ch=[];for(let n=e;n&&n!==root;n=n.parentNode)ch.push(n);let m=new DOMMatrix();for(let i=ch.length-1;i>=0;i--){const t=ch[i].transform&&ch[i].transform.baseVal;if(t&&t.numberOfItems){const c=t.consolidate().matrix;m=m.multiply(new DOMMatrix([c.a,c.b,c.c,c.d,c.e,c.f]))}}return m};
+const hex=c=>{const q=/rgba?\(([^)]+)\)/.exec(c);if(!q)return c;const v=q[1].split(/[ ,\/]+/).map(Number);return'#'+v.slice(0,3).map(x=>Math.round(x).toString(16).padStart(2,'0')).join('')};
+const items=[];let x0=1e18,y0=1e18,x1=-1e18,y1=-1e18;
+root.querySelectorAll('path,rect,circle,ellipse,line,polyline,polygon,text').forEach(e=>{if(e.closest('defs,clipPath,mask,symbol'))return;const cs=getComputedStyle(e),fill=cs.fill,str=cs.stroke,hasF=fill&&fill!='none',hasS=str&&str!='none'&&parseFloat(cs.strokeWidth)>0;if(!hasF&&!hasS)return;
+let bb;try{bb=e.getBBox()}catch(x){return}if(!(bb.width||bb.height))return;const M=mat(e),sc=Math.sqrt(Math.abs(M.a*M.d-M.b*M.c)),pad=hasS?parseFloat(cs.strokeWidth)*sc/2:0;
+for(const[x,y]of[[bb.x,bb.y],[bb.x+bb.width,bb.y],[bb.x,bb.y+bb.height],[bb.x+bb.width,bb.y+bb.height]]){const px=M.a*x+M.c*y+M.e,py=M.b*x+M.d*y+M.f;x0=Math.min(x0,px-pad);y0=Math.min(y0,py-pad);x1=Math.max(x1,px+pad);y1=Math.max(y1,py+pad)}
+items.push({e,M,cs,hasF,hasS})});
+if(!items.length)return svg;const w=x1-x0,hh=y1-y0,k=copy?96/25.4*cpk():1,n=v=>+v.toFixed(5);
+const base=new DOMMatrix().scale(k).translate(-x0,-y0);
+const body=items.map(({e,M,cs,hasF,hasS})=>{const c=e.cloneNode(false);['class','style','transform','id'].forEach(a=>c.removeAttribute(a));const T=base.multiply(M);
+c.setAttribute('fill',hasF?hex(cs.fill):'none');if(hasF&&cs.fillRule=='evenodd')c.setAttribute('fill-rule','evenodd');if(hasF&&+cs.fillOpacity<1)c.setAttribute('fill-opacity',cs.fillOpacity);
+if(hasS){c.setAttribute('stroke',hex(cs.stroke));c.setAttribute('stroke-width',cs.strokeWidth.replace('px',''));c.setAttribute('stroke-linecap',cs.strokeLinecap);c.setAttribute('stroke-linejoin',cs.strokeLinejoin);if(cs.strokeLinejoin=='miter')c.setAttribute('stroke-miterlimit',cs.strokeMiterlimit);if(+cs.strokeOpacity<1)c.setAttribute('stroke-opacity',cs.strokeOpacity)}else c.setAttribute('stroke','none');
+if(+cs.opacity<1)c.setAttribute('opacity',cs.opacity);
+if(!(Math.abs(T.a-1)<1e-9&&Math.abs(T.d-1)<1e-9&&Math.abs(T.b)<1e-9&&Math.abs(T.c)<1e-9&&Math.abs(T.e)<1e-9&&Math.abs(T.f)<1e-9))c.setAttribute('transform',`matrix(${[T.a,T.b,T.c,T.d,T.e,T.f].map(n).join(' ')})`);
+if(e.tagName=='text')c.textContent=e.textContent;return c.outerHTML.replace(/<\/(path|rect|circle|ellipse|line|polyline|polygon)>/,'')}).join('\n');
+const W=n(w*k),H=n(hh*k);return `<?xml version="1.0" encoding="UTF-8"?>\n`+(copy?`<svg xmlns="http://www.w3.org/2000/svg" width="${W}px" height="${H}px" viewBox="0 0 ${W} ${H}">`:`<svg xmlns="http://www.w3.org/2000/svg" width="${W}mm" height="${H}mm" viewBox="0 0 ${W} ${H}">`)+'\n'+body+'\n</svg>'}finally{h.remove()}}
+function exportPart(only,name,copy,tight,noDial){let svg;ONLY=only;try{svg=build()}finally{ONLY=null}
+svg=svg.replace(/<rect id="canvas-bg"[^>]*\/>/,'');if(noDial)svg=svg.replace(/<g id="dial">.*?<\/g>/g,'');if(tight)svg=tightSvg(svg,copy);
+if(copy){const o=tight?svg:clipSvg(svg,true);(navigator.clipboard?navigator.clipboard.writeText(o):Promise.reject()).then(()=>toast('Copied “'+name+'” — paste into Affinity'),()=>toast('Copy blocked'));return}
+const f=fn().replace(/\.svg$/,'')+'-'+String(name).replace(/[^\w-]+/g,'_')+(tight?'-tight':'')+'.svg',u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'})),a=document.createElement('a');a.href=u;a.download=f;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Exported '+f)}
 const mvL=(L,d)=>{const i=LAY.indexOf(L),j=i+d;if(j<0||j>=LAY.length)return;LAY.splice(i,1);LAY.splice(j,0,L);render();layersUI()};
 (()=>{const d=document.createElement('details');d.innerHTML=`<summary>Layers</summary><div class='g'><div class='w m'>Stack extra styles on top of the base look, e.g. Markers + KonTiki. Tap a layer to edit it. Layers are saved with every look.</div><div class='w' id='lylist'></div><button class='w' id='lyadd'>+ Add layer</button></div>`;
 ctl.firstElementChild.after(d);
 $('#lylist').onclick=e=>{const row=e.target.closest('.ly'),a=e.target.closest('[data-a]');if(!row||!a)return;const id=row.dataset.i,act=a.dataset.a,L=Lx(id);
 if(act=='eye'){if(id)L.on=!L.on;else BOFF=BOFF?0:1;render();layersUI()}
 else if(act=='edit')editLayer(id||null);
-else if(act=='more'&&!id)menu(a,[['Copy only the base layer',()=>exportPart({l:''},'Base',1)],['Export only the base layer (SVG)',()=>exportPart({l:''},'Base')]])
-else if(act=='more')menu(a,[['Copy only this layer',()=>exportPart({l:id},L.name,1)],['Export only this layer (SVG)',()=>exportPart({l:id},L.name)],['Rename',async()=>{const n=await ask('Rename layer',{val:L.name,ok:'Rename'});if(n){L.name=n;render();layersUI()}}],['Group…',()=>grpPick(L,a)],['Duplicate',()=>{LAY.splice(LAY.indexOf(L)+1,0,{...clone(L),id:uid(),name:L.name+' copy'});render();layersUI()}],['Bring forward',()=>mvL(L,1)],['Send back',()=>mvL(L,-1)],['Delete',async()=>{if(!await ask('Delete layer?',{msg:`“${esc(L.name)}” will be removed from this look.`,ok:'Delete'}))return;if(EDIT==id)editLayer(null);LAY=LAY.filter(x=>x!=L);ITM.forEach(i=>{if(i.ly==id)i.ly=''});render();layersUI()},1]])};
+else if(act=='more'&&!id)menu(a,[['Copy only the base layer',()=>exportPart({l:''},'Base',1)],['Export only the base layer (SVG)',()=>exportPart({l:''},'Base')],['Copy tight (no page, no groups)',()=>exportPart({l:''},'Base',1,1)],['Export tight (no page, no groups)',()=>exportPart({l:''},'Base',0,1)]])
+else if(act=='more')menu(a,[['Copy only this layer',()=>exportPart({l:id},L.name,1)],['Export only this layer (SVG)',()=>exportPart({l:id},L.name)],['Copy tight (no page, no groups)',()=>exportPart({l:id},L.name,1,1)],['Export tight (no page, no groups)',()=>exportPart({l:id},L.name,0,1)],['Rename',async()=>{const n=await ask('Rename layer',{val:L.name,ok:'Rename'});if(n){L.name=n;render();layersUI()}}],['Group…',()=>grpPick(L,a)],['Duplicate',()=>{LAY.splice(LAY.indexOf(L)+1,0,{...clone(L),id:uid(),name:L.name+' copy'});render();layersUI()}],['Bring forward',()=>mvL(L,1)],['Send back',()=>mvL(L,-1)],['Delete',async()=>{if(!await ask('Delete layer?',{msg:`“${esc(L.name)}” will be removed from this look.`,ok:'Delete'}))return;if(EDIT==id)editLayer(null);LAY=LAY.filter(x=>x!=L);ITM.forEach(i=>{if(i.ly==id)i.ly=''});render();layersUI()},1]])};
 $('#lyadd').onclick=()=>{const bs=(EDIT?BASE:S).style,L={id:uid(),name:nm(LAY,'Layer'),on:true,s:{style:bs=='KonTiki'?'Diver':'KonTiki',dcirc:false,t1on:false,t2on:false}};LAY.push(L);editLayer(L.id)};
 })();
 // ---- touch guard: on touch screens a slider only moves when you grab its handle and drag sideways; taps and scrolling never change values
@@ -1215,7 +1270,7 @@ $('#ac').onclick=()=>addItem('circle','Circle');$('#asq').onclick=()=>addItem('s
 $('#itf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const cm=await loadSvg(f);addItem('svg',f.name.replace(/\.svg$/i,''),cm.map(c=>({t:c.t,p:c.p.map(v=>+v.toFixed(4))})),cm.ar)}catch(x){toast('That SVG couldn\u2019t be read')}};
 $('#itlist').onclick=e=>{const row=e.target.closest('.ly'),a=e.target.closest('[data-a]');if(!row||!a)return;const i=It(row.dataset.i),act=a.dataset.a;
 if(act=='eye'){i.on=i.on?0:1;render();itemsUI()}else if(act=='sel'){SEL=SEL==i.id?null:i.id;itemsUI()}
-else menu(a,[['Copy only this shape',()=>exportPart({l:i.ly||'',i:i.id,items:1},i.name,1)],['Export only this shape (SVG)',()=>exportPart({l:i.ly||'',i:i.id,items:1},i.name)],['Duplicate',()=>{const n={...clone(i),id:uid(),name:i.name+' copy',x:i.x+2,y:i.y-2};ITM.splice(ITM.indexOf(i)+1,0,n);SEL=n.id;render();itemsUI()}],['Bring forward',()=>mvI(i,1)],['Send back',()=>mvI(i,-1)],['Delete',()=>{ITM=ITM.filter(x=>x!=i);if(SEL==i.id)SEL=null;render();itemsUI()},1]])};
+else menu(a,[['Copy only this shape',()=>exportPart({l:i.ly||'',i:i.id,items:1},i.name,1)],['Export only this shape (SVG)',()=>exportPart({l:i.ly||'',i:i.id,items:1},i.name)],['Copy tight (no page, no groups)',()=>exportPart({l:i.ly||'',i:i.id,items:1},i.name,1,1)],['Export tight (no page, no groups)',()=>exportPart({l:i.ly||'',i:i.id,items:1},i.name,0,1)],['Duplicate',()=>{const n={...clone(i),id:uid(),name:i.name+' copy',x:i.x+2,y:i.y-2};ITM.splice(ITM.indexOf(i)+1,0,n);SEL=n.id;render();itemsUI()}],['Bring forward',()=>mvI(i,1)],['Send back',()=>mvI(i,-1)],['Delete',()=>{ITM=ITM.filter(x=>x!=i);if(SEL==i.id)SEL=null;render();itemsUI()},1]])};
 const sb=document.createElement('button');sb.className='w';sb.textContent='+ Add shape layer (empty)';$('#lyadd').after(sb);
 sb.onclick=()=>{const L={id:uid(),name:nm(LAY,'Shapes'),on:true,s:{style:'None',dcirc:false,t1on:false,t2on:false}};LAY.push(L);render();layersUI();toast('Shape layer added \u2014 choose it in a shape\u2019s Layer menu')}})();
 itemsUI();
@@ -1227,6 +1282,7 @@ $('#cpe').onclick=async()=>{const t=clipSvg(svgText.replace(/<rect id="canvas-bg
 function elBounds(){const t=svgText.replace(/<rect id="canvas-bg"[^>]*\/>/,'').replace(/<g id="dial">.*?<\/g>/g,''),d=document.createElement('div');d.style.cssText='position:fixed;left:-9999px;top:0;width:800px;height:800px;visibility:hidden';d.innerHTML=t;document.body.append(d);
 try{const sv=d.querySelector('svg');sv.setAttribute('width','800');sv.setAttribute('height','800');const b=sv.getBBox();let sw=0;sv.querySelectorAll('[stroke]').forEach(e=>{if(e.getAttribute('stroke')!='none')sw=Math.max(sw,+e.getAttribute('stroke-width')||0)});return{w:b.width,h:b.height,sw}}catch(e){return null}finally{d.remove()}}
 // one-time calibration of copy size for the paste target (Affinity scales pasted SVG by its own document settings)
+$('#exb').onclick=e=>{const sel=EDIT?{l:EDIT}:{l:''},nm=EDIT?(Lx(EDIT)||{}).name||'Layer':'Base';menu(e.currentTarget,[['Copy selected layer — tight',()=>exportPart(sel,nm,1,1)],['Export selected layer — tight SVG',()=>exportPart(sel,nm,0,1)],['Copy all elements — tight (no ring or hole)',()=>exportPart(null,'Elements',1,1,1)],['Export all elements — tight SVG',()=>exportPart(null,'Elements',0,1,1)],['Copy whole dial — tight',()=>exportPart(null,'Dial',1,1)],['Export whole dial — tight SVG',()=>exportPart(null,'Dial',0,1)]])};
 (()=>{const b=document.createElement('button');b.id='cpcal';b.textContent='Calibrate copy';b.title='Fix the pasted size for Affinity';$('#cpe').after(b);
 b.onclick=async()=>{const bb=elBounds(),E=bb?+(bb.w+bb.sw).toFixed(3):0,G=bb?bb.w:0,fm=x=>(+x.toFixed(2));
 const r=await ask('Calibrate copy size',{msg:`1) Click <b>Copy elements</b> and paste into Affinity.<br>2) Select the pasted group and read its <b>W</b> in mm. Expected: <b>${bb?fm(E):'?'} mm wide</b> (${bb?fm(G):'?'} mm geometry-only, ${bb?fm(bb.h+bb.sw):'?'} mm tall incl. strokes). Affinity shows one of the two widths, depending on its stroke-bounds setting; the width and height can legitimately differ if the artwork has gaps at 3 and 9 o’clock.<br>3) Type what Affinity shows below (just the number, mm), then Apply. Then copy again and paste — it will be exact. Type <b>reset</b> to clear the correction. Current correction: ×${+cpk().toFixed(5)}`,val:'',ok:'Apply'});
@@ -1245,7 +1301,7 @@ function grpEd(){const el=$('#gred');if(!el)return;const G=GRP.find(g=>g.id==GSE
 (()=>{const lst=$('#lylist'),ed=document.createElement('div');ed.id='gred';ed.className='w';ed.hidden=true;ed.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:10px';lst.after(ed);
 lst.addEventListener('click',e=>{const row=e.target.closest('.ly.gr'),a=e.target.closest('[data-a]');if(!row||!a)return;e.stopImmediatePropagation();const G=GRP.find(g=>g.id==row.dataset.g),act=a.dataset.a;if(!G)return;
 if(act=='geye'){G.on=G.on===false;render();layersUI()}else if(act=='gsel'){GSEL=GSEL==G.id?null:G.id;layersUI()}
-else menu(a,[['Copy only this group',()=>exportPart({g:G.id},G.name,1)],['Export only this group (SVG)',()=>exportPart({g:G.id},G.name)],['Rename',async()=>{const n=await ask('Rename group',{val:G.name,ok:'Rename'});if(n){G.name=n;render();layersUI()}}],['Bring forward',()=>mvG(G,1)],['Send back',()=>mvG(G,-1)],['Ungroup',()=>{LAY.forEach(l=>{if(l.g==G.id)l.g=''});GRP=GRP.filter(x=>x!=G);GSEL=null;render();layersUI()}],['Delete group & layers',async()=>{if(!await ask('Delete group?',{msg:`“${esc(G.name)}” and its layers will be removed.`,ok:'Delete'}))return;const ids=LAY.filter(l=>l.g==G.id).map(l=>l.id);if(ids.includes(EDIT))editLayer(null);LAY=LAY.filter(l=>l.g!=G.id);ITM.forEach(i=>{if(ids.includes(i.ly))i.ly=''});GRP=GRP.filter(x=>x!=G);GSEL=null;render();layersUI()},1]])},true);
+else menu(a,[['Copy only this group',()=>exportPart({g:G.id},G.name,1)],['Export only this group (SVG)',()=>exportPart({g:G.id},G.name)],['Copy tight (no page, no groups)',()=>exportPart({g:G.id},G.name,1,1)],['Export tight (no page, no groups)',()=>exportPart({g:G.id},G.name,0,1)],['Rename',async()=>{const n=await ask('Rename group',{val:G.name,ok:'Rename'});if(n){G.name=n;render();layersUI()}}],['Bring forward',()=>mvG(G,1)],['Send back',()=>mvG(G,-1)],['Ungroup',()=>{LAY.forEach(l=>{if(l.g==G.id)l.g=''});GRP=GRP.filter(x=>x!=G);GSEL=null;render();layersUI()}],['Delete group & layers',async()=>{if(!await ask('Delete group?',{msg:`“${esc(G.name)}” and its layers will be removed.`,ok:'Delete'}))return;const ids=LAY.filter(l=>l.g==G.id).map(l=>l.id);if(ids.includes(EDIT))editLayer(null);LAY=LAY.filter(l=>l.g!=G.id);ITM.forEach(i=>{if(ids.includes(i.ly))i.ly=''});GRP=GRP.filter(x=>x!=G);GSEL=null;render();layersUI()},1]])},true);
 const mkb=(t,f)=>{const b=document.createElement('button');b.className='w';b.textContent=t;b.onclick=f;return b};
 $('#lyadd').after(mkb('Duplicate base layer',dupBase),mkb('+ New group',()=>{newGrp();render();layersUI()}));layersUI()})();
 // ---- font folder import + hover-preview picker
@@ -1553,9 +1609,9 @@ const KN=[],A0=Math.PI*.75,SW=Math.PI*1.5;
 const arc=(a,b)=>{const p=t=>[(24+19*Math.cos(t)).toFixed(2),(24+19*Math.sin(t)).toFixed(2)],s=p(a),e=p(b);return`M${s[0]} ${s[1]}A19 19 0 ${b-a>Math.PI?1:0} 1 ${e[0]} ${e[1]}`};
 function kup(l){const q=l._q,k=l._k.children,c=Math.min(1,Math.max(0,(q.value-q.min)/((q.max-q.min)||1))),a=A0+SW*c;k[0].setAttribute('d',arc(A0,A0+SW));k[1].setAttribute('d',arc(A0,A0+Math.max(.02,SW*c)));k[3].setAttribute('x2',24+11*Math.cos(a));k[3].setAttribute('y2',24+11*Math.sin(a))}
 function mkKnob(l,q){const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 48 48');s.setAttribute('class','kn');s.innerHTML='<path class="kt"/><path class="kv"/><circle class="kb" cx="24" cy="24" r="12"/><line class="kp" x1="24" y1="24"/>';l._q=q;l._k=s;l.prepend(s);KN.push(l);kup(l);let d=null;
-s.addEventListener('pointerdown',e=>{e.preventDefault();s.setPointerCapture(e.pointerId);d={id:e.pointerId,x:e.clientX,y:e.clientY,v:+q.value}});
-s.addEventListener('pointermove',e=>{if(!d||e.pointerId!=d.id)return;const t=(d.y-e.clientY)+(e.clientX-d.x)*.6;q.value=Math.min(+q.max,Math.max(+q.min,d.v+t/150*(+q.max-+q.min)/FZ()));q.dispatchEvent(new Event('input',{bubbles:true}));kup(l)});
-['pointerup','pointercancel'].forEach(t=>s.addEventListener(t,()=>d=null))}
+s.addEventListener('pointerdown',e=>{e.preventDefault();s.setPointerCapture(e.pointerId);d={id:e.pointerId,x:e.clientX,y:e.clientY,v:+q.value,f:e.ctrlKey||e.metaKey};s.classList.add('act')});
+s.addEventListener('pointermove',e=>{if(!d||e.pointerId!=d.id)return;const f=e.ctrlKey||e.metaKey;if(f!=d.f){d.f=f;d.x=e.clientX;d.y=e.clientY;d.v=+q.value}const t=(d.y-e.clientY)+(e.clientX-d.x)*.6;q.value=Math.min(+q.max,Math.max(+q.min,d.v+t/150*(+q.max-+q.min)/FZ()*(f?.04:1)));q.dispatchEvent(new Event('input',{bubbles:true}));kup(l)});
+['pointerup','pointercancel'].forEach(t=>s.addEventListener(t,()=>{d=null;s.classList.remove('act')}));s.addEventListener('wheel',e=>{e.preventDefault();q.value=Math.min(+q.max,Math.max(+q.min,+q.value+(e.deltaY<0?1:-1)*(+q.max-+q.min)/(e.ctrlKey||e.metaKey?2000:100)));q.dispatchEvent(new Event('input',{bubbles:true}));kup(l)},{passive:false})}
 recs.forEach(r=>{const l=r.lab,q=l.querySelector(':scope>input[type=range]');
 if(q&&l.querySelector(':scope>.r')){l.classList.add('k');mkKnob(l,q)}else if(l.querySelector('.hs'))l.classList.add('s4','r2');else if(l.querySelector(':scope>select,:scope>input[type=text]'))l.classList.add('s2');else if(l.querySelector(':scope>input[type=file]'))l.classList.add('s4')});
 // ---- pins: any setting can be starred; pinned ones live in the Pinned panel (PC) / Pins tab (mobile)
@@ -1650,5 +1706,9 @@ async tx(m,f){const d=await this.open();return new Promise((res,rej)=>{const t=d
 get:k=>KV.tx('readonly',s=>s.get(k)),set:(k,v)=>KV.tx('readwrite',s=>s.put(v,k)),del:k=>KV.tx('readwrite',s=>s.delete(k)),keys:()=>KV.tx('readonly',s=>s.getAllKeys())};
 (async()=>{try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}
 window.__IDBPRJ=await KV.get('prj').catch(()=>null);
-for(const id of['app1','app2']){const el=document.createElement('script');el.textContent=document.getElementById(id).textContent;document.body.append(el)}})();
-</script></body></html>
+for(const id of['app1','app2','app3']){const el=document.createElement('script');el.textContent=document.getElementById(id).textContent;document.body.append(el)}})();
+</script><script type="text/plain" id="app3">(()=>{const mq=matchMedia('(max-width:820px)'),lc=document.createElement('aside');lc.id='lcol';document.querySelector('#right').before(lc);
+const dets=[...document.querySelectorAll('#ctl details')].filter(d=>{const t=d.querySelector('summary').textContent;return t=='Layers'||t=='Shapes'}),ph=dets.map(d=>{const c=document.createComment('p');d.before(c);return c});
+const place=()=>{const m=document.body.classList.contains('mob')||mq.matches;dets.forEach((d,i)=>{if(m)ph[i].after(d);else{lc.append(d);d.open=true}})};
+place();mq.addEventListener('change',()=>setTimeout(place,30));new MutationObserver(place).observe(document.body,{attributes:true,attributeFilter:['class']});
+const th=document.querySelector('#th');if(th){th.style.display='';th.textContent='\u25d0';th.title='Light / dark';const sv=localStorage.getItem('dialstudio.theme');if(sv)document.documentElement.dataset.theme=sv}})();</script></body></html>
