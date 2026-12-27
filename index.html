@@ -4,7 +4,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dial Studio V4.13.0</title>
-<meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dial Studio">
+<style id="ui8">
+html body :where(button,select,input:not([type=checkbox]):not([type=range]),textarea,details,.card,dialog,#menu,.ly,.cp,.cp svg,#stage,#stage svg,.tabs,.tabs button,.chip,#toast,#fpop,.opts button,#lyb,.pin,#pv,#cpw){border-radius:2px!important}
+html body input[type=checkbox]{border-radius:2px!important}html body input[type=checkbox]::after{border-radius:1px!important}
+/* buttons: flat, uppercase, outlined; red = primary */
+html body button{min-height:30px;padding:0 11px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--ln);background:transparent;color:var(--fg);box-shadow:none;transition:background .12s,border-color .12s,color .12s}
+html body button:hover{border-color:var(--acc);color:var(--acc);background:transparent;transform:none}
+html body button:active{background:var(--acc);color:#fff;transform:none}
+html body button.p{background:var(--acc)!important;border-color:var(--acc);color:#fff!important;box-shadow:none}
+html body button.p:hover{filter:brightness(1.15)}
+html body button.ic,html body #tools button,html body #zb button,html body .ly button.ic{padding:0;text-transform:none;letter-spacing:0;font-size:13px}
+html body #lcol details>.g button,html body #lcol button.w{width:auto;justify-content:flex-start}
+html body #lcol .g>button{width:100%;text-align:left}
+/* header: grouped & compact */
+html body .top{gap:8px 12px;padding:6px 10px;border-bottom:1px solid var(--ln);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+html body .top>*{flex:none}html body .top .sp{flex:1;min-width:0}
+html body .top .grp>b{font-size:10px;letter-spacing:.1em;color:var(--mut)}
+html body .top .bar{display:flex;gap:4px;margin:0;padding:0 10px;border-left:1px solid var(--ln);border-right:1px solid var(--ln);flex-wrap:nowrap}
+html body .bar #dl{order:1}html body .bar #exb{order:2}html body .bar #cp{order:3}html body .bar #cpe{order:4}html body .bar #cpsel{order:5}html body .bar #cpcal{order:6;border-style:dashed;color:var(--mut)}
+html body .bar .un,html body .bar .re{order:0}
+html body #ckb{margin-left:4px}
+html body .brand{font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+html body summary{padding:10px 12px;border-left:3px solid var(--acc)}
+html body details{margin-bottom:6px;border-color:var(--ln)}html body details[open]{border-color:var(--ln)}
+html body #side,html body #lcol{padding-top:6px}
+html body .sbar{gap:4px}html body .sbar input{min-height:30px}
+html body .tabs{padding:2px;gap:2px}html body .tabs button{min-height:26px;color:var(--mut)}html body .tabs button.on{background:var(--acc);color:#fff}
+html body .ly{padding:5px;border-left:3px solid transparent}html body .ly.ed{border-left-color:var(--acc);border-color:var(--ln)}
+html body #tools{gap:3px}html body #tools button{width:30px;border-color:transparent}html body #tools button:hover{border-color:var(--acc)}
+html body .top .bar button{padding:0 7px;letter-spacing:.03em}html body .top button{padding:0 8px}html body .top .brand{display:none}
+html body #lcol .g .w:has(>#ac){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html body #lcol .g .w:has(>#ac)>button{padding:0 4px;white-space:normal}
+</style><meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dial Studio">
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <script>
   if ('serviceWorker' in navigator) {
