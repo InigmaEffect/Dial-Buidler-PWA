@@ -2011,8 +2011,9 @@ const sig=hash(it.join('')+R+n);if(RC.sig===sig&&RC.n===n)return RC;
 const mc=await maskCv(it,R,n),d=mc.getContext('2d').getImageData(0,0,n,n).data,N2=n*n,bar=new Uint8Array(N2),lab=new Int32Array(N2),st=new Int32Array(N2);for(let i=0;i<N2;i++)bar[i]=d[i*4+1]>50?1:0;
 let cnt=0;for(let i=0;i<N2;i++){if(bar[i]||lab[i])continue;cnt++;let sp=0;st[sp++]=i;lab[i]=cnt;while(sp){const p=st[--sp],x=p%n,y=(p/n)|0;
 if(x>0&&!bar[p-1]&&!lab[p-1]){lab[p-1]=cnt;st[sp++]=p-1}if(x<n-1&&!bar[p+1]&&!lab[p+1]){lab[p+1]=cnt;st[sp++]=p+1}if(y>0&&!bar[p-n]&&!lab[p-n]){lab[p-n]=cnt;st[sp++]=p-n}if(y<n-1&&!bar[p+n]&&!lab[p+n]){lab[p+n]=cnt;st[sp++]=p+n}}}
-const out=lab[0];if(out>0)for(let i=0;i<N2;i++)if(lab[i]==out)lab[i]=-1;
+{const h2=n/2,r2=(h2-1)*(h2-1);for(let i=0;i<N2;i++){const x=i%n-h2+.5,y=((i/n)|0)-h2+.5;if(x*x+y*y>r2)lab[i]=-1}}
 for(let q=0;q<4;q++){const c2=lab.slice();for(let i=0;i<N2;i++)if(bar[i]&&lab[i]==0){const x=i%n,y=(i/n)|0;let v=0;if(x>0&&lab[i-1]>0)v=lab[i-1];else if(x<n-1&&lab[i+1]>0)v=lab[i+1];else if(y>0&&lab[i-n]>0)v=lab[i-n];else if(y<n-1&&lab[i+n]>0)v=lab[i+n];if(v)c2[i]=v}lab.set(c2)}
+for(let i=0;i<N2;i++){if(lab[i]!==0)continue;cnt++;let sp=0;st[sp++]=i;lab[i]=cnt;while(sp){const p=st[--sp],x=p%n,y=(p/n)|0;if(x>0&&lab[p-1]===0){lab[p-1]=cnt;st[sp++]=p-1}if(x<n-1&&lab[p+1]===0){lab[p+1]=cnt;st[sp++]=p+1}if(y>0&&lab[p-n]===0){lab[p-n]=cnt;st[sp++]=p-n}if(y<n-1&&lab[p+n]===0){lab[p+n]=cnt;st[sp++]=p+n}}}
 return Object.assign(RC,{sig,n,lab,bar,cnt,R})}
 const labAt=(x,y)=>{if(!RC.lab)return 0;const n=RC.n,px=Math.round((x+RC.R)/(2*RC.R)*n-.5),py=Math.round((y+RC.R)/(2*RC.R)*n-.5);return px<0||py<0||px>=n||py>=n?0:RC.lab[py*n+px]};
 function regionMask(L,n){const c=cvs(n),x=c.getContext('2d'),id=x.createImageData(n,n),d=id.data,lab=RC.lab;for(let i=0;i<lab.length;i++)if(lab[i]==L){const j=i*4;d[j]=d[j+1]=d[j+2]=d[j+3]=255}x.putImageData(id,0,0);return c}
@@ -2035,8 +2036,9 @@ let nx=-(r-l)*k,ny=(dn-u)*k,nz=1;const q=1/Math.hypot(nx,ny,nz);nx*=q;ny*=q;nz*=
 x.putImageData(id,0,0);return c}
 const GC={};const planeG=(R,s)=>{const k=R+':'+s;return GC[k]||(GC[k]=new THREE.PlaneGeometry(2*R,2*R,s,s))};
 function dropTex(m){['alphaMap','displacementMap','normalMap'].forEach(k=>{if(m[k]){m[k].dispose();m[k]=null}})}
-function applyZone(zm,o,idx){const m=zm.mesh.material,ext=zm.ext;setMat(m,o,ext);zm.mesh.position.z=(ext?o.z:0)+idx*.0025+(ext?0:.004);
+function applyZone(zm,o,idx){const m=zm.mesh.material,ext=zm.ext;setMat(m,o,ext);zm.mesh.position.z=(ext?o.z:0)+idx*.0025+(ext?0:.004)+(zm.reg?0:regionTop());
 if(ext){m.displacementScale=o.h;zm.mesh.customDepthMaterial.displacementScale=o.h;if(Math.abs((zm.nh||0)-o.h)>1e-4){const mkN=()=>{const nt=tex(normalCv(zm.hf,zm.hn,zm.pxmm,o.h),false);if(m.normalMap)m.normalMap.dispose();m.normalMap=nt;m.userData.ps='';m.needsUpdate=true};if(!zm.nh){zm.nh=o.h;mkN()}else{zm.nh=o.h;clearTimeout(zm.nt);zm.nt=setTimeout(()=>{mkN();render()},180)}}}}
+function regionTop(){let t=0;for(const k of lastZ)if(k.seed){const o=M.z[k.key];if(o&&o.mode=='extruded')t=Math.max(t,o.z+o.h)}return t}
 function liveAll(){if(!ready)return;applyPlate();let i=0;for(const z of lastZ){i++;const zm=ZM[z.key],o=M.z[z.key];if(zm&&o&&zm.mesh.visible)applyZone(zm,o,i)}placeHands()}
 function applyPlate(){const o=M.plate;setMat(plateM,o,false);const w=wallM;w.color.set(o.color);w.metalness=o.metal;w.roughness=Math.max(.35,o.rough);}
 function topZ(){let z=0;for(const k of lastZ){const o=M.z[k.key];if(o&&o.mode!='hidden')z=Math.max(z,o.mode=='extruded'?o.z+o.h:.01)}return z}
@@ -2068,7 +2070,7 @@ const ext=o.mode=='extruded',sig=[z.sig,(z.seed&&!ext)?0:TIER,o.mode,ext?o.bevel
 if(!zm||zm.sig!==sig){await tick();if(my!==gen)return;
 const mc=z.seed?regionMask(z.L,RC.n):await maskCv(z.items,R,n);if(my!==gen)return;
 if(zm){root.remove(zm.mesh);zm.mesh.material.dispose();dropTex(zm.mesh.material)}
-const mat=new THREE.MeshPhysicalMaterial({alphaMap:tex(mc,false),alphaTest:.5,side:THREE.DoubleSide});let mesh;zm={sig,ext,mat};
+const mat=new THREE.MeshPhysicalMaterial({alphaMap:tex(mc,false),alphaTest:.5,side:THREE.DoubleSide});let mesh;zm={sig,ext,mat,reg:!!z.seed};
 if(ext){zm.hn=hn;zm.pxmm=pxmm;zm.hf=heightField(mc,hn,pxmm,o.bevel);const dm=tex(dispCv(zm.hf,hn),false);mat.displacementMap=dm;mat.displacementBias=0;mat.displacementScale=o.h;
 mesh=new THREE.Mesh(planeG(R,seg),mat);mesh.castShadow=true;mesh.receiveShadow=true;mesh.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,displacementMap:dm,displacementScale:o.h,alphaMap:mat.alphaMap,alphaTest:.5});zm.nh=0}
 else{mesh=new THREE.Mesh(planeG(R,1),mat);mesh.receiveShadow=true}
