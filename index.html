@@ -1865,7 +1865,7 @@ let M;try{M=JSON.parse(localStorage.getItem('dialstudio.mat3d2')||'null')}catch(
 M=M||{};M.plate=Object.assign({},DEF.plate,M.plate||{});M.env=Object.assign({},DEF.env,M.env||{});M.z=M.z||{};M.reg=M.reg||[];
 const save=()=>{try{localStorage.setItem('dialstudio.mat3d2',JSON.stringify(M))}catch(e){}};
 const getZ=(k,kind)=>M.z[k]||(M.z[k]=zdef(kind));
-let THREE,OC,RE,ren,scene,cam,ctl,root,ready=false,open=false,gen=0,TIER=0,plateG,plateM,wallM,caseM,handsG,casesig='',platesig='',ZM={},openKey='',lastZ=[],RC={sig:''},lastSig='',panelSig='';
+let THREE,OC,RE,ren,scene,cam,ctl,root,ready=false,open=false,gen=0,TIER=0,plateG,plateM,wallM,caseM,handsG,casesig='',platesig='',ZM={},openKey='',SEL3=[],lastZ=[],RC={sig:''},lastSig='',panelSig='';
 const $=s=>document.querySelector(s),tick=()=>new Promise(r=>setTimeout(r,0));
 // ---------- UI shell
 const css=document.createElement('style');css.textContent=`
@@ -1894,7 +1894,7 @@ const i=r.querySelector('input'),out=r.querySelector('output'),f=v=>(+v).toFixed
 function rs(box,lab,o,key,opts,kind,cls){const r=document.createElement('label');r.className='rw'+(cls?' '+cls:'');r.innerHTML=`<span>${lab}</span><select>${opts.map(a=>`<option value="${a[0]}">${a[1]}</option>`).join('')}</select>`;const s=r.querySelector('select');s.value=o[key];s.onchange=()=>{o[key]=s.value=='1'&&typeof o[key]=='boolean'?true:s.value=='0'&&typeof o[key]=='boolean'?false:s.value;save();go(kind);if(r.after)r.dispatchEvent(new Event('chg'))};box.append(r);return r}
 function rc(box,lab,o,key,kind){const r=document.createElement('label');r.className='rw';r.innerHTML=`<span>${lab}</span><input type="color">`;const i=r.querySelector('input');i.value=o[key];i.oninput=()=>{o[key]=i.value;save();go(kind)};box.append(r)}
 function go(kind){if(kind=='geo')geoDeb();else if(kind=='env'){applyEnv();liveAll();render()}else{liveAll();render()}}
-function buildPanel(zones){openKey=openKey||'';const keep=new Set([...pn.querySelectorAll('details[open]')].map(d=>d.dataset.k));pn.innerHTML='';
+function buildPanel(zones){const sct=pn.scrollTop;SEL3=SEL3.filter(k=>zones.some(z=>z.key==k));const keep=new Set([...pn.querySelectorAll('details[open]')].map(d=>d.dataset.k));pn.innerHTML='';
 const bt=document.createElement('div');bt.className='bt';bt.innerHTML='<button class="p" id="v3png">Save image</button><button id="v3rs">Reset materials</button><button id="v3x">Close 3D</button>';pn.append(bt);
 bt.querySelector('#v3x').onclick=()=>toggle(false);bt.querySelector('#v3png').onclick=()=>{render();const a=document.createElement('a');a.href=ren.domElement.toDataURL('image/png');a.download='dial-3d.png';a.click()};
 bt.querySelector('#v3rs').onclick=()=>{M.plate=Object.assign({},DEF.plate);M.z={};save();panelSig='';rebuild(true)};
@@ -1908,14 +1908,19 @@ const mk=(o,d,plate)=>{rc(d,'Colour',o,'color','live');rs(d,'Finish',o,'finish',
 const pd=document.createElement('details');pd.dataset.k='plate';pd.open=keep.has('plate')||!keep.size;pd.innerHTML='<summary>Dial plate<i>base disc</i></summary>';mk(M.plate,pd,1);pn.append(pd);
 const sr=document.createElement('div');sr.className='sec';sr.textContent='Areas: click an area to give it its own look';pn.append(sr);
 const rbx=document.createElement('div');rbx.style.padding='0 0 6px';rs(rbx,'Area borders',M.env,'rb',[['0','Shapes only'],['1','Shapes + rings/outlines'],['2','All lines (not text)']],'geo');pn.append(rbx);
-const th=document.createElement('canvas');th.id='v3th';th.width=th.height=300;th.style.cssText='width:100%;aspect-ratio:1;display:block;border:1px solid #333;cursor:crosshair;background:#000';th.onclick=e=>{const r=th.getBoundingClientRect(),R=RC.R||18;pickAt(((e.clientX-r.left)/r.width*2-1)*R,((e.clientY-r.top)/r.height*2-1)*R)};pn.append(th);
-const hh=document.createElement('div');hh.style.cssText='font-size:10px;color:#8a8a8a;padding:4px 0 8px';hh.textContent='Bright = already assigned. Shift+click on the 3D dial also picks an area. Add circles/squares in the 2D editor to create more areas.';pn.append(hh);
+const th=document.createElement('canvas');th.id='v3th';th.width=th.height=300;th.style.cssText='width:100%;aspect-ratio:1;display:block;border:1px solid #333;cursor:crosshair;background:#000';th.onclick=e=>{const r=th.getBoundingClientRect(),R=RC.R||18;pickAt(((e.clientX-r.left)/r.width*2-1)*R,((e.clientY-r.top)/r.height*2-1)*R,e.shiftKey||e.ctrlKey||e.metaKey)};pn.append(th);
+const hh=document.createElement('div');hh.style.cssText='font-size:10px;color:#8a8a8a;padding:4px 0 8px';hh.textContent='Bright = already assigned. Ctrl/Shift+click adds areas to the selection (edit them together below). Shift+click on the 3D dial also picks. Add circles/squares in the 2D editor to create more areas.';pn.append(hh);
+const bsel=document.createElement('div');bsel.className='bt';bsel.innerHTML='<button>Select all areas</button><button>Clear selection</button>';bsel.children[0].onclick=()=>{SEL3=zones.filter(z=>z.seed).map(z=>z.key);buildPanel(zones);drawThumb()};bsel.children[1].onclick=()=>{SEL3=[];buildPanel(zones);drawThumb()};pn.append(bsel);
+if(SEL3.length){const d=document.createElement('details');d.dataset.k='sel';d.open=true;d.innerHTML=`<summary><span>Selected (${SEL3.length}) · edit together</span><i></i></summary>`;
+const g=Object.assign({},M.z[SEL3[0]]||zdef('r')),gp=new Proxy(g,{set(t,k,v){t[k]=v;for(const key of SEL3){const c=M.z[key];if(c)c[k]=v}return true}});
+const tr=rs(d,'Type',gp,'mode',[['hidden','Hidden'],['printed','Printed (flat)'],['extruded','Extruded (raised)']],'geo');mk(gp,d);rw(d,'Extrude height',gp,'h',.02,3,.01,'live');rw(d,'Level (mm up)',gp,'z',-1,4,.01,'live');rw(d,'Bevel / taper',gp,'bevel',.02,1.5,.01,'geo');
+const rm=document.createElement('div');rm.className='bt';rm.innerHTML='<button>Remove selected areas</button>';rm.firstChild.onclick=()=>{for(const k of SEL3){if(k[0]=='R'){M.reg=M.reg.filter(q=>'R:'+q.id!=k);delete M.z[k]}}SEL3=[];save();rebuild()};d.append(rm);pn.append(d)}
 const s2=document.createElement('div');s2.className='sec';s2.textContent='Assigned areas and design elements';pn.append(s2);
-for(const z of zones){const o=getZ(z.key,z.kind),d=document.createElement('details');d.dataset.k=z.key;d.open=keep.has(z.key)||z.key==openKey;const sm=document.createElement('summary');sm.innerHTML=`<span>${z.name}</span><i></i>`;d.append(sm);
+for(const z of zones){const o=getZ(z.key,z.kind),d=document.createElement('details');d.dataset.k=z.key;d.open=keep.has(z.key)||z.key==openKey;const sm=document.createElement('summary');sm.innerHTML=`<span><input type="checkbox" ${SEL3.includes(z.key)?'checked':''} style="margin-right:6px;accent-color:#e10600">${z.name}</span><i></i>`;sm.querySelector('input').onclick=ev=>{ev.stopPropagation();SEL3=ev.target.checked?[...SEL3,z.key]:SEL3.filter(q=>q!=z.key);buildPanel(zones);drawThumb()};d.append(sm);
 const upd=()=>{sm.querySelector('i').textContent=o.mode=='hidden'?'hidden':o.mode;d.querySelectorAll('.ex').forEach(x=>x.style.display=o.mode=='extruded'?'':'none');d.querySelectorAll('.nh').forEach(x=>x.style.display=o.mode=='hidden'?'none':'')};
 const tr=rs(d,'Type',o,'mode',[['hidden','Hidden'],['printed','Printed (flat)'],['extruded','Extruded (raised)']],'geo');tr.addEventListener('chg',upd);
-if(z.seed){const db=document.createElement('div');db.className='bt';db.innerHTML='<button>Remove this area look</button>';db.firstChild.onclick=()=>{M.reg=M.reg.filter(q=>q.id!=z.seed.id);delete M.z[z.key];save();panelSig='';rebuild(true)};d.append(db)}
-mk(o,d);rw(d,'Extrude height',o,'h',.02,3,.01,'live','ex');rw(d,'Level (mm up)',o,'z',-1,4,.01,'live','ex');rw(d,'Bevel / taper',o,'bevel',.02,1.5,.01,'geo','ex');upd();pn.append(d)}}
+if(z.seed){const db=document.createElement('div');db.className='bt';db.innerHTML='<button>Remove this area look</button>';db.firstChild.onclick=()=>{M.reg=M.reg.filter(q=>q.id!=z.seed.id);delete M.z[z.key];save();panelSig='';rebuild()};d.append(db)}
+mk(o,d);rw(d,'Extrude height',o,'h',.02,3,.01,'live','ex');rw(d,'Level (mm up)',o,'z',-1,4,.01,'live','ex');rw(d,'Bevel / taper',o,'bevel',.02,1.5,.01,'geo','ex');upd();pn.append(d)}pn.scrollTop=sct}
 // ---------- three bootstrap
 async function boot(){if(ready)return;ld.classList.add('on');
 THREE=await import(T3+'build/three.module.js');OC=(await import(T3+'examples/jsm/controls/OrbitControls.js')).OrbitControls;RE=(await import(T3+'examples/jsm/environments/RoomEnvironment.js')).RoomEnvironment;
@@ -1926,7 +1931,7 @@ cam=new THREE.PerspectiveCamera(24,1,1,2000);cam.up.set(0,1,0);ctl=new OC(cam,re
 const key=new THREE.DirectionalLight(0xffffff,1.6);key.name='key';key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.0004;key.shadow.normalBias=.02;scene.add(key,key.target);
 root=new THREE.Group();scene.add(root);
 plateM=new THREE.MeshPhysicalMaterial();wallM=new THREE.MeshPhysicalMaterial({side:THREE.DoubleSide});caseM=new THREE.MeshPhysicalMaterial({metalness:.85,roughness:.38,clearcoat:.1});
-ren.domElement.addEventListener('click',e=>{if(!e.shiftKey)return;const r=ren.domElement.getBoundingClientRect(),rc=new THREE.Raycaster();rc.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1)),cam);const p=new THREE.Vector3();if(rc.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,0,1),0),p))pickAt(p.x,-p.y)});ready=true;new ResizeObserver(resize).observe(cv);ld.classList.remove('on')}
+ren.domElement.addEventListener('click',e=>{if(!e.shiftKey)return;const r=ren.domElement.getBoundingClientRect(),rc=new THREE.Raycaster();rc.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1)),cam);const p=new THREE.Vector3();if(rc.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,0,1),0),p))pickAt(p.x,-p.y,true)});ready=true;new ResizeObserver(resize).observe(cv);ld.classList.remove('on')}
 function fit(){const R=(S.dia||36)/2,a=Math.min(1,cam.aspect||1),d=R*1.2/Math.tan(cam.fov*Math.PI/360)/a;cam.position.set(0,-d*.0005,d);cam.lookAt(0,0,0);ctl.target.set(0,0,0);ctl.update()}
 function resize(){if(!ready||!open)return;const w=cv.clientWidth||600,h=cv.clientHeight||600;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(!ctl._moved)fit();render()}
 function applyEnv(){if(!ready)return;const e=M.env,R=(S.dia||36)/2;scene.environmentRotation&&scene.environmentRotation.set(0,0,e.light*Math.PI/180);ren.toneMappingExposure=e.exp;
@@ -1935,7 +1940,7 @@ function render(){if(ready&&open)ren.render(scene,cam)}
 // ---------- textures (cached per finish; angle/strength are applied live through material params)
 const N=2048,rnd=Math.random,cvs=n=>{const c=document.createElement('canvas');c.width=c.height=n;return c};
 function tex(c,srgb){const t=new THREE.CanvasTexture(c);t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;t.anisotropy=8;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.center.set(.5,.5);t.needsUpdate=true;return t}
-function grainCv(fin){const c=cvs(N),x=c.getContext('2d');x.fillStyle='#8c8c8c';x.fillRect(0,0,N,N);const C=N/2;
+function grainCv(fin){const N=1024;const c=cvs(N),x=c.getContext('2d');x.fillStyle='#8c8c8c';x.fillRect(0,0,N,N);const C=N/2;
 const line=(n,fn)=>{for(let i=0;i<n;i++){const g=Math.floor(rnd()*256);x.globalAlpha=.06+.2*rnd();x.strokeStyle=`rgb(${g},${g},${g})`;x.lineWidth=.5+rnd()*1.2;x.beginPath();fn();x.stroke()}x.globalAlpha=1};
 if(fin=='linear')line(9000,()=>{const y=rnd()*N,x0=(rnd()-.3)*N,l=N*(.15+rnd()*.9);x.moveTo(x0,y);x.lineTo(x0+l,y)});
 else if(fin=='circular')line(6500,()=>{x.arc(C,C,rnd()*C*1.05,rnd()*6.28,rnd()*6.28+1+rnd()*6)});
@@ -1980,10 +1985,11 @@ for(let q=0;q<4;q++){const c2=lab.slice();for(let i=0;i<N2;i++)if(bar[i]&&lab[i]
 return Object.assign(RC,{sig,n,lab,bar,cnt,R})}
 const labAt=(x,y)=>{if(!RC.lab)return 0;const n=RC.n,px=Math.round((x+RC.R)/(2*RC.R)*n-.5),py=Math.round((y+RC.R)/(2*RC.R)*n-.5);return px<0||py<0||px>=n||py>=n?0:RC.lab[py*n+px]};
 function regionMask(L,n){const c=cvs(n),x=c.getContext('2d'),id=x.createImageData(n,n),d=id.data,lab=RC.lab;for(let i=0;i<lab.length;i++)if(lab[i]==L){const j=i*4;d[j]=d[j+1]=d[j+2]=d[j+3]=255}else d[i*4+3]=255;x.putImageData(id,0,0);return c}
-function drawThumb(){const cn=pn.querySelector('#v3th');if(!cn||!RC.lab)return;const n=RC.n,t=cvs(n),x=t.getContext('2d'),id=x.createImageData(n,n),d=id.data,mine=new Set(M.reg.map(r=>labAt(r.x,r.y)));
-const col={};for(let i=0;i<RC.lab.length;i++){const L=RC.lab[i],j=i*4;d[j+3]=255;if(L<=0){d[j]=d[j+1]=d[j+2]=RC.bar[i]?230:10;continue}let c=col[L];if(!c){const h=(L*67)%360,on=mine.has(L),l=on?.55:.26,s=on?.7:.3,a=s*Math.min(l,1-l),f=k=>{const kk=(k+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(kk-3,9-kk,1))))};c=col[L]=[f(0),f(8),f(4)]}d[j]=c[0];d[j+1]=c[1];d[j+2]=c[2]}
+function drawThumb(){const cn=pn.querySelector('#v3th');if(!cn||!RC.lab)return;const n=RC.n,t=cvs(n),x=t.getContext('2d'),id=x.createImageData(n,n),d=id.data,mine=new Set(M.reg.map(r=>labAt(r.x,r.y))),selL=new Set(M.reg.filter(r=>SEL3.includes('R:'+r.id)).map(r=>labAt(r.x,r.y)));
+const col={};for(let i=0;i<RC.lab.length;i++){const L=RC.lab[i],j=i*4;d[j+3]=255;if(L<=0){d[j]=d[j+1]=d[j+2]=RC.bar[i]?230:10;continue}let c=col[L];if(!c){const h=(L*67)%360,on=mine.has(L),sl=selL.has(L),l=sl?.7:on?.5:.26,s=sl?1:on?.7:.3,a=s*Math.min(l,1-l),f=k=>{const kk=(k+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(kk-3,9-kk,1))))};c=col[L]=sl?[255,60,50]:[f(0),f(8),f(4)]}d[j]=c[0];d[j+1]=c[1];d[j+2]=c[2]}
 x.putImageData(id,0,0);cn.width=cn.height=300;const g=cn.getContext('2d');g.imageSmoothingEnabled=true;g.drawImage(t,0,0,300,300)}
-function pickAt(x,y){const L=labAt(x,y);if(L<=0)return;let r=M.reg.find(q=>labAt(q.x,q.y)==L);if(!r){r={id:Date.now().toString(36),x,y,name:'Region '+(M.reg.length+1)+' · r'+Math.hypot(x,y).toFixed(1)+'mm'};M.reg.push(r);save()}openKey='R:'+r.id;panelSig='';rebuild(true)}
+function pickAt(x,y,add){const L=labAt(x,y);if(L<=0)return;let r=M.reg.find(q=>labAt(q.x,q.y)==L),isNew=false;if(!r){r={id:Date.now().toString(36),x,y,name:'Region '+(M.reg.length+1)+' · r'+Math.hypot(x,y).toFixed(1)+'mm'};M.reg.push(r);save();isNew=true}
+const k='R:'+r.id;if(add){SEL3=SEL3.includes(k)?SEL3.filter(q=>q!=k):[...SEL3,k]}else SEL3=[k];openKey='';if(isNew)rebuild();else{buildPanel(lastZ);drawThumb()}}
 // ---------- masks, height + normal maps
 async function maskCv(items,R,n){const s=`<svg xmlns="http://www.w3.org/2000/svg" width="${n}" height="${n}" viewBox="${-R} ${-R} ${2*R} ${2*R}">${items.join('')}</svg>`;
 const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);await img.decode();const c=cvs(n),x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,n,n);x.drawImage(img,0,0,n,n);return c}
@@ -1999,7 +2005,7 @@ x.putImageData(id,0,0);return c}
 const GC={};const planeG=(R,s)=>{const k=R+':'+s;return GC[k]||(GC[k]=new THREE.PlaneGeometry(2*R,2*R,s,s))};
 function dropTex(m){['alphaMap','displacementMap','normalMap'].forEach(k=>{if(m[k]){m[k].dispose();m[k]=null}})}
 function applyZone(zm,o,idx){const m=zm.mesh.material,ext=zm.ext;setMat(m,o,ext);zm.mesh.position.z=(ext?o.z:0)+idx*.0025+(ext?0:.004);
-if(ext){m.displacementScale=o.h;zm.mesh.customDepthMaterial.displacementScale=o.h;if(Math.abs((zm.nh||0)-o.h)>1e-4){zm.nh=o.h;const nt=tex(normalCv(zm.hf,zm.hn,zm.pxmm,o.h),false);if(m.normalMap)m.normalMap.dispose();m.normalMap=nt;m.userData.ps='';m.needsUpdate=true}}}
+if(ext){m.displacementScale=o.h;zm.mesh.customDepthMaterial.displacementScale=o.h;if(Math.abs((zm.nh||0)-o.h)>1e-4){const mkN=()=>{const nt=tex(normalCv(zm.hf,zm.hn,zm.pxmm,o.h),false);if(m.normalMap)m.normalMap.dispose();m.normalMap=nt;m.userData.ps='';m.needsUpdate=true};if(!zm.nh){zm.nh=o.h;mkN()}else{zm.nh=o.h;clearTimeout(zm.nt);zm.nt=setTimeout(()=>{mkN();render()},180)}}}}
 function liveAll(){if(!ready)return;applyPlate();let i=0;for(const z of lastZ){i++;const zm=ZM[z.key],o=M.z[z.key];if(zm&&o&&zm.mesh.visible)applyZone(zm,o,i)}placeHands()}
 function applyPlate(){const o=M.plate;setMat(plateM,o,false);const w=wallM;w.color.set(o.color);w.metalness=o.metal;w.roughness=Math.max(.35,o.rough);}
 function topZ(){let z=0;for(const k of lastZ){const o=M.z[k.key];if(o&&o.mode!='hidden')z=Math.max(z,o.mode=='extruded'?o.z+o.h:.01)}return z}
@@ -2013,8 +2019,8 @@ const cap=new THREE.Mesh(new THREE.CylinderGeometry(R*.04,R*.045,.7,40),mat);cap
 function placeHands(){if(handsG)handsG.position.z=topZ()+.6}
 // ---------- build / diff
 async function rebuild(force){if(!ready||!open)return;const my=++gen;
-try{const R=(S.dia||36)/2,hole=Math.max(0,(S.hole||0)/2),T=M.env.T,n=TIER?N:1024,hn=TIER?1024:512,seg=TIER?400:220,pxmm=hn/(2*R);
-applyEnv();const sc0=scan();await regionMap(sc0,R,n);if(my!==gen)return;const rz=M.reg.map(r=>({key:'R:'+r.id,name:r.name,kind:'r',seed:r,sig:RC.sig+':'+r.x+':'+r.y,L:labAt(r.x,r.y)})),zones=[...rz,...sc0];lastZ=zones;
+try{const R=(S.dia||36)/2,hole=Math.max(0,(S.hole||0)/2),T=M.env.T,n=TIER?1536:1024,hn=TIER?768:512,seg=TIER?400:220,pxmm=hn/(2*R);
+applyEnv();const sc0=scan();await regionMap(sc0,R,1024);if(my!==gen)return;const rz=M.reg.map(r=>({key:'R:'+r.id,name:r.name,kind:'r',seed:r,sig:RC.sig+':'+r.x+':'+r.y,L:labAt(r.x,r.y)})),zones=[...rz,...sc0];lastZ=zones;
 const ps=zones.map(z=>z.key+z.name).join('|')+M.env.rb;if(ps!==panelSig){panelSig=ps;buildPanel(zones)}drawThumb();
 // plate
 const psig=[R,hole,T].join();if(psig!==platesig||force){platesig=psig;if(plateG){root.remove(plateG);plateG.traverse(o=>o.geometry&&o.geometry.dispose())}plateG=new THREE.Group();
@@ -2028,9 +2034,9 @@ applyPlate();
 const seen=new Set();let idx=0;
 for(const z of zones){idx++;seen.add(z.key);const o=getZ(z.key,z.kind);let zm=ZM[z.key];
 if(o.mode=='hidden'||(z.seed&&z.L<=0)){if(zm)zm.mesh.visible=false;continue}
-const ext=o.mode=='extruded',sig=[z.sig,TIER,o.mode,ext?o.bevel.toFixed(2):'',R].join();
+const ext=o.mode=='extruded',sig=[z.sig,(z.seed&&!ext)?0:TIER,o.mode,ext?o.bevel.toFixed(2):'',R].join();
 if(!zm||zm.sig!==sig){await tick();if(my!==gen)return;
-const mc=z.seed?regionMask(z.L,n):await maskCv(z.items,R,n);if(my!==gen)return;
+const mc=z.seed?regionMask(z.L,RC.n):await maskCv(z.items,R,n);if(my!==gen)return;
 if(zm){root.remove(zm.mesh);zm.mesh.material.dispose();dropTex(zm.mesh.material)}
 const mat=new THREE.MeshPhysicalMaterial({alphaMap:tex(mc,false),alphaTest:.5,side:THREE.DoubleSide});let mesh;zm={sig,ext,mat};
 if(ext){zm.hn=hn;zm.pxmm=pxmm;zm.hf=heightField(mc,hn,pxmm,o.bevel);const dm=tex(dispCv(zm.hf,hn),false);mat.displacementMap=dm;mat.displacementBias=0;mat.displacementScale=o.h;
@@ -2048,6 +2054,6 @@ async function toggle(on){open=on==null?!open:on;host.classList.toggle('on',open
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&open)toggle(false)});
 const b=document.querySelector('#b3d');if(b)b.onclick=()=>toggle();
 // called by the 2D editor after every redraw: keeps the 3D view live
-window.V3={on:false,toggle,rebuild:()=>rebuild(true),design(){if(open&&ready){TIER=0;geoDeb()}},M:()=>M,get ready(){return ready}};
+window.V3={sel:()=>SEL3.slice(),reg:()=>M.reg.map(r=>[r.id,labAt(r.x,r.y)]),on:false,toggle,rebuild:()=>rebuild(true),design(){if(open&&ready){TIER=0;geoDeb()}},M:()=>M,get ready(){return ready}};
 })();
 </script></body></html>
