@@ -655,7 +655,42 @@ html[data-theme="light"] body #stage,html[data-theme="light"] body #stage svg{ba
 html[data-theme="light"] body .top{background:#fff}html[data-theme="light"] body details{background:#fff}
 html[data-theme="light"] body button:not(.p){background:#f6f6f6;color:#000}
 html[data-theme="light"] body input,html[data-theme="light"] body select,html[data-theme="light"] body textarea{background:#fff;color:#000}
-</style><meta name="theme-color" content="#000000"></head><body><header class="top">
+</style><meta name="theme-color" content="#000000"><style id="ui10">
+html:root body.mob{height:100dvh!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+html:root body.mob header.top{position:relative!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px!important;padding:6px 8px!important;min-height:50px!important;height:auto!important;flex:none!important;z-index:60!important;background:#000!important;border-bottom:1px solid #2b2b2b!important;overflow:visible!important}
+html:root body.mob header.top .grp{display:contents!important}
+html:root body.mob header.top .grp>b,html:root body.mob header.top .sp,html:root body.mob header.top #th{display:none!important}
+html:root body.mob header.top .brand{order:1!important;flex:none!important;width:34px!important;height:36px!important;padding:0!important}
+html:root body.mob header.top #dsel{order:2!important;flex:1 1 0!important;min-width:0!important;height:38px!important;font-size:14px!important}
+html:root body.mob header.top #vtabs{order:3!important;flex:0 1 38%!important;min-width:0!important;height:38px!important;overflow-x:auto!important}
+html:root body.mob header.top #vtabs button{min-height:36px!important;font-size:13px!important}
+html:root body.mob header.top #mm{order:4!important;flex:none!important;display:flex!important;align-items:center;justify-content:center;width:46px!important;height:38px!important;font-size:20px!important;background:#d90a00!important;color:#fff!important;border:0!important;padding:0!important}
+html:root body.mob header.top #dnew,html:root body.mob header.top #dm,html:root body.mob header.top #vnew,html:root body.mob header.top #vm,html:root body.mob header.top .bar,html:root body.mob header.top #ckb,html:root body.mob header.top #cpo,html:root body.mob header.top #shb{display:none!important}
+html:root body.mob header.top.mopen{position:absolute!important;left:0!important;right:0!important;top:0!important;max-height:100dvh!important;overflow-y:auto!important;padding-bottom:12px!important;box-shadow:0 0 0 100vmax rgba(0,0,0,.7)!important}
+html:root body.mob header.top.mopen .bar{display:contents!important}
+html:root body.mob header.top.mopen .bar>button,html:root body.mob header.top.mopen #ckb,html:root body.mob header.top.mopen #cpo,html:root body.mob header.top.mopen #shb,html:root body.mob header.top.mopen #dnew,html:root body.mob header.top.mopen #dm,html:root body.mob header.top.mopen #vnew,html:root body.mob header.top.mopen #vm{display:flex!important;align-items:center;justify-content:center;order:10!important;flex:1 1 calc(50% - 6px)!important;height:46px!important;min-height:46px!important;width:auto!important;font-size:12px!important;white-space:normal!important;text-align:center;padding:0 8px!important;border:1px solid #333!important;background:#0b0b0b!important}
+html:root body.mob header.top.mopen #dnew,html:root body.mob header.top.mopen #dm,html:root body.mob header.top.mopen #vnew,html:root body.mob header.top.mopen #vm{font-size:0!important}
+html:root body.mob header.top.mopen #dnew::after{content:'New dial';font-size:12px}
+html:root body.mob header.top.mopen #dm::after{content:'Dial options';font-size:12px}
+html:root body.mob header.top.mopen #vnew::after{content:'New version';font-size:12px}
+html:root body.mob header.top.mopen #vm::after{content:'Version options';font-size:12px}
+html:root body.mob header.top.mopen .bar>button.p,html:root body.mob header.top.mopen #ckb{border-color:#d90a00!important}
+html:root body.mob main{flex:1 1 0!important;min-height:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;height:auto!important}
+html:root body.mob #right{order:1!important;flex:none!important;height:46dvh!important;min-height:0!important;position:relative!important;display:flex!important;flex-direction:column!important;border:0!important;padding:0!important}
+html:root body.mob #pv{flex:1 1 0!important;min-height:0!important;height:auto!important;display:flex!important;flex-direction:column!important;padding:0!important;border:0!important}
+html:root body.mob #wsp{flex:1 1 0!important;min-height:0!important;height:auto!important;margin:0!important}
+html:root body.mob #zb{flex:none!important;height:44px!important;display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:4px!important;padding:5px 6px!important;scrollbar-width:none!important;border-top:1px solid #222!important}
+html:root body.mob #zb button{flex:none!important;min-width:42px!important;height:34px!important;padding:0 8px!important}
+html:root body.mob #info{flex:none!important;height:16px!important;font-size:10px!important;line-height:16px!important;padding:0 8px!important;overflow:hidden!important;white-space:nowrap!important;text-overflow:ellipsis!important}
+html:root body.mob #side{order:2!important;flex:1 1 0!important;min-height:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;border-top:2px solid #d90a00!important;height:auto!important}
+html:root body.mob #mbar{flex:none!important}
+html:root body.mob #mtabs button{min-height:42px!important;font-size:12px!important;letter-spacing:.06em!important;text-transform:uppercase!important}
+html:root body.mob #ctl{flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+html:root body.mob #v3{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:50px!important;grid-template-columns:1fr!important;grid-template-rows:42% 58%!important;z-index:40!important}
+html:root body.mob #v3 .hd{display:none!important}
+html:root body.mob #v3 .pn{border-left:0!important;border-top:2px solid #d90a00!important}
+</style>
+</head><body><header class="top">
 <div class="brand"><i></i>Dial Studio V4.17</div>
 <div class="grp"><b>Dial</b><select id="dsel" aria-label="Dial"></select><button class="ic" id="dnew" title="New dial" aria-label="New dial">+</button><button class="ic" id="dm" title="Dial options" aria-label="Dial options">⋯</button></div>
 <div class="grp"><b>Version</b><div class="tabs" id="vtabs"></div><button class="ic" id="vnew" title="New version" aria-label="New version">+</button><button class="ic" id="vm" title="Version options" aria-label="Version options">⋯</button></div>
@@ -1865,7 +1900,7 @@ let M;try{M=JSON.parse(localStorage.getItem('dialstudio.mat3d2')||'null')}catch(
 M=M||{};M.plate=Object.assign({},DEF.plate,M.plate||{});M.env=Object.assign({},DEF.env,M.env||{});M.z=M.z||{};M.reg=M.reg||[];
 const save=()=>{try{localStorage.setItem('dialstudio.mat3d2',JSON.stringify(M))}catch(e){}};
 const getZ=(k,kind)=>M.z[k]||(M.z[k]=zdef(kind));
-let THREE,OC,RE,ren,scene,cam,ctl,root,ready=false,open=false,gen=0,TIER=0,plateG,plateM,wallM,caseM,handsG,casesig='',platesig='',ZM={},openKey='',SEL3=[],lastZ=[],RC={sig:''},lastSig='',panelSig='';
+let envOpen=true,THREE,OC,RE,ren,scene,cam,ctl,root,ready=false,open=false,gen=0,TIER=0,plateG,plateM,wallM,caseM,handsG,casesig='',platesig='',ZM={},openKey='',SEL3=[],lastZ=[],RC={sig:''},lastSig='',panelSig='';
 const $=s=>document.querySelector(s),tick=()=>new Promise(r=>setTimeout(r,0));
 // ---------- UI shell
 const css=document.createElement('style');css.textContent=`
@@ -1886,7 +1921,7 @@ const css=document.createElement('style');css.textContent=`
 document.head.append(css);
 const host=document.createElement('div');host.id='v3';host.innerHTML='<div class="cv"><div class="hd">3D dial viewer · drag to orbit · wheel to zoom · edits in the 2D panels update live</div><div class="ld">Refining…</div></div><div class="pn"></div>';
 ($('#right')||document.body).append(host);const cv=host.querySelector('.cv'),hostPn=host.querySelector('.pn'),ld=host.querySelector('.ld');const pn=document.createElement('div');pn.className='mp';
-const mat2=document.createElement('details');mat2.id='mat2';mat2.open=true;mat2.innerHTML='<summary>Materials · 2D + 3D (synced)</summary><div class="mb"></div>';{const sd=$('#side');if(sd)sd.insertBefore(mat2,sd.querySelector('#lyb')||sd.querySelector('#ctl'))}
+const mat2=document.createElement('details');mat2.id='mat2';mat2.open=true;mat2.innerHTML='<summary>Materials</summary><div class="mb"></div>';{const sd=$('#side');if(sd)sd.insertBefore(mat2,sd.querySelector('#lyb')||sd.querySelector('#ctl'))}
 const dock=()=>(open?hostPn:mat2.querySelector('.mb')).append(pn);mat2.addEventListener('toggle',()=>{if(mat2.open)design()});
 const deb=(f,d)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>f(...a),d)}};
 const geoDeb=deb(()=>{TIER=0;rebuild();refine()},40);
@@ -1903,7 +1938,7 @@ bt.querySelector('#v3x').onclick=()=>toggle(open?false:true);const pg=bt.querySe
 bt.querySelector('#v3rs').onclick=()=>{M.plate=Object.assign({},DEF.plate);M.z={};M.reg=[];SEL3=[];save();panelSig='';all(true)};
 {const pv=document.createElement('div');pv.style.padding='2px 0 6px';const r=rs(pv,'Show on 2D dial',M.env,'prev',[['1','On (click areas to pick)'],['0','Off (edit shapes)']],'prev');r.querySelector('select').value=M.env.prev?'1':'0';pn.append(pv)}
 const sc=document.createElement('div');sc.className='sec';sc.textContent='Scene';if(open)pn.append(sc);
-const e=document.createElement('details');e.dataset.k='env';e.open=keep.has('env')||!keep.size;e.innerHTML='<summary>Lighting & case</summary>';
+const e=document.createElement('details');e.dataset.k='env';e.open=envOpen;e.addEventListener('toggle',()=>{envOpen=e.open});e.innerHTML='<summary>Lighting & case</summary>';
 rw(e,'Light angle',M.env,'light',0,360,1,'env');rw(e,'Exposure',M.env,'exp',.3,2.5,.05,'env');rw(e,'Key light',M.env,'key',0,4,.05,'env');
 rw(e,'Dial thickness',M.env,'T',.1,3,.05,'geo');
 const bo=(lab,key)=>rs(e,lab,M.env,key,[['1','On'],['0','Off']],'geo').querySelector('select').value=M.env[key]?'1':'0';bo('Hands','hands');bo('Case ring','case');rc(e,'Case colour',M.env,'caseColor','geo');if(open)pn.append(e);
@@ -1963,7 +1998,7 @@ const key=new THREE.DirectionalLight(0xffffff,1.6);key.name='key';key.castShadow
 root=new THREE.Group();scene.add(root);
 plateM=new THREE.MeshPhysicalMaterial();wallM=new THREE.MeshPhysicalMaterial({side:THREE.DoubleSide});caseM=new THREE.MeshPhysicalMaterial({metalness:.85,roughness:.38,clearcoat:.1});
 ren.domElement.addEventListener('click',e=>{if(!e.shiftKey)return;const r=ren.domElement.getBoundingClientRect(),rc=new THREE.Raycaster();rc.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1)),cam);const p=new THREE.Vector3();if(rc.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,0,1),0),p))pickAt(p.x,-p.y,true)});ready=true;new ResizeObserver(resize).observe(cv);ld.classList.remove('on')}
-function fit(){const R=(S.dia||36)/2,a=Math.min(1,cam.aspect||1),d=R*1.2/Math.tan(cam.fov*Math.PI/360)/a;cam.position.set(0,-d*.0005,d);cam.lookAt(0,0,0);ctl.target.set(0,0,0);ctl.update()}
+function fit(){const R=(S.dia||36)/2,a=Math.min(1,cam.aspect||1),d=R*(M.env.case?1.5:1.2)/Math.tan(cam.fov*Math.PI/360)/a;cam.position.set(0,-d*.0005,d);cam.lookAt(0,0,0);ctl.target.set(0,0,0);ctl.update()}
 function resize(){if(!ready||!open)return;const w=cv.clientWidth||600,h=cv.clientHeight||600;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(!ctl._moved)fit();render()}
 function applyEnv(){if(!ready)return;const e=M.env,R=(S.dia||36)/2;scene.environmentRotation&&scene.environmentRotation.set(0,0,e.light*Math.PI/180);ren.toneMappingExposure=e.exp;
 const k=scene.getObjectByName('key'),a=(e.light+45)*Math.PI/180;k.intensity=e.key;k.position.set(Math.cos(a)*R*1.6,Math.sin(a)*R*1.6,R*1.8);const sc=k.shadow.camera;sc.left=-R*1.4;sc.right=R*1.4;sc.top=R*1.4;sc.bottom=-R*1.4;sc.near=1;sc.far=R*6;sc.updateProjectionMatrix()}
@@ -2087,5 +2122,9 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&open)toggle(false)})
 const b=document.querySelector('#b3d');if(b)b.onclick=()=>toggle();
 // called by the 2D editor after every redraw: keeps the 3D view live
 dock();setTimeout(design,800);window.V3={sel:()=>SEL3.slice(),reg:()=>M.reg.map(r=>[r.id,labAt(r.x,r.y)]),on:false,toggle,rebuild:()=>rebuild(true),design,inject:MATINJ,all,M:()=>M,get ready(){return ready}};
+
+{const hd=document.querySelector('header.top');if(hd&&!document.getElementById('mm')){const b=document.createElement('button');b.id='mm';b.textContent='☰';b.setAttribute('aria-label','Menu');hd.append(b);
+const cl=()=>{hd.classList.remove('mopen');b.textContent='☰'};b.onclick=()=>{const o=hd.classList.toggle('mopen');b.textContent=o?'✕':'☰'};
+hd.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.id=='mm'||!hd.classList.contains('mopen'))return;if(['exb','dm','vm'].includes(t.id))return;if(t.closest('#vtabs'))return setTimeout(cl,0);setTimeout(cl,0)})}}
 })();
 </script></body></html>
