@@ -741,6 +741,13 @@ html:root body.mob #ctl .g>label select,html:root body.mob #ctl .g>label input,h
 html:root:root:root body.mob #ctl .g>label.s2,html:root:root:root body.mob #ctl .g>label.b,html:root:root:root body.mob #ctl .g>label:not(.k){min-height:0!important;height:auto!important;align-self:start!important}
 html:root:root:root body.mob #ctl .g>label.s2,html:root:root:root body.mob #ctl .g>label:not(.k):not(.b){height:50px!important}
 html:root:root:root body.mob #ctl .g>label.b{height:36px!important}
+html:root:root:root body.mob #ctl .g>label.w:not(.k):not(.b):not(.q),html:root:root:root body.mob #ctl .g>label.s4:not(.k):not(.b):not(.q),html:root:root:root body.mob #ctl .g>label.nmw:not(.k):not(.b):not(.q){grid-column:1/-1!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;align-self:stretch!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:4px!important;padding:6px!important}
+html:root:root body.mob #ctl .nmg{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:3px!important}
+html:root:root body.mob #ctl .nmg>label{display:flex!important;flex-direction:column!important;gap:1px!important;height:auto!important;min-height:0!important;padding:0!important;border:0!important;background:none!important;font-size:9px!important}
+html:root:root body.mob #ctl .nmg input{height:26px!important;min-height:26px!important;font-size:12px!important;padding:0 4px!important;width:100%!important}
+html:root:root body.mob #ctl .nmw textarea{min-height:44px!important;font-size:12px!important}
+html:root:root body.mob #ctl .nmw small.nmh{font-size:9px!important;line-height:1.3!important}
+html:root:root:root body.mob #side .mp details{display:block!important}
 </style>
 </head><body><header class="top">
 <div class="brand"><i></i>Dial Studio V4.17</div>
@@ -1867,7 +1874,7 @@ const mt=$('#mtabs');let act=null;
 const sumT=d=>d.querySelector('summary').textContent;
 function tabsBuild(){
  if(!mq.matches)return;
- const ds=$$('#side details').filter(d=>!d.classList.contains('na')&&!d.hidden),
+ const ds=$$('#side details').filter(d=>!d.classList.contains('na')&&!d.hidden&&!d.closest('.mp')),
        key=ds.map(sumT).join('|');
  if(!ds.includes(act))act=ds[1]||ds[0];
  if(tabsBuild.k!==key){
