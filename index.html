@@ -721,6 +721,26 @@ html:root:root:root:root body.mob #ctl label:has(>input[type=range]):not(.k)>inp
 html:root body.mob #ctl .nmg{grid-auto-rows:min-content!important;align-items:start!important}
 html:root body.mob #ctl .nmg>label small{line-height:1!important;margin:0!important;padding:0!important}
 html:root:root:root:root body.mob #ctl .g>label:has(input[type=range]):not(.k):not(.q):not(.q):not(.q):not(.q):not(.q):not(.q){height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;grid-column:1/-1!important;display:flex!important;flex-direction:column!important;gap:3px!important;padding:5px 6px!important;font-size:10px!important;color:#bbb!important}
+
+html:root:root:root:root body.mob #ctl .g>label:not(.k):not(.b):not(.w):not(.s4):not(.nmw):not(.q):not(.q):not(.q):not(.q):not(.q):not(.q){height:auto!important;min-height:42px!important}
+html:root:root:root:root body.mob #ctl .g>label:not(.k) input:not([type=range]):not([type=checkbox]):not([type=color]):not(.q):not(.q):not(.q):not(.q):not(.q):not(.q){height:22px!important;min-height:22px!important;border-radius:0!important;font-size:11px!important;padding:0 4px!important}
+html:root:root:root:root body.mob #ctl .nmg>label:not(.q):not(.q):not(.q):not(.q):not(.q):not(.q){min-height:0!important;height:auto!important;max-height:none!important}
+html:root:root:root:root body.mob #ctl .nmg input:not(.q):not(.q):not(.q):not(.q):not(.q):not(.q){height:24px!important;border-radius:0!important}
+html:root:root:root:root body.mob #ctl .nmg{grid-auto-rows:min-content!important;gap:2px 3px!important}
+html:root:root:root:root body.mob #ctl #lylist{display:flex!important;flex-direction:column!important;gap:4px!important;grid-column:1/-1!important;width:100%!important;padding:0 4px 4px!important;height:auto!important;min-height:0!important}
+html:root:root:root:root body.mob #ctl #lylist .ly{width:100%!important;min-height:52px!important;height:auto!important;display:flex!important;align-items:center!important;gap:8px!important;padding:6px 8px!important;box-sizing:border-box!important}
+html:root:root:root:root body.mob #ctl #lylist .ly button{min-width:38px!important;min-height:38px!important;height:38px!important}
+html:root:root:root:root body.mob #ctl #lylist .ly>*:not(button){flex:1 1 0!important;min-width:0!important}
+html:root body.mob #arail button{writing-mode:vertical-rl!important;height:auto!important;min-height:46px!important;width:32px!important;padding:10px 0!important;display:flex!important;align-items:center!important;justify-content:center!important}
+html:root body.mob #arail button::after{writing-mode:vertical-rl!important;font-size:9.5px!important;letter-spacing:.08em!important;white-space:nowrap!important}
+html:root body.mob #pv>#pvl,html:root body.mob #pv>#pvg{grid-row:2!important;position:static!important;width:100%!important;height:22px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-top:1px solid #1c1c1c!important;background:#050505!important;font-size:16px!important;line-height:20px!important;transform:none!important}
+html:root body.mob #pv>#pvl{grid-column:1!important}
+html:root body.mob #pv>#pvg{grid-column:3!important}
+html:root body.mob #info{grid-column:2!important;height:22px!important;line-height:22px!important}
+html:root body.mob #pva{display:none!important}
+html:root:root body.mob #pv{grid-template-rows:calc(100vw - 76px) 22px!important}
+html:root:root body.mob #arail,html:root:root body.mob #zb{height:calc(100vw - 76px)!important;max-height:calc(100vw - 76px)!important;min-height:0!important;overflow-y:auto!important}
+html:root:root body.mob #wsp{height:calc(100vw - 76px)!important;aspect-ratio:auto!important}
 </style>
 </head><body><header class="top">
 <div class="brand"><i></i>Dial Studio V4.17</div>
@@ -2156,7 +2176,7 @@ const b=document.querySelector('#b3d');if(b)b.onclick=()=>toggle();
 dock();setTimeout(design,800);window.V3={sel:()=>SEL3.slice(),reg:()=>M.reg.map(r=>[r.id,labAt(r.x,r.y)]),on:false,toggle,rebuild:()=>rebuild(true),design,inject:MATINJ,all,M:()=>M,get ready(){return ready}};
 
 
-{const SH={dl:'SVG',exb:'EXP ▾',b3d:'3D',cpsel:'COPY',cpcal:'CAL',ckb:'CKPT',cpo:'SAVE',shb:'SHARE'};
+{const SH={dl:'DOWNLOAD SVG',exb:'EXPORT ▾',b3d:'3D VIEW',cpsel:'COPY SELECTED',cpcal:'CALIBRATE COPY',ckb:'NEW CHECKPOINT',cpo:'SAVE TO CURRENT',shb:'SHARE & BACKUP'};
 const hdr=document.querySelector('header.top'),bar=hdr&&hdr.querySelector('.bar');let arail=document.getElementById('arail');
 const pv=document.getElementById('pv');
 if(pv&&!arail){arail=document.createElement('div');arail.id='arail';pv.append(arail)}
@@ -2165,7 +2185,8 @@ const place=()=>{if(!arail||!hdr)return;const mob=document.body.classList.contai
  for(const id of Object.keys(SH)){const b=document.getElementById(id);if(!b)continue;
   if(mob){if(!home.has(id))home.set(id,[b.parentNode,b.nextSibling]);b.dataset.s=SH[id];arail.append(b)}
   else if(home.has(id)){const [p,n]=home.get(id);p.insertBefore(b,n&&n.parentNode==p?n:null);home.delete(id)}}
- arail.style.display=mob?'':'none'};
+ arail.style.display=mob?'':'none';
+ for(const id of ['pvl','pvg']){const b=document.getElementById(id);if(!b||!pv)continue;if(mob){if(!home.has(id))home.set(id,[b.parentNode,b.nextSibling]);pv.append(b)}else if(home.has(id)){const [p,n]=home.get(id);p.insertBefore(b,n&&n.parentNode==p?n:null);home.delete(id)}}};
 place();new MutationObserver(place).observe(document.body,{attributes:true,attributeFilter:['class']});
 if(document.body.classList.contains('mob')){const fit=()=>{const b=[...document.querySelectorAll('#zb button')].find(x=>x.textContent.trim()=='Fit');b&&b.click()};setTimeout(fit,500);setTimeout(fit,1500);addEventListener('resize',()=>setTimeout(fit,300))}}
 })();
